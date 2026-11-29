@@ -1,11 +1,13 @@
 import { env } from '../env.js';
-import { api } from '../lib/data.js';
-import { siteConfig, navCategories } from '../lib/site.js';
+import { api, getJSON } from '../lib/data.js';
+import { siteConfig } from '../lib/site.js';
 import { takeLast, prevDate, cnDate } from '../lib/date.js';
 import { headerHTML, mountHeader } from '../components/header.js';
 import { footerHTML } from '../components/footer.js';
 import { statCardsHTML } from '../components/stat-cards.js';
 import { ladderTableHTML } from '../components/ladder-table.js';
+
+const FEATURED_POST_IDS = ['018', '019', '020', '021'];
 
 const MOBILE_QUERY = '(max-width: 768px)';
 
@@ -13,11 +15,13 @@ export function ladderDays() {
   return window.matchMedia(MOBILE_QUERY).matches ? env.mobileLadderDays : env.homeLadderDays;
 }
 
-function entryCardsHTML() {
-  const cards = navCategories()
-    .filter((c) => c.type === 'data')
-    .map((c) => `<a class="entry-card" href="${env.basePath}${c.path.replace(/^\//, '')}"><span class="entry-label">${c.label}</span><span class="entry-desc">查看${c.label}数据</span></a>`)
-    .join('');
+function entryCardsHTML(posts) {
+  if (!posts || !posts.length) return '';
+  const cards = posts.map((post) => `
+<a class="entry-card" href="${env.basePath}posts/${post.id}/">
+  <span class="entry-label">${post.title}</span>
+  <span class="entry-desc">${post.summary || ''}</span>
+</a>`).join('');
   return `<section class="entry-cards">${cards}</section>`;
 }
 
@@ -31,7 +35,7 @@ ${statCardsHTML({ today: data.today, yesterday: data.yesterday })}
     ${ladderTableHTML({ dates, tiers: data.ladder.tiers, cells: data.ladder.cells, latest: data.today.date })}
   </div>
 </section>
-${entryCardsHTML()}`.trim();
+${entryCardsHTML(data.featuredPosts)}`.trim();
 }
 
 export default {
@@ -47,7 +51,15 @@ export default {
     const prev = prevDate(stats.days.map((d) => d.date), latest);
     const yesterday = prev ? stats.days.find((d) => d.date === prev) : null;
 
-    return { calendar, stats, ladder, today, yesterday };
+    let featuredPosts = [];
+    try {
+      const allPosts = await getJSON('posts.json');
+      featuredPosts = FEATURED_POST_IDS
+        .map((id) => allPosts.find((p) => p.id === id))
+        .filter(Boolean);
+    } catch (_) {}
+
+    return { calendar, stats, ladder, today, yesterday, featuredPosts };
   },
 
   title() {
