@@ -49,6 +49,8 @@ THS_FIELDS = (
     "133970,1968584,3475914,9003,9004"
 )
 THS_PAGE_SIZE = 200
+THS_MAX_ROUNDS = 5
+REASON_COVERAGE_MIN = 0.95
 CST = timezone(timedelta(hours=8))
 
 LOGGER_NAME = "market"
@@ -110,56 +112,110 @@ def _ths_time(value):
     return datetime.fromtimestamp(stamp, tz=CST).strftime("%H:%M:%S")
 
 
-def fetch_zt_pool_ths(date_str):
+def _ths_total(node):
+    today = (node.get("limit_up_count") or {}).get("today") or {}
+    try:
+        return int(today.get("num") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _fetch_ths_page(date_compact, page):
     params = {
-        "page": 1,
+        "page": page,
         "limit": THS_PAGE_SIZE,
         "field": THS_FIELDS,
         "sort_field": "199112",
         "sort_order": "desc",
-        "date": parse_date(date_str).replace("-", ""),
+        "date": date_compact,
         "keepField": "",
     }
     time.sleep(random.uniform(*FALLBACK_SLEEP))
     data, err = http_get_json(THS_URL, params, referer=THS_REFERER)
     if err:
-        return [], err
+        return None, err
     if not isinstance(data, dict):
-        return [], "同花顺返回非字典结构"
+        return None, "同花顺返回非字典结构"
     if data.get("status_code") != 0:
-        return [], "同花顺返回错误 {}: {}".format(
+        return None, "同花顺返回错误 {}: {}".format(
             data.get("status_code"), data.get("status_msg") or ""
         ).strip()
     node = data.get("data")
     if not isinstance(node, dict):
-        return [], "同花顺返回缺少 data 节点"
+        return None, "同花顺返回缺少 data 节点"
     rows = node.get("info")
     if not isinstance(rows, list):
-        return [], "同花顺返回 data.info 非列表"
-    if not rows:
-        return [], "同花顺返回 0 条"
-    out = []
-    for item in rows:
-        if not isinstance(item, dict):
-            continue
-        code = norm_code(item.get("code"))
-        if not code:
-            continue
-        out.append({
-            "c": code,
-            "n": item.get("name"),
-            "zttj": item.get("high_days"),
-            "fbt": _ths_time(item.get("first_limit_up_time")),
-            "hybk": "",
-            "reason": item.get("reason_type"),
-        })
-    if not out:
-        return [], "同花顺返回 {} 条但无可解析代码".format(len(rows))
-    return out, ""
+        return None, "同花顺返回 data.info 非列表"
+    return node, ""
+
+
+def _fetch_zt_pool_ths_paged(date_str):
+    logger = logging.getLogger(LOGGER_NAME)
+    date_compact = parse_date(date_str).replace("-", "")
+    merged = {}
+    total = 0
+    pages_last = 0
+    rounds = 0
+    while rounds < THS_MAX_ROUNDS:
+        rounds += 1
+        page = 1
+        new_in_round = 0
+        while page <= MAX_PAGES:
+            node, err = _fetch_ths_page(date_compact, page)
+            if err:
+                if merged:
+                    logger.warning(
+                        "同花顺翻页中断（第 %s 轮第 %s 页）: %s，已保留 %s 条",
+                        rounds, page, err, len(merged),
+                    )
+                    break
+                return [], 0, err
+            rows = node.get("info") or []
+            if not rows:
+                break
+            if rounds == 1 and page == 1:
+                total = _ths_total(node)
+            for item in rows:
+                if not isinstance(item, dict):
+                    continue
+                code = norm_code(item.get("code"))
+                if not code or code in merged:
+                    continue
+                merged[code] = {
+                    "c": code,
+                    "n": item.get("name"),
+                    "zttj": item.get("high_days"),
+                    "fbt": _ths_time(item.get("first_limit_up_time")),
+                    "hybk": "",
+                    "reason": item.get("reason_type"),
+                }
+                new_in_round += 1
+            pages_last = page
+            if len(rows) < THS_PAGE_SIZE:
+                break
+            if total and len(merged) >= total:
+                break
+            page += 1
+        if total and len(merged) >= total:
+            break
+        if not new_in_round:
+            break
+    logger.info(
+        "同花顺涨停池: 日期 %s | 轮数 %s | 末页 %s | 累计 %s 条 | 总量 %s",
+        parse_date(date_str), rounds, pages_last, len(merged), total,
+    )
+    if not merged:
+        return [], total, "同花顺 {} 轮均未取到可解析记录".format(rounds)
+    return list(merged.values()), total, ""
+
+
+def fetch_zt_pool_ths(date_str):
+    rows, _total, err = _fetch_zt_pool_ths_paged(date_str)
+    return rows, err
 
 
 def fetch_ths_reasons(date_str):
-    rows, err = fetch_zt_pool_ths(date_str)
+    rows, total, err = _fetch_zt_pool_ths_paged(date_str)
     if err:
         return {}, err
     mapping = {}
@@ -168,6 +224,11 @@ def fetch_ths_reasons(date_str):
         reason = str(item.get("reason") or "").strip()
         if code and reason:
             mapping[code] = reason
+    if total and len(mapping) < total:
+        logging.getLogger(LOGGER_NAME).warning(
+            "同花顺涨停原因仅取到 %s / %s 条（总量口径），可能仍有缺失",
+            len(mapping), total,
+        )
     return mapping, ""
 
 
@@ -391,6 +452,42 @@ def _theme_reason(name, themes, theme_reasons):
     if reason:
         return reason, False
     return "{}{}".format(name, THEME_REASON_SUFFIX), True
+
+
+def _lit_theme(name):
+    return {"name": name, "type": "sector", "reason": "{}{}".format(
+        name, THEME_REASON_SUFFIX)}
+
+
+def _probe_missing_themes(df, themes, theme_reasons):
+    canonical = themes.get("canonical") or {}
+    used = set()
+    if df is not None:
+        for row in df.to_dict("records"):
+            source = str(row.get("主线板块") or "").strip()
+            if not source:
+                continue
+            for key, aliases in canonical.items():
+                target = str(key).strip()
+                if isinstance(aliases, (list, tuple)):
+                    if source in [str(a).strip() for a in aliases]:
+                        used.add(target)
+                        break
+                elif source == target:
+                    used.add(target)
+                    break
+    missing = []
+    for key in canonical:
+        name = str(key).strip()
+        if not name or name in used:
+            continue
+        reason = str(theme_reasons.get(name) or "").strip()
+        if not reason:
+            continue
+        missing.append(_lit_theme(name))
+        if len(missing) >= _PROBE_THEME_LIMIT:
+            break
+    return missing
 
 
 def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
@@ -638,6 +735,15 @@ def run(date_str, boards=DEFAULT_BOARDS, drop_st=True, fallback=True,
                     "涨停原因补充不可用，第 6 列保持空串: %s",
                     reason_err or "无可用数据",
                 )
+        if len(df):
+            coverage = reason_filled / len(df)
+            if coverage < REASON_COVERAGE_MIN:
+                logger.warning(
+                    "涨停原因覆盖率 %.1f%% 低于阈值 %.0f%%（%s / %s 条），"
+                    "第 6 列存在空白，请检查同花顺数据是否完整",
+                    coverage * 100, REASON_COVERAGE_MIN * 100,
+                    reason_filled, len(df),
+                )
 
     df = sort_pool(df)
     final_count = len(df)
@@ -652,8 +758,6 @@ def run(date_str, boards=DEFAULT_BOARDS, drop_st=True, fallback=True,
         theme_reasons = themes.get("reasons") or {}
         payload, json_stats = build_json_payload(df, target, themes, theme_reasons)
         json_path = save_json(payload, KIND_LIMIT_UP, target, outdir=outdir)
-        # 待审题材候选清单已改由 theme_review.py propose 统一生成，
-        # 原 write_theme_candidates 写入的 themes.candidates.json 已废弃移除
         logger.info(
             "涨停池 JSON 已写入 %s（题材 %s / 个股 %s / 缺失封单 %s / 待审题材 %s）",
             json_path, json_stats.get("themes"), json_stats.get("stocks"),
