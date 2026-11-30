@@ -7,7 +7,7 @@ import { footerHTML } from '../components/footer.js';
 import { statCardsHTML } from '../components/stat-cards.js';
 import { ladderTableHTML } from '../components/ladder-table.js';
 
-const FEATURED_POST_IDS = ['018', '019', '020', '021'];
+const FEATURED_POST_IDS = ['018', '019', '020', '021', '022', '023'];
 
 const MOBILE_QUERY = '(max-width: 768px)';
 
