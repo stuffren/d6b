@@ -22,28 +22,21 @@ function buildWindowSwitcher(allDates, current) {
   return `<div class="window-switcher">${opts.join('')}</div>`;
 }
 
-function buildDailyMainline(dates, mainlineByMonth, stats) {
+function buildDailyMainline(dates, dayTopicsByDate, stats) {
   const items = [];
   for (const date of dates) {
-    const month = date.slice(0, 7);
-    const ml = mainlineByMonth[month];
-    if (!ml) continue;
-
     const dayStats = stats.days.find((d) => d.date === date);
     const limitCount = dayStats?.limit_up_count ?? '—';
 
-    const top = ml.themes[0];
-    const topName = top ? displayTheme(top.name) : '—';
-    const topCount = top ? top.counts?.[date] : null;
+    const topics = dayTopicsByDate[date] || [];
 
-    const tags = [];
-    for (const t of ml.themes.slice(0, 5)) {
-      const c = t.counts?.[date];
-      if (c > 0) tags.push(`${displayTheme(t.name)}(${c})`);
-    }
-    if (ml.other?.counts?.[date] > 0) {
-      tags.push(`其他概念(${ml.other.counts[date]})`);
-    }
+    const top = topics[0];
+    const topName = top ? displayTheme(top.name) : '—';
+    const topCount = top ? top.count : null;
+
+    const tags = topics
+      .slice(0, 5)
+      .map((t) => `${displayTheme(t.name)}(${t.count})`);
 
     items.push(
       `<div class="daily-item">` +
@@ -96,7 +89,9 @@ export default {
       daysStats[d.date] = d;
     }
 
-    return { calendar, allDates, windowDates, windowMode, mainlineByMonth, mergedThemes, mergedOther, stats, daysStats };
+    const dayTopicsByDate = buildDayTopicsIndex(mainlineByMonth);
+
+    return { calendar, allDates, windowDates, windowMode, mainlineByMonth, mergedThemes, mergedOther, stats, daysStats, dayTopicsByDate };
   },
 
   render(data) {
@@ -134,7 +129,7 @@ export default {
   </div>
   <div class="daily-mainline-wrap">
     <h2 class="section-title">每日主线</h2>
-    ${buildDailyMainline(windowDates, data.mainlineByMonth, stats)}
+    ${buildDailyMainline(windowDates, data.dayTopicsByDate, stats)}
   </div>
 </div>`;
   },
@@ -173,6 +168,16 @@ export default {
     }
   }
 };
+
+function buildDayTopicsIndex(mainlineByMonth) {
+  const index = {};
+  for (const ml of Object.values(mainlineByMonth)) {
+    for (const d of ml?.days || []) {
+      index[d.date] = d.topics || [];
+    }
+  }
+  return index;
+}
 
 function mergeMainline(mainlineByMonth, windowDates) {
   const themeMap = {};
