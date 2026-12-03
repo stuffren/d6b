@@ -2,6 +2,7 @@ import { env } from '../env.js';
 import { api, getJSON } from '../lib/data.js';
 import { siteConfig } from '../lib/site.js';
 import { takeLast, prevDate, cnDate } from '../lib/date.js';
+import { loadLadder } from '../lib/ladder.js';
 import { headerHTML, mountHeader } from '../components/header.js';
 import { footerHTML } from '../components/footer.js';
 import { statCardsHTML } from '../components/stat-cards.js';
@@ -44,8 +45,9 @@ export default {
     const stats = await api.stats();
 
     const latest = calendar.latest;
-    const month = latest.slice(0, 7);
-    const ladder = await api.ladder(month);
+    const windowCount = Math.max(env.homeLadderDays, env.mobileLadderDays);
+    const windowDates = takeLast(calendar.dates, windowCount);
+    const ladder = await loadLadder((m) => api.ladder(m), windowDates);
 
     const today = stats.days.find((d) => d.date === latest);
     const prev = prevDate(stats.days.map((d) => d.date), latest);

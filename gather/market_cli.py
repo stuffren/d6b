@@ -119,6 +119,11 @@ def build_parser():
     _add_common(p_zt)
     p_zt.add_argument("--no-reason", dest="fill_reason", action="store_false",
                       default=True, help="跳过同花顺涨停原因补齐")
+    p_zt.add_argument("--rebuild-local", dest="rebuild_local",
+                      action="store_true", default=False,
+                      help="离线重算：用本地 xlsx + 当前 themes.json 重建 JSON，不访问网络")
+    p_zt.add_argument("--dry-run", dest="dry_run", action="store_true",
+                      default=False, help="配合 --rebuild-local，仅预演不写盘")
 
     p_lhb = sub.add_parser("lhb", help="采集龙虎榜（19 列）")
     _add_common(p_lhb)
@@ -195,6 +200,74 @@ def _one_line(stats):
     ))
 
 
+def _run_rebuild_local(args, dates, logger):
+    dry_run = getattr(args, "dry_run", False)
+    logger.info(
+        "离线重算启动: %s 个日期 | 字典 themes.json | %s",
+        len(dates), "预演模式(不写盘)" if dry_run else "写盘模式",
+    )
+    ok = missing = failed = 0
+    before_total = after_total = stocks_total = 0
+    hybk_seen_total = hybk_miss_total = 0
+    hybk_unmapped_all = set()
+    rows = []
+    for date_str in dates:
+        try:
+            result, _ = limit_up.rebuild_local(
+                date_str, outdir=args.outdir, dry_run=dry_run,
+            )
+        except FileNotFoundError as exc:
+            logger.warning("%s 跳过: %s", date_str, exc)
+            missing += 1
+            continue
+        except Exception as exc:
+            logger.exception("%s 重算异常: %s", date_str, exc)
+            failed += 1
+            continue
+        ok += 1
+        stocks_total += result["stocks"]
+        before_total += result["other_before"]
+        after_total += result["other_after"]
+        hybk_seen_total += result.get("hybk_seen", 0)
+        hybk_miss_total += result.get("hybk_miss", 0)
+        hybk_unmapped_all.update(result.get("hybk_unmapped") or [])
+        rows.append(result)
+
+    logger.info("=" * 60)
+    for r in rows:
+        miss = r.get("hybk_miss", 0)
+        logger.info(
+            "%-11s [%-4s] 兜底 %3d -> %3d | 个股 %3d | 封单保留 %3d | 字典漏 %d",
+            r["date"], r.get("source", "?"), r["other_before"],
+            r["other_after"], r["stocks"], r["seal_restored"], miss,
+        )
+    logger.info("=" * 60)
+    if stocks_total:
+        logger.info(
+            "合计: 兜底 %d (%.1f%%) -> %d (%.1f%%) | 个股 %d 只",
+            before_total, 100.0 * before_total / stocks_total,
+            after_total, 100.0 * after_total / stocks_total, stocks_total,
+        )
+    if hybk_seen_total:
+        ratio = hybk_miss_total * 100.0 / hybk_seen_total
+        line = "字典覆盖: hybk 未命中 %d / %d 只（%.1f%%），涉及 %d 个词" % (
+            hybk_miss_total, hybk_seen_total, ratio, len(hybk_unmapped_all))
+        if hybk_unmapped_all:
+            line += ": " + "、".join(sorted(hybk_unmapped_all))
+        if ratio >= limit_up.HYBK_MISS_RATIO_WARN * 100.0:
+            logger.warning("字典覆盖告警: %s", line)
+        else:
+            logger.info(line)
+    logger.info("结束: 成功 %s / 缺源 %s / 失败 %s（共 %s 个日期）%s",
+                ok, missing, failed, len(dates),
+                " [预演未写盘]" if dry_run else "")
+    if failed:
+        return 1
+    if ok or missing:
+        return 0
+    return 1
+
+
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -215,6 +288,12 @@ def main(argv=None):
     except (CliError, ValueError) as exc:
         logger.error("日期参数错误: %s", exc)
         return 2
+
+    if getattr(args, "rebuild_local", False):
+        if kind != common.KIND_LIMIT_UP:
+            logger.error("--rebuild-local 仅支持 limit-up")
+            return 2
+        return _run_rebuild_local(args, dates, logger)
 
     fallback_text = "on" if args.fallback == "on" else "off"
     logger.info(

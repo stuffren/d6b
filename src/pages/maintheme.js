@@ -176,7 +176,7 @@ export default {
 
 function mergeMainline(mainlineByMonth, windowDates) {
   const themeMap = {};
-  let otherSum = { counts: {} };
+  const otherCounts = {};
 
   for (const date of windowDates) {
     const month = date.slice(0, 7);
@@ -189,23 +189,22 @@ function mergeMainline(mainlineByMonth, windowDates) {
       }
       const c = t.counts?.[date] ?? 0;
       themeMap[t.name].counts[date] = c;
-      if (c > 0) themeMap[t.name].total++;
+      if (c > 0) themeMap[t.name].total += c;
     }
+  }
 
-    if (ml.other) {
-      for (const date of windowDates) {
-        const c = ml.other.counts?.[date] ?? 0;
-        otherSum.counts[date] = (otherSum.counts[date] || 0) + c;
-      }
-    }
+  for (const date of windowDates) {
+    const month = date.slice(0, 7);
+    const ml = mainlineByMonth[month];
+    otherCounts[date] = ml?.other?.counts?.[date] ?? 0;
   }
 
   const themes = Object.values(themeMap)
     .sort((a, b) => b.total - a.total)
     .slice(0, 10);
 
-  const otherExists = Object.values(otherSum.counts).some((c) => c > 0);
-  const other = otherExists ? otherSum : null;
+  const otherExists = Object.values(otherCounts).some((c) => c > 0);
+  const other = otherExists ? { counts: otherCounts } : null;
 
   return { themes, other };
 }

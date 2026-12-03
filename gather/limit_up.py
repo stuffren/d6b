@@ -5,6 +5,7 @@ import logging
 import re
 import json
 from bisect import bisect_left
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 
 import pandas as pd
@@ -16,6 +17,7 @@ from common import (
     EM_ZT_UT,
     FALLBACK_SLEEP,
     KIND_LIMIT_UP,
+    LHB_WORKERS,
     MAX_PAGES,
     PAGE_SIZE_ZT,
     DataNotReadyError,
@@ -40,6 +42,11 @@ from common import (
 ZT_URL = "https://push2ex.eastmoney.com/getTopicZTPool"
 THS_URL = "https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool"
 THS_REFERER = "https://data.10jqka.com.cn/"
+BK_URL = "https://push2.eastmoney.com/api/qt/slist/get"
+BK_REFERER = "https://quote.eastmoney.com/"
+BK_UT = "bd1d9ddb04089700cf9c27f6f7426281"
+BK_PAGE_SIZE = 200
+BK_MAP_COVERAGE_MIN = 0.80
 
 ZT_WINDOW_DAYS = 15
 ZT_COLUMNS = ("板数", "代码", "名称", "时间", "主线板块", "涨停原因")
@@ -62,6 +69,9 @@ REASON_UNKNOWN = "未知"
 THEME_REASON_SUFFIX = "板块当日涨停"
 THEME_TYPE_PREFIX = "event"
 THEME_SENTIMENT = "sentiment"
+
+HYBK_MISS_RATIO_WARN = 0.05
+HYBK_MISS_COUNT_WARN = 5
 
 _PROBE_THEME_LIMIT = 10
 
@@ -232,6 +242,139 @@ def fetch_ths_reasons(date_str):
     return mapping, ""
 
 
+_BK_NOISE_SUFFIX = ("Ⅱ", "Ⅲ", "II", "III")
+
+
+def _bk_secid(code):
+    code = str(code or "").strip()
+    return "1." + code if code.startswith(("6", "9")) else "0." + code
+
+
+def _bk_name(raw):
+    text = str(raw or "").strip()
+    for suffix in _BK_NOISE_SUFFIX:
+        if text.endswith(suffix):
+            text = text[: -len(suffix)]
+    return text.strip()
+
+
+def _deepest_industry(candidates):
+    leaves = [
+        name for name in candidates
+        if not any(other != name and name in other for other in candidates)
+    ]
+    pool = leaves or candidates
+    return pool[-1]
+
+
+def fetch_stock_boards(code):
+    params = {
+        "fltt": "2",
+        "invt": "2",
+        "secid": _bk_secid(code),
+        "fields": "f12,f13,f14",
+        "spt": "3",
+        "po": "1",
+        "pageNumber": "1",
+        "pagesize": str(BK_PAGE_SIZE),
+        "pn": "1",
+        "np": "1",
+        "ut": BK_UT,
+        "dpt": "wzfltt",
+        "issider": "1",
+    }
+    data, err = http_get_json(BK_URL, params, referer=BK_REFERER)
+    if err:
+        return [], err
+    node = (data or {}).get("data") or {}
+    boards = node.get("diff")
+    if not isinstance(boards, list):
+        return [], "东财板块返回缺少 diff"
+    names = []
+    for item in boards:
+        if not isinstance(item, dict):
+            continue
+        name = _bk_name(item.get("f14"))
+        if name and name not in names:
+            names.append(name)
+    return names, ""
+
+
+def fetch_stock_boards_batch(codes):
+    logger = logging.getLogger(LOGGER_NAME)
+    ordered = [norm_code(c) for c in codes or [] if norm_code(c)]
+    ordered = sorted(set(ordered))
+    boards = {}
+    failed = []
+    total = len(ordered)
+    if not total:
+        return boards, failed
+    with ThreadPoolExecutor(max_workers=LHB_WORKERS) as pool:
+        futures = {pool.submit(fetch_stock_boards, c): c for c in ordered}
+        for index, future in enumerate(as_completed(futures), 1):
+            code = futures[future]
+            try:
+                names, err = future.result()
+            except Exception as exc:
+                names, err = [], "{}: {}".format(type(exc).__name__, exc)
+            boards[code] = names
+            if err:
+                failed.append({"代码": code, "原因": err})
+            if index % 100 == 0 or index == total:
+                logger.info(
+                    "东财板块状态页进度 %s/%s | 失败 %s", index, total, len(failed)
+                )
+    return boards, failed
+
+
+def fill_hybk_by_boards(df, themes):
+    logger = logging.getLogger(LOGGER_NAME)
+    if df is None or len(df) == 0 or "主线板块" not in df.columns:
+        return 0, 0
+    if (df["主线板块"].map(lambda v: bool(str(v or "").strip()))).all():
+        return 0, 0
+    resolver = ThemeResolver(normalize_themes(themes))
+    codes = [c for c in df["代码"].tolist() if str(c or "").strip()]
+    boards, failed = fetch_stock_boards_batch(codes)
+    if failed:
+        logger.warning("东财板块查询失败 %s / %s 只", len(failed), len(codes))
+
+    unresolved = []
+    filled = 0
+    for index, row in df.iterrows():
+        if str(row.get("主线板块") or "").strip():
+            continue
+        names = boards.get(norm_code(row.get("代码"))) or []
+        candidates = [n for n in names if resolver.resolve_alias(n)]
+        chosen = ""
+        for name in candidates:
+            if len(resolver.resolve_alias(name)) > 1:
+                chosen = name
+                break
+        if not chosen and candidates:
+            chosen = _deepest_industry(candidates)
+        if not chosen:
+            continue
+        df.at[index, "主线板块"] = chosen
+        filled += 1
+        if len(unresolved) < _PROBE_THEME_LIMIT:
+            unresolved.append("{}[{}]".format(row.get("名称"), chosen))
+
+    if filled:
+        logger.info("主线板块缺失，已由东财板块回填 %s / %s 条", filled, len(codes))
+    else:
+        logger.warning(
+            "主线板块缺失且东财板块无可映射结果（%s 条待填）", len(codes)
+        )
+    coverage = filled / float(max(1, len(codes)))
+    if coverage < BK_MAP_COVERAGE_MIN:
+        logger.warning(
+            "主线板块回填覆盖率 %.1f%% 低于阈值 %.0f%%（%s / %s 条）",
+            coverage * 100, BK_MAP_COVERAGE_MIN * 100, filled, len(codes),
+        )
+    return filled
+
+
 def _board_text(item, stats):
     zttj = item.get("zttj")
     if isinstance(zttj, dict):
@@ -376,38 +519,116 @@ def normalize_themes(themes):
     }
 
 
-def resolve_theme(raw_theme, themes):
-    source = str(raw_theme or "").strip()
-    canonical = themes.get("canonical") or {}
-    for name, aliases in canonical.items():
-        target = str(name).strip()
-        if isinstance(aliases, (list, tuple)):
-            if source in [str(a).strip() for a in aliases]:
-                return (target or THEME_OTHER), _theme_type(target, themes)
-        elif source == target:
-            return (str(aliases).strip() or THEME_OTHER), "sector"
-    if source in (themes.get("event") or []):
-        return source, THEME_TYPE_PREFIX
-    return THEME_OTHER, "other"
+class ThemeResolver(object):
+    def __init__(self, themes):
+        self.themes = themes
+        self.sentiment = themes.get("sentiment") or {}
+        self.sentiment_index = {}
+        for name, words in self.sentiment.items():
+            target = str(name).strip()
+            for word in words:
+                text = str(word).strip()
+                if text:
+                    self.sentiment_index.setdefault(text, target)
+        self.event = [str(w).strip() for w in (themes.get("event") or [])]
+        self.event_set = set(self.event)
+        self.alias_index = {}
+        for name, aliases in (themes.get("canonical") or {}).items():
+            target = str(name).strip()
+            if not target:
+                continue
+            if isinstance(aliases, (list, tuple)):
+                words = aliases
+            else:
+                words = [str(aliases).strip() or target]
+            for word in words:
+                text = str(word).strip()
+                if not text:
+                    continue
+                owners = self.alias_index.setdefault(text, [])
+                if target not in owners:
+                    owners.append(target)
+
+    def resolve_alias(self, word):
+        return self.alias_index.get(str(word or "").strip())
+
+    def resolve_sentiment_word(self, word):
+        return self.sentiment_index.get(str(word or "").strip())
+
+    def classify(self, tags, hybk, reason):
+        alias_ambiguous = False
+        for tag in tags or []:
+            owners = self.resolve_alias(tag)
+            if not owners:
+                continue
+            if len(owners) == 1:
+                return owners[0], "sector"
+            alias_ambiguous = True
+            arbitrated = self._arbitrate(owners, hybk)
+            if arbitrated:
+                return arbitrated, "sector"
+            return owners[0], "sector"
+        for tag in tags or []:
+            hit = self.resolve_sentiment_word(tag)
+            if hit:
+                return hit, THEME_SENTIMENT
+        text = str(reason or "")
+        for name, words in self.sentiment.items():
+            for word in words:
+                text_word = str(word).strip()
+                if text_word and text_word in text:
+                    return str(name).strip(), THEME_SENTIMENT
+        fallback = self._arbitrate([], hybk)
+        if fallback:
+            return fallback, "sector"
+        for tag in tags or []:
+            if tag in self.event_set:
+                return THEME_OTHER, "other"
+        if str(hybk or "").strip() in self.event_set:
+            return THEME_OTHER, "other"
+        if alias_ambiguous:
+            return THEME_OTHER, "other"
+        return THEME_OTHER, "other"
+
+    def _arbitrate(self, owners, hybk):
+        hbk = str(hybk or "").strip()
+        if not hbk:
+            return None
+        mapped = self.resolve_alias(hbk)
+        if not mapped:
+            return None
+        if not owners:
+            return mapped[0]
+        for candidate in mapped:
+            if candidate in owners:
+                return candidate
+        return None
 
 
-def resolve_sentiment(raw_theme, reason, themes):
-    source = str(raw_theme or "").strip()
-    text = str(reason or "")
-    for name, words in (themes.get("sentiment") or {}).items():
-        for word in words:
-            if word and (word == source or word in text):
-                return str(name).strip(), THEME_SENTIMENT
-    return None
+def resolve_theme(row, themes):
+    resolver = ThemeResolver(themes)
+    hybk = str(row.get("主线板块") or "").strip()
+    reason = _clean_reason_text(row.get("涨停原因"))
+    return resolver.classify(split_tags(reason), hybk, reason)
+
+
+def _hybk_known(hybk, themes):
+    owners = ThemeResolver(themes).resolve_alias(hybk)
+    return bool(owners)
 
 
 def strip_ignore(text, ignore):
     value = _clean_reason_text(text)
+    words = set()
     for word in ignore or []:
         word = str(word).strip()
         if word:
-            value = value.replace(word, REASON_SEPARATOR)
-    return _clean_reason_text(value)
+            words.add(word)
+    if not words:
+        return value
+    tags = split_tags(value)
+    kept = [t for t in tags if t not in words]
+    return REASON_SEPARATOR.join(kept)
 
 
 def _board_count(text):
@@ -511,6 +732,9 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
         "theme_sentiment": 0,
         "ignore_hits": 0,
         "theme_unmapped": [],
+        "hybk_seen": 0,
+        "hybk_miss": 0,
+        "hybk_unmapped": [],
         "is_delisting": 0,
     }
 
@@ -522,20 +746,23 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
             name = str(row.get("名称") or "").strip()
             if not name:
                 continue
-            theme, kind = resolve_theme(row.get("主线板块"), themes)
-            if kind == "other":
-                hit = resolve_sentiment(
-                    row.get("主线板块"), row.get("涨停原因"), themes)
-                if hit:
-                    theme, kind = hit
-                    stats["theme_sentiment"] += 1
+            theme, kind = resolve_theme(row, themes)
             add_theme(theme, kind)
             if kind == "other":
                 stats["theme_other"] += 1
+            if kind == THEME_SENTIMENT:
+                stats["theme_sentiment"] += 1
             if theme == THEME_OTHER:
                 raw = str(row.get("主线板块") or "").strip()
                 if raw and raw not in stats["theme_unmapped"]:
                     stats["theme_unmapped"].append(raw)
+            hybk_raw = str(row.get("主线板块") or "").strip()
+            if hybk_raw:
+                stats["hybk_seen"] += 1
+                if not _hybk_known(hybk_raw, themes):
+                    stats["hybk_miss"] += 1
+                    if hybk_raw not in stats["hybk_unmapped"]:
+                        stats["hybk_unmapped"].append(hybk_raw)
 
             amount = _seal_amount(row.get("_seal_amount"))
             if amount <= 0:
@@ -564,10 +791,13 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
                 "reason": reason,
                 "tags": tags,
                 "is_delisting": is_delisting,
+                "hybk": str(row.get("主线板块") or "").strip(),
+                "theme_source": kind,
             }
             stocks.append(stock)
 
-    add_theme(THEME_OTHER, "other")
+    if any(s["theme"] == THEME_OTHER for s in stocks):
+        add_theme(THEME_OTHER, "other")
 
     prefix = {"sector": 0, THEME_SENTIMENT: 1, THEME_TYPE_PREFIX: 2, "other": 3}
     ordered = sorted(theme_order, key=lambda n: (prefix[theme_type[n]],))
@@ -605,6 +835,16 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
         logger.warning("题材未命中字典（已归入 %s）共 %s 个: %s",
                        THEME_OTHER, len(stats["theme_unmapped"]),
                        "、".join(stats["theme_unmapped"]))
+    if stats["hybk_miss"]:
+        ratio = stats["hybk_miss"] * 100.0 / max(1, stats["hybk_seen"])
+        detail = "hybk 行业名未命中字典 %s / %s 只（%.1f%%），涉及 %s 个词: %s" % (
+            stats["hybk_miss"], stats["hybk_seen"], ratio,
+            len(stats["hybk_unmapped"]), "、".join(stats["hybk_unmapped"]))
+        if (ratio >= HYBK_MISS_RATIO_WARN * 100.0
+                or stats["hybk_miss"] >= HYBK_MISS_COUNT_WARN):
+            logger.warning("字典覆盖告警: %s", detail)
+        else:
+            logger.info("字典覆盖: %s", detail)
     if stats["theme_sentiment"]:
         logger.info("情绪题材关键词命中 %s 条", stats["theme_sentiment"])
     if stats["ignore_hits"]:
@@ -707,6 +947,9 @@ def run(date_str, boards=DEFAULT_BOARDS, drop_st=True, fallback=True,
         logger.warning("涨停池丢弃无法解析的记录 %s 条", norm_stats["dropped"])
 
     raw_count = len(df)
+    hybk_filled = 0
+    if fallback_used:
+        hybk_filled = fill_hybk_by_boards(df, load_themes(outdir=outdir))
     df = filter_boards(df, boards, "代码")
     board_filtered = len(df)
     if drop_st:
@@ -768,10 +1011,10 @@ def run(date_str, boards=DEFAULT_BOARDS, drop_st=True, fallback=True,
     elapsed = round(time.time() - started, 2)
 
     logger.info(
-        "涨停池完成: 原始 %s → 板块 %s → 剔除ST %s → 涨停原因 %s → 输出 %s"
-        " | %s | %.2fs",
-        raw_count, board_filtered, st_filtered, reason_filled, final_count,
-        path, elapsed,
+        "涨停池完成: 原始 %s → 板块 %s → 剔除ST %s → 涨停原因 %s → 主线板块回填 %s"
+        " → 输出 %s | %s | %.2fs",
+        raw_count, board_filtered, st_filtered, reason_filled, hybk_filled,
+        final_count, path, elapsed,
     )
 
     return {
@@ -784,6 +1027,7 @@ def run(date_str, boards=DEFAULT_BOARDS, drop_st=True, fallback=True,
         "fallback_used": fallback_used,
         "fallback_supplement": reason_filled,
         "reason_filled": reason_filled,
+        "hybk_filled": hybk_filled,
         "failed_count": 0,
         "board_fallback": norm_stats["board_fallback"],
         "duplicated": norm_stats["duplicated"],
@@ -792,3 +1036,104 @@ def run(date_str, boards=DEFAULT_BOARDS, drop_st=True, fallback=True,
         "json_stats": json_stats,
         "elapsed": elapsed,
     }
+
+
+def load_local_excel(target, outdir=DATA_DIR):
+    path = os.path.join(outdir, KIND_LIMIT_UP, "excel",
+                        "{}.xlsx".format(parse_date(target)))
+    if not os.path.exists(path):
+        return None, path
+    df = pd.read_excel(path, dtype=str)
+    df = df.fillna("")
+    return df, path
+
+
+def rebuild_from_json(target, outdir=DATA_DIR):
+    json_path = os.path.join(outdir, KIND_LIMIT_UP, "{}.json".format(target))
+    if not os.path.exists(json_path):
+        raise FileNotFoundError("本地 JSON 不存在: {}".format(json_path))
+    with open(json_path, encoding="utf-8") as handle:
+        doc = json.load(handle)
+    rows = []
+    for s in doc.get("stocks") or []:
+        rows.append({
+            "代码": s.get("code"),
+            "名称": s.get("name"),
+            "板数": "{}板".format(s.get("board_count") or 1),
+            "时间": s.get("seal_time") or "",
+            "主线板块": s.get("hybk") or "",
+            "涨停原因": s.get("reason") or "",
+        })
+    if not rows:
+        raise ValueError("JSON 无个股记录，无法重算")
+    df = pd.DataFrame(rows, dtype=str).fillna("")
+    return df, json_path
+
+
+def rebuild_local(target, outdir=DATA_DIR, dry_run=False):
+    logger = setup_logger(LOGGER_NAME)
+    date_str = parse_date(target)
+    json_path = os.path.join(outdir, KIND_LIMIT_UP, "{}.json".format(date_str))
+
+    df, excel_path = load_local_excel(date_str, outdir=outdir)
+    if df is not None:
+        source = "xlsx"
+    else:
+        df, json_path = rebuild_from_json(date_str, outdir=outdir)
+        source = "json"
+        logger.info("%s 无 xlsx，改用 JSON 快照重算（依赖 hybk 字段）", date_str)
+
+    previous = None
+    if os.path.exists(json_path):
+        with open(json_path, encoding="utf-8") as handle:
+            previous = json.load(handle)
+    prev_map = {}
+    if previous:
+        for s in previous.get("stocks") or []:
+            prev_map[str(s.get("code"))] = s
+
+    themes = load_themes(outdir=outdir)
+    theme_reasons = themes.get("reasons") or {}
+    payload, stats = build_json_payload(df, date_str, themes, theme_reasons)
+
+    restored = 0
+    for stock in payload["stocks"]:
+        old = prev_map.get(stock["code"])
+        if not old:
+            continue
+        amt = old.get("seal_amount")
+        if isinstance(amt, (int, float)) and amt > 0:
+            stock["seal_amount"] = amt
+            restored += 1
+
+    prev_other = sum(1 for s in (previous or {}).get("stocks") or []
+                     if s.get("theme") == THEME_OTHER)
+    new_other = stats["theme_other"]
+    result = {
+        "date": date_str,
+        "stocks": stats["stocks"],
+        "other_before": prev_other,
+        "other_after": new_other,
+        "seal_restored": restored,
+        "excel": excel_path if source == "xlsx" else "",
+        "json": json_path,
+        "source": source,
+        "hybk_seen": stats["hybk_seen"],
+        "hybk_miss": stats["hybk_miss"],
+        "hybk_unmapped": stats["hybk_unmapped"],
+    }
+
+    if dry_run:
+        logger.info(
+            "重算预演 %s(%s): 兜底 %s -> %s | 封单保留 %s | 未写盘",
+            date_str, source, prev_other, new_other, restored,
+        )
+        return result, payload
+
+    save_json(payload, KIND_LIMIT_UP, date_str, outdir=outdir)
+    logger.info(
+        "重算完成 %s(%s): 兜底 %s -> %s | 封单保留 %s | 题材 %s / 个股 %s",
+        date_str, source, prev_other, new_other, restored,
+        stats["themes"], stats["stocks"],
+    )
+    return result, payload

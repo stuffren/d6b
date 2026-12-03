@@ -109,6 +109,15 @@
           "is_delisting": {
             "description": "退市整理股标记。缺省视为 false；计入涨停总数但不计入最高板与连板家数",
             "type": "boolean"
+          },
+          "hybk": {
+            "description": "东财主线板块（原始行业名），归类时的仲裁依据。用于离线重算，缺省为空串",
+            "type": "string"
+          },
+          "theme_source": {
+            "description": "题材归类来源：sector=产业题材命中或hybk仲裁，sentiment=情绪词命中，other=兜底。缺省视为未知",
+            "type": "string",
+            "enum": ["sector", "sentiment", "other"]
           }
         }
       }

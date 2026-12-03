@@ -16,18 +16,19 @@ async function pageContentHTML(date) {
 }
 
 function themeListHTML(stocks) {
+  const OTHER = '其他概念';
   const map = {};
   for (const s of stocks) {
-    const t = s.theme || 'other';
+    const t = s.theme || OTHER;
     if (!map[t]) map[t] = 0;
     map[t]++;
   }
-  const otherCount = map['other'] || 0;
-  delete map['other'];
+  const otherCount = map[OTHER] || 0;
+  delete map[OTHER];
   const sorted = Object.entries(map)
     .sort((a, b) => b[1] - a[1])
     .map(([t, count]) => `<span class="theme-tag">${esc(displayTheme(t))}(${count})</span>`);
-  if (otherCount > 0) sorted.push(`<span class="theme-tag">其他概念(${otherCount})</span>`);
+  if (otherCount > 0) sorted.push(`<span class="theme-tag">${OTHER}(${otherCount})</span>`);
   return `<div class="theme-list">${sorted.join('')}</div>`;
 }
 

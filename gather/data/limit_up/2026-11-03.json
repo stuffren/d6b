@@ -3,6 +3,31 @@
   "trade_date": "2026-11-03",
   "themes": [
     {
+      "name": "大农业",
+      "type": "sector",
+      "reason": "生猪养殖景气回升，农业现代化政策支持"
+    },
+    {
+      "name": "医药",
+      "type": "sector",
+      "reason": "创新药出海与基药目录调整，CRO订单回暖"
+    },
+    {
+      "name": "AI应用",
+      "type": "sector",
+      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+    },
+    {
+      "name": "商业航天",
+      "type": "sector",
+      "reason": "商业航天板块当日涨停"
+    },
+    {
+      "name": "大消费",
+      "type": "sector",
+      "reason": "消费刺激政策落地，可选消费需求边际修复"
+    },
+    {
       "name": "文化传媒",
       "type": "sector",
       "reason": "AI短剧与微短剧密集落地，影视院线内容供给回暖"
@@ -13,14 +38,29 @@
       "reason": "电子化学品国产替代加速，化工品价格企稳回升"
     },
     {
+      "name": "海峡两岸",
+      "type": "sector",
+      "reason": "两岸融合政策预期升温，福建区域标的资金关注"
+    },
+    {
       "name": "汽车",
       "type": "sector",
       "reason": "整车智能化带动零部件订单，出口与新车周期共振"
     },
     {
-      "name": "机器人",
+      "name": "新能源电池",
       "type": "sector",
-      "reason": "特斯拉Optimus量产预期升温，人形机器人核心零部件订单落地"
+      "reason": "固态电池产业化提速，储能装机与锂电材料需求共振"
+    },
+    {
+      "name": "地产产业链",
+      "type": "sector",
+      "reason": "地产政策持续放松，家居与建材需求边际改善"
+    },
+    {
+      "name": "冰雪经济",
+      "type": "sector",
+      "reason": "寒潮与冰雪季客流回升，寒区旅游与相关保障需求提升"
     },
     {
       "name": "光伏",
@@ -28,19 +68,39 @@
       "reason": "光伏板块当日涨停"
     },
     {
-      "name": "电力",
+      "name": "专用设备",
       "type": "sector",
-      "reason": "迎峰度夏用电负荷创新高，电网投资加速"
+      "reason": "专用设备板块当日涨停"
+    },
+    {
+      "name": "新能源",
+      "type": "sector",
+      "reason": "新能源板块当日涨停"
+    },
+    {
+      "name": "军工",
+      "type": "sector",
+      "reason": "军工板块当日涨停"
+    },
+    {
+      "name": "机器人",
+      "type": "sector",
+      "reason": "特斯拉Optimus量产预期升温，人形机器人核心零部件订单落地"
+    },
+    {
+      "name": "算力",
+      "type": "sector",
+      "reason": "算力板块当日涨停"
+    },
+    {
+      "name": "周期资源",
+      "type": "sector",
+      "reason": "供需格局改善与价格上行，资源品估值修复驱动"
     },
     {
       "name": "生肖炒作",
       "type": "sentiment",
       "reason": "岁末生肖与谐音标的资金抱团，短线情绪驱动"
-    },
-    {
-      "name": "其他概念",
-      "type": "other",
-      "reason": "题材分散，无明确主线"
     }
   ],
   "stocks": [
@@ -50,14 +110,16 @@
       "board_count": 10,
       "seal_time": "10:19:27",
       "seal_amount": 98507469,
-      "theme": "生肖炒作",
+      "theme": "大农业",
       "reason": "水产加工+鱼粉鱼油+“羊”字辈",
       "tags": [
         "水产加工",
         "鱼粉鱼油",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "饲料",
+      "theme_source": "sector"
     },
     {
       "code": "002086",
@@ -65,7 +127,7 @@
       "board_count": 6,
       "seal_time": "09:25:00",
       "seal_amount": 215780207,
-      "theme": "生肖炒作",
+      "theme": "医药",
       "reason": "“羊”字辈+体外诊断+海参养殖+水溶性维生素试剂",
       "tags": [
         "“羊”字辈",
@@ -73,7 +135,9 @@
         "海参养殖",
         "水溶性维生素试剂"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "农产品加",
+      "theme_source": "sector"
     },
     {
       "code": "600715",
@@ -81,14 +145,16 @@
       "board_count": 6,
       "seal_time": "10:13:09",
       "seal_amount": 14123106,
-      "theme": "文化传媒",
+      "theme": "AI应用",
       "reason": "AI漫剧+游戏运营+影院多元业态",
       "tags": [
         "AI漫剧",
         "游戏运营",
         "影院多元业态"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "游戏Ⅱ",
+      "theme_source": "sector"
     },
     {
       "code": "600261",
@@ -96,7 +162,7 @@
       "board_count": 5,
       "seal_time": "09:25:02",
       "seal_amount": 198822813,
-      "theme": "生肖炒作",
+      "theme": "商业航天",
       "reason": "商业航天+激光通信+照明+“羊”字辈",
       "tags": [
         "商业航天",
@@ -104,7 +170,9 @@
         "照明",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "照明设备",
+      "theme_source": "sector"
     },
     {
       "code": "000995",
@@ -112,13 +180,15 @@
       "board_count": 4,
       "seal_time": "09:25:00",
       "seal_amount": 138031608,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "白酒+老窖池",
       "tags": [
         "白酒",
         "老窖池"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "白酒Ⅱ",
+      "theme_source": "sector"
     },
     {
       "code": "601599",
@@ -126,14 +196,16 @@
       "board_count": 2,
       "seal_time": "09:25:00",
       "seal_amount": 155809396,
-      "theme": "其他概念",
+      "theme": "AI应用",
       "reason": "AI影视+微短剧+三季报增长",
       "tags": [
         "AI影视",
         "微短剧",
         "三季报增长"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "纺织制造",
+      "theme_source": "sector"
     },
     {
       "code": "600892",
@@ -148,7 +220,9 @@
         "三季报减亏",
         "股权转让"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "游戏Ⅱ",
+      "theme_source": "sector"
     },
     {
       "code": "002827",
@@ -157,14 +231,16 @@
       "seal_time": "09:25:00",
       "seal_amount": 549678528,
       "theme": "电子化学品",
-      "reason": "重组复牌+拟注铜锂矿+民爆+西藏",
+      "reason": "重组复牌+拟注铜锂矿+民爆+西藏国资",
       "tags": [
         "重组复牌",
         "拟注铜锂矿",
         "民爆",
-        "西藏"
+        "西藏国资"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
     },
     {
       "code": "603258",
@@ -179,7 +255,9 @@
         "漫剧",
         "衍生品"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "游戏Ⅱ",
+      "theme_source": "sector"
     },
     {
       "code": "605577",
@@ -194,7 +272,9 @@
         "出版发行",
         "数字出版"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "出版",
+      "theme_source": "sector"
     },
     {
       "code": "002292",
@@ -202,7 +282,7 @@
       "board_count": 2,
       "seal_time": "09:30:09",
       "seal_amount": 121548060,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "智能内容制作+喜羊羊+潮玩品牌+三季报增长",
       "tags": [
         "智能内容制作",
@@ -210,7 +290,9 @@
         "潮玩品牌",
         "三季报增长"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "文娱用品",
+      "theme_source": "sector"
     },
     {
       "code": "002029",
@@ -218,7 +300,7 @@
       "board_count": 2,
       "seal_time": "09:32:24",
       "seal_amount": 110691115,
-      "theme": "其他概念",
+      "theme": "海峡两岸",
       "reason": "夹克男装+投资科技+基金备案+海峡两岸",
       "tags": [
         "夹克男装",
@@ -226,7 +308,9 @@
         "基金备案",
         "海峡两岸"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "服装家纺",
+      "theme_source": "sector"
     },
     {
       "code": "002088",
@@ -234,14 +318,16 @@
       "board_count": 2,
       "seal_time": "09:39:03",
       "seal_amount": 28880110,
-      "theme": "生肖炒作",
+      "theme": "电子化学品",
       "reason": "陶瓷纤维+锂电隔热+“羊”字辈",
       "tags": [
         "陶瓷纤维",
         "锂电隔热",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "装修建材",
+      "theme_source": "sector"
     },
     {
       "code": "000599",
@@ -250,14 +336,16 @@
       "seal_time": "09:43:33",
       "seal_amount": 42435450,
       "theme": "汽车",
-      "reason": "轮胎+锦湖并表+并购重组+青岛",
+      "reason": "轮胎+锦湖并表+并购重组+青岛国资",
       "tags": [
         "轮胎",
         "锦湖并表",
         "并购重组",
-        "青岛"
+        "青岛国资"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
     },
     {
       "code": "002058",
@@ -265,14 +353,16 @@
       "board_count": 2,
       "seal_time": "09:48:48",
       "seal_amount": 73327439,
-      "theme": "其他概念",
+      "theme": "新能源电池",
       "reason": "固态电池+铝塑膜+汽车检具",
       "tags": [
         "固态电池",
         "铝塑膜",
         "汽车检具"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
     },
     {
       "code": "600293",
@@ -280,14 +370,16 @@
       "board_count": 2,
       "seal_time": "09:54:24",
       "seal_amount": 61149000,
-      "theme": "其他概念",
+      "theme": "地产产业链",
       "reason": "赛纬重组+锂电电解液+浮法玻璃",
       "tags": [
         "赛纬重组",
         "锂电电解液",
         "浮法玻璃"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "玻璃玻纤",
+      "theme_source": "sector"
     },
     {
       "code": "601188",
@@ -295,13 +387,15 @@
       "board_count": 2,
       "seal_time": "11:00:48",
       "seal_amount": 11983323,
-      "theme": "其他概念",
+      "theme": "冰雪经济",
       "reason": "冰雪旅游保障+高速公路运营",
       "tags": [
         "冰雪旅游保障",
         "高速公路运营"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "铁路公路",
+      "theme_source": "sector"
     },
     {
       "code": "002578",
@@ -309,7 +403,7 @@
       "board_count": 2,
       "seal_time": "13:00:03",
       "seal_amount": 23577832,
-      "theme": "其他概念",
+      "theme": "光伏",
       "reason": "光伏边框+液冷铝材+机器人布局+三季报扭亏",
       "tags": [
         "光伏边框",
@@ -317,7 +411,9 @@
         "机器人布局",
         "三季报扭亏"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "工业金属",
+      "theme_source": "sector"
     },
     {
       "code": "002652",
@@ -333,7 +429,9 @@
         "三季报减亏",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "装修建材",
+      "theme_source": "sentiment"
     },
     {
       "code": "603289",
@@ -341,7 +439,7 @@
       "board_count": 1,
       "seal_time": "09:25:01",
       "seal_amount": 33655938,
-      "theme": "机器人",
+      "theme": "专用设备",
       "reason": "拟收购半导体公司+一体化压铸+汽车注塑+海外业务",
       "tags": [
         "拟收购半导体公司",
@@ -349,7 +447,9 @@
         "汽车注塑",
         "海外业务"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "专用设备",
+      "theme_source": "sector"
     },
     {
       "code": "605388",
@@ -357,14 +457,16 @@
       "board_count": 1,
       "seal_time": "09:25:01",
       "seal_amount": 34249564,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "益生菌食品+益生菌出海+菌株研发",
       "tags": [
         "益生菌食品",
         "益生菌出海",
         "菌株研发"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "饮料乳品",
+      "theme_source": "sector"
     },
     {
       "code": "002692",
@@ -372,13 +474,15 @@
       "board_count": 1,
       "seal_time": "09:30:00",
       "seal_amount": 35761154,
-      "theme": "其他概念",
+      "theme": "新能源",
       "reason": "拟收购中复碳芯股权+电线电缆",
       "tags": [
         "拟收购中复碳芯股权",
         "电线电缆"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电网设备",
+      "theme_source": "sector"
     },
     {
       "code": "002105",
@@ -392,7 +496,9 @@
         "外骨骼机器人",
         "自行车配件"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "摩托车及",
+      "theme_source": "sector"
     },
     {
       "code": "600358",
@@ -400,7 +506,7 @@
       "board_count": 1,
       "seal_time": "09:32:11",
       "seal_amount": 30720298,
-      "theme": "文化传媒",
+      "theme": "大消费",
       "reason": "互联网营销+饮用水+跨境电商+三季报增长",
       "tags": [
         "互联网营销",
@@ -408,7 +514,9 @@
         "跨境电商",
         "三季报增长"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "广告营销",
+      "theme_source": "sector"
     },
     {
       "code": "603381",
@@ -424,7 +532,9 @@
         "人形机器人",
         "三季报增长"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "光伏设备",
+      "theme_source": "sector"
     },
     {
       "code": "002580",
@@ -432,7 +542,7 @@
       "board_count": 1,
       "seal_time": "09:35:45",
       "seal_amount": 256944213,
-      "theme": "生肖炒作",
+      "theme": "新能源电池",
       "reason": "固态电池+液冷储能+算力+“羊”字辈",
       "tags": [
         "固态电池",
@@ -440,7 +550,9 @@
         "算力",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
     },
     {
       "code": "600558",
@@ -448,7 +560,7 @@
       "board_count": 1,
       "seal_time": "09:37:28",
       "seal_amount": 85505971,
-      "theme": "机器人",
+      "theme": "军工",
       "reason": "机器人焊接材料+可控核聚变+航空航天+“羊”字辈",
       "tags": [
         "机器人焊接材料",
@@ -456,7 +568,9 @@
         "航空航天",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "通用设备",
+      "theme_source": "sector"
     },
     {
       "code": "603906",
@@ -464,15 +578,16 @@
       "board_count": 1,
       "seal_time": "09:47:13",
       "seal_amount": 76726712,
-      "theme": "其他概念",
-      "reason": "固态电池材料+磷酸铁锂+液冷+三季报扭亏",
+      "theme": "新能源电池",
+      "reason": "固态电池材料+磷酸铁锂+三季报扭亏",
       "tags": [
         "固态电池材料",
         "磷酸铁锂",
-        "液冷",
         "三季报扭亏"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
     },
     {
       "code": "000591",
@@ -480,14 +595,16 @@
       "board_count": 1,
       "seal_time": "09:47:45",
       "seal_amount": 90500571,
-      "theme": "电力",
+      "theme": "机器人",
       "reason": "光伏电站+机器人概念+“羊”字辈",
       "tags": [
         "光伏电站",
         "机器人概念",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电力",
+      "theme_source": "sector"
     },
     {
       "code": "605378",
@@ -495,14 +612,15 @@
       "board_count": 1,
       "seal_time": "09:49:25",
       "seal_amount": 54691496,
-      "theme": "其他概念",
-      "reason": "锌锰电池+锂电池+海外基地",
+      "theme": "新能源电池",
+      "reason": "锌锰电池+锂电池",
       "tags": [
         "锌锰电池",
-        "锂电池",
-        "海外基地"
+        "锂电池"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
     },
     {
       "code": "002300",
@@ -510,7 +628,7 @@
       "board_count": 1,
       "seal_time": "09:51:06",
       "seal_amount": 52517072,
-      "theme": "生肖炒作",
+      "theme": "海峡两岸",
       "reason": "电线电缆+海底电缆+海峡两岸+“羊”字辈",
       "tags": [
         "电线电缆",
@@ -518,7 +636,9 @@
         "海峡两岸",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电网设备",
+      "theme_source": "sector"
     },
     {
       "code": "002805",
@@ -526,14 +646,16 @@
       "board_count": 1,
       "seal_time": "09:55:54",
       "seal_amount": 89450737,
-      "theme": "其他概念",
+      "theme": "新能源电池",
       "reason": "固态电池+磷酸铁锂+比亚迪合作",
       "tags": [
         "固态电池",
         "磷酸铁锂",
         "比亚迪合作"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
     },
     {
       "code": "600327",
@@ -541,13 +663,15 @@
       "board_count": 1,
       "seal_time": "09:57:28",
       "seal_amount": 23275545,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "百货零售+医疗服务",
       "tags": [
         "百货零售",
         "医疗服务"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "一般零售",
+      "theme_source": "sector"
     },
     {
       "code": "600802",
@@ -555,14 +679,16 @@
       "board_count": 1,
       "seal_time": "10:00:10",
       "seal_amount": 33012330,
-      "theme": "其他概念",
-      "reason": "水泥熟料+重点工程+福建",
+      "theme": "地产产业链",
+      "reason": "水泥熟料+重点工程+福建国资",
       "tags": [
         "水泥熟料",
         "重点工程",
-        "福建"
+        "福建国资"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "水泥",
+      "theme_source": "sector"
     },
     {
       "code": "000679",
@@ -570,15 +696,16 @@
       "board_count": 1,
       "seal_time": "10:03:27",
       "seal_amount": 18757770,
-      "theme": "其他概念",
-      "reason": "新零售+进出口贸易+拟+入主",
+      "theme": "大消费",
+      "reason": "新零售+进出口贸易+拟国资入主",
       "tags": [
         "新零售",
         "进出口贸易",
-        "拟",
-        "入主"
+        "拟国资入主"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "一般零售",
+      "theme_source": "sector"
     },
     {
       "code": "301513",
@@ -586,14 +713,16 @@
       "board_count": 1,
       "seal_time": "10:05:39",
       "seal_amount": 55326047,
-      "theme": "其他概念",
+      "theme": "新能源电池",
       "reason": "固态电池设备+锂电智能装备+制浆龙头",
       "tags": [
         "固态电池设备",
         "锂电智能装备",
         "制浆龙头"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
     },
     {
       "code": "600241",
@@ -601,14 +730,16 @@
       "board_count": 1,
       "seal_time": "10:21:28",
       "seal_amount": 40044552,
-      "theme": "其他概念",
-      "reason": "锂电池+镍氢电池+辽宁",
+      "theme": "新能源电池",
+      "reason": "锂电池+镍氢电池+辽宁国资",
       "tags": [
         "锂电池",
         "镍氢电池",
-        "辽宁"
+        "辽宁国资"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
     },
     {
       "code": "603402",
@@ -616,15 +747,17 @@
       "board_count": 1,
       "seal_time": "10:49:12",
       "seal_amount": 96566825,
-      "theme": "其他概念",
-      "reason": "旅游演艺+旅游索道+次新股+陕西",
+      "theme": "大消费",
+      "reason": "旅游演艺+旅游索道+次新股+陕西国资",
       "tags": [
         "旅游演艺",
         "旅游索道",
         "次新股",
-        "陕西"
+        "陕西国资"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "旅游及景",
+      "theme_source": "sector"
     },
     {
       "code": "601566",
@@ -632,14 +765,16 @@
       "board_count": 1,
       "seal_time": "11:01:00",
       "seal_amount": 66793499,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "羊毛羊绒+男裤+海峡两岸",
       "tags": [
         "羊毛羊绒",
         "男裤",
         "海峡两岸"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "服装家纺",
+      "theme_source": "sector"
     },
     {
       "code": "000151",
@@ -647,13 +782,15 @@
       "board_count": 1,
       "seal_time": "11:14:09",
       "seal_amount": 11720560,
-      "theme": "其他概念",
+      "theme": "新能源电池",
       "reason": "成套设备出口+储能",
       "tags": [
         "成套设备出口",
         "储能"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "贸易Ⅱ",
+      "theme_source": "sector"
     },
     {
       "code": "600630",
@@ -661,14 +798,16 @@
       "board_count": 1,
       "seal_time": "11:17:44",
       "seal_amount": 47815920,
-      "theme": "其他概念",
-      "reason": "纺织服装+跨境电商+上海",
+      "theme": "大消费",
+      "reason": "纺织服装+跨境电商+上海国资",
       "tags": [
         "纺织服装",
         "跨境电商",
-        "上海"
+        "上海国资"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "服装家纺",
+      "theme_source": "sector"
     },
     {
       "code": "001318",
@@ -676,14 +815,16 @@
       "board_count": 1,
       "seal_time": "11:25:03",
       "seal_amount": 29572646,
-      "theme": "生肖炒作",
+      "theme": "大消费",
       "reason": "低温乳制品+大消费+“羊”字辈",
       "tags": [
         "低温乳制品",
         "大消费",
         "“羊”字辈"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "饮料乳品",
+      "theme_source": "sector"
     },
     {
       "code": "600778",
@@ -691,14 +832,15 @@
       "board_count": 1,
       "seal_time": "13:00:18",
       "seal_amount": 20159208,
-      "theme": "其他概念",
-      "reason": "零售+新疆商业+京东租赁",
+      "theme": "大消费",
+      "reason": "新疆商业+京东租赁",
       "tags": [
-        "零售",
         "新疆商业",
         "京东租赁"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "一般零售",
+      "theme_source": "sector"
     },
     {
       "code": "000608",
@@ -706,14 +848,16 @@
       "board_count": 1,
       "seal_time": "13:08:54",
       "seal_amount": 33496864,
-      "theme": "生肖炒作",
+      "theme": "算力",
       "reason": "商业物业+智算业务+“羊字辈”",
       "tags": [
         "商业物业",
         "智算业务",
         "“羊字辈”"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "房地产开",
+      "theme_source": "sector"
     },
     {
       "code": "601366",
@@ -721,14 +865,16 @@
       "board_count": 1,
       "seal_time": "14:01:34",
       "seal_amount": 35402459,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "零售连锁+即时零售+大消费",
       "tags": [
         "零售连锁",
         "即时零售",
         "大消费"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "一般零售",
+      "theme_source": "sector"
     },
     {
       "code": "002992",
@@ -736,7 +882,7 @@
       "board_count": 1,
       "seal_time": "14:25:21",
       "seal_amount": 1244760,
-      "theme": "其他概念",
+      "theme": "新能源电池",
       "reason": "固态电池+AI服务器+HVLP铜箔+复合铜箔",
       "tags": [
         "固态电池",
@@ -744,7 +890,9 @@
         "HVLP铜箔",
         "复合铜箔"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "光学光电",
+      "theme_source": "sector"
     },
     {
       "code": "002522",
@@ -752,7 +900,7 @@
       "board_count": 1,
       "seal_time": "14:36:39",
       "seal_amount": 83934774,
-      "theme": "其他概念",
+      "theme": "电子化学品",
       "reason": "光纤油膏+三季报增长+POF热收缩膜+子公司完成增资",
       "tags": [
         "光纤油膏",
@@ -760,7 +908,9 @@
         "POF热收缩膜",
         "子公司完成增资"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "塑料",
+      "theme_source": "sector"
     },
     {
       "code": "601123",
@@ -768,7 +918,7 @@
       "board_count": 1,
       "seal_time": "14:47:43",
       "seal_amount": 44652183,
-      "theme": "其他概念",
+      "theme": "周期资源",
       "reason": "铁精粉+采选扩能+三季报增长+次新股",
       "tags": [
         "铁精粉",
@@ -776,7 +926,9 @@
         "三季报增长",
         "次新股"
       ],
-      "is_delisting": false
+      "is_delisting": false,
+      "hybk": "冶钢原料",
+      "theme_source": "sector"
     }
   ]
 }

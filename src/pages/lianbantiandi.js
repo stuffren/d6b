@@ -1,6 +1,7 @@
 import { api } from '../lib/data.js';
 import { env } from '../env.js';
 import { cnDate, mmdd, takeLast } from '../lib/date.js';
+import { loadLadder } from '../lib/ladder.js';
 import { esc } from '../lib/format.js';
 import { siteConfig } from '../lib/site.js';
 import { headerHTML, mountHeader } from '../components/header.js';
@@ -66,26 +67,6 @@ function archiveLinkHTML(date) {
 </nav>`;
 }
 
-function mergeLadder(ladderByMonth, windowDates) {
-  const allTiers = [...new Set(Object.values(ladderByMonth).flatMap((ml) => ml.tiers))].sort((a, b) => {
-    const na = a === '8+' ? 9 : Number(a);
-    const nb = b === '8+' ? 9 : Number(b);
-    return na - nb;
-  });
-
-  const mergedCells = {};
-  const mergedDates = [...windowDates];
-
-  for (const d of windowDates) {
-    const month = d.slice(0, 7);
-    const ml = ladderByMonth[month];
-    if (!ml) continue;
-    mergedCells[d] = ml.cells?.[d] || {};
-  }
-
-  return { tiers: allTiers, dates: mergedDates, cells: mergedCells };
-}
-
 export default {
   async load() {
     const calendar = await api.calendar();
@@ -93,15 +74,7 @@ export default {
 
     const count = window.matchMedia(MOBILE_QUERY).matches ? env.mobileLadderDays : env.pageLadderDays;
     const windowDates = takeLast(allDates, count);
-    const months = [...new Set(windowDates.map((d) => d.slice(0, 7)))];
-
-    const ladders = await Promise.all(months.map((m) => api.ladder(m)));
-    const ladderByMonth = {};
-    for (const ml of ladders) {
-      ladderByMonth[ml.month] = ml;
-    }
-
-    const mergedLadder = mergeLadder(ladderByMonth, windowDates);
+    const mergedLadder = await loadLadder((m) => api.ladder(m), windowDates);
     const leaders = computeDailyLeaders(mergedLadder, windowDates);
     const stats = await api.stats();
 
