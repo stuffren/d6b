@@ -1,0 +1,1606 @@
+{
+  "schema_version": "1.0",
+  "trade_date": "2026-12-03",
+  "themes": [
+    {
+      "name": "算力",
+      "type": "sector",
+      "reason": "算力板块当日涨停"
+    },
+    {
+      "name": "电子化学品",
+      "type": "sector",
+      "reason": "电子化学品国产替代加速，化工品价格企稳回升"
+    },
+    {
+      "name": "AI应用",
+      "type": "sector",
+      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+    },
+    {
+      "name": "机器人",
+      "type": "sector",
+      "reason": "特斯拉Optimus量产预期升温，人形机器人核心零部件订单落地"
+    },
+    {
+      "name": "大农业",
+      "type": "sector",
+      "reason": "生猪养殖景气回升，农业现代化政策支持"
+    },
+    {
+      "name": "通信设备",
+      "type": "sector",
+      "reason": "通信设备板块当日涨停"
+    },
+    {
+      "name": "元器件",
+      "type": "sector",
+      "reason": "元器件板块当日涨停"
+    },
+    {
+      "name": "国企改革",
+      "type": "sector",
+      "reason": "国企改革板块当日涨停"
+    },
+    {
+      "name": "计算机设备",
+      "type": "sector",
+      "reason": "计算机设备板块当日涨停"
+    },
+    {
+      "name": "光伏",
+      "type": "sector",
+      "reason": "光伏板块当日涨停"
+    },
+    {
+      "name": "卫星导航",
+      "type": "sector",
+      "reason": "卫星导航板块当日涨停"
+    },
+    {
+      "name": "电力",
+      "type": "sector",
+      "reason": "迎峰度夏用电负荷创新高，电网投资加速"
+    },
+    {
+      "name": "商业航天",
+      "type": "sector",
+      "reason": "商业航天板块当日涨停"
+    },
+    {
+      "name": "专用设备",
+      "type": "sector",
+      "reason": "专用设备板块当日涨停"
+    },
+    {
+      "name": "新能源电池",
+      "type": "sector",
+      "reason": "固态电池产业化提速，储能装机与锂电材料需求共振"
+    },
+    {
+      "name": "地产产业链",
+      "type": "sector",
+      "reason": "地产政策持续放松，家居与建材需求边际改善"
+    },
+    {
+      "name": "大消费",
+      "type": "sector",
+      "reason": "消费刺激政策落地，可选消费需求边际修复"
+    },
+    {
+      "name": "PCB",
+      "type": "sector",
+      "reason": "PCB板块当日涨停"
+    },
+    {
+      "name": "AI终端",
+      "type": "sector",
+      "reason": "AI手机与AI眼镜新品密集发布，端侧AI加速渗透"
+    },
+    {
+      "name": "半导体",
+      "type": "sector",
+      "reason": "半导体板块当日涨停"
+    },
+    {
+      "name": "新能源",
+      "type": "sector",
+      "reason": "新能源板块当日涨停"
+    },
+    {
+      "name": "医药",
+      "type": "sector",
+      "reason": "创新药出海与基药目录调整，CRO订单回暖"
+    },
+    {
+      "name": "教育",
+      "type": "sector",
+      "reason": "职教与学历教育政策边际改善，教育板块关注度回升"
+    }
+  ],
+  "stocks": [
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "board_count": 7,
+      "seal_time": "09:25:00",
+      "seal_amount": 668181062,
+      "theme": "算力",
+      "reason": "华为昇腾+算力+词元工厂",
+      "tags": [
+        "华为昇腾",
+        "算力",
+        "词元工厂"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002642",
+      "name": "荣联科技",
+      "board_count": 7,
+      "seal_time": "09:32:21",
+      "seal_amount": 245931210,
+      "theme": "算力",
+      "reason": "华为昇腾+存储设备集采+算力服务+网络安全",
+      "tags": [
+        "华为昇腾",
+        "存储设备集采",
+        "算力服务",
+        "网络安全"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600722",
+      "name": "金牛化工",
+      "board_count": 4,
+      "seal_time": "09:56:25",
+      "seal_amount": 112994819,
+      "theme": "电子化学品",
+      "reason": "甲醇+风电项目+河北国资",
+      "tags": [
+        "甲醇",
+        "风电项目",
+        "河北国资"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000062",
+      "name": "深圳华强",
+      "board_count": 4,
+      "seal_time": "10:58:09",
+      "seal_amount": 177653097,
+      "theme": "算力",
+      "reason": "华为昇腾+存储芯片+AI算力",
+      "tags": [
+        "华为昇腾",
+        "存储芯片",
+        "AI算力"
+      ],
+      "is_delisting": false,
+      "hybk": "其他电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "board_count": 3,
+      "seal_time": "09:30:50",
+      "seal_amount": 72322509,
+      "theme": "AI应用",
+      "reason": "抗量子密码+AI安全+网络安全",
+      "tags": [
+        "抗量子密码",
+        "AI安全",
+        "网络安全"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002065",
+      "name": "东华软件",
+      "board_count": 3,
+      "seal_time": "09:31:21",
+      "seal_amount": 175445478,
+      "theme": "算力",
+      "reason": "算力租赁+华为昇腾+软件+网络安全",
+      "tags": [
+        "算力租赁",
+        "华为昇腾",
+        "软件",
+        "网络安全"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002046",
+      "name": "国机精工",
+      "board_count": 3,
+      "seal_time": "09:39:03",
+      "seal_amount": 80790103,
+      "theme": "机器人",
+      "reason": "机器人轴承+金刚石散热+航天轴承",
+      "tags": [
+        "机器人轴承",
+        "金刚石散热",
+        "航天轴承"
+      ],
+      "is_delisting": false,
+      "hybk": "通用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000525",
+      "name": "红太阳",
+      "board_count": 3,
+      "seal_time": "09:57:21",
+      "seal_amount": 80005855,
+      "theme": "大农业",
+      "reason": "百草枯龙头+农业无人机+合成生物",
+      "tags": [
+        "百草枯龙头",
+        "农业无人机",
+        "合成生物"
+      ],
+      "is_delisting": false,
+      "hybk": "农化制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002971",
+      "name": "和远气体",
+      "board_count": 3,
+      "seal_time": "10:19:00",
+      "seal_amount": 33422617,
+      "theme": "电子化学品",
+      "reason": "氟化工+电子特气",
+      "tags": [
+        "氟化工",
+        "电子特气"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003007",
+      "name": "直真科技",
+      "board_count": 3,
+      "seal_time": "10:47:18",
+      "seal_amount": 14127946,
+      "theme": "算力",
+      "reason": "算力租赁+华为昇腾+算力调度",
+      "tags": [
+        "算力租赁",
+        "华为昇腾",
+        "算力调度"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "board_count": 3,
+      "seal_time": "13:00:21",
+      "seal_amount": 30413450,
+      "theme": "AI应用",
+      "reason": "数据安全+商用密码+抗量子密码",
+      "tags": [
+        "数据安全",
+        "商用密码",
+        "抗量子密码"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003040",
+      "name": "楚天龙",
+      "board_count": 3,
+      "seal_time": "14:03:00",
+      "seal_amount": 45718654,
+      "theme": "通信设备",
+      "reason": "量子加密技术+数字安全+eSIM+数字人民币",
+      "tags": [
+        "量子加密技术",
+        "数字安全",
+        "eSIM",
+        "数字人民币"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002037",
+      "name": "保利联合",
+      "board_count": 2,
+      "seal_time": "09:25:00",
+      "seal_amount": 133739114,
+      "theme": "电子化学品",
+      "reason": "民爆一体化+电子雷管+资产注入预期",
+      "tags": [
+        "民爆一体化",
+        "电子雷管",
+        "资产注入预期"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603206",
+      "name": "嘉环科技",
+      "board_count": 2,
+      "seal_time": "09:25:02",
+      "seal_amount": 126899982,
+      "theme": "算力",
+      "reason": "算力租赁+嘉链AI平台+AI人才基地",
+      "tags": [
+        "算力租赁",
+        "嘉链AI平台",
+        "AI人才基地"
+      ],
+      "is_delisting": false,
+      "hybk": "通信服务",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000536",
+      "name": "华映科技",
+      "board_count": 2,
+      "seal_time": "09:30:00",
+      "seal_amount": 177395710,
+      "theme": "元器件",
+      "reason": "显示面板+华为概念+诉讼执行和解+福建国资",
+      "tags": [
+        "显示面板",
+        "华为概念",
+        "诉讼执行和解",
+        "福建国资"
+      ],
+      "is_delisting": false,
+      "hybk": "光学光电",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002767",
+      "name": "先锋电子",
+      "board_count": 2,
+      "seal_time": "09:31:51",
+      "seal_amount": 335266844,
+      "theme": "机器人",
+      "reason": "机器人+智慧燃气+华为认证",
+      "tags": [
+        "机器人",
+        "智慧燃气",
+        "华为认证"
+      ],
+      "is_delisting": false,
+      "hybk": "通用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600560",
+      "name": "金自天正",
+      "board_count": 2,
+      "seal_time": "09:34:46",
+      "seal_amount": 40044671,
+      "theme": "国企改革",
+      "reason": "冶金自动化+工业机器人+国企改革",
+      "tags": [
+        "冶金自动化",
+        "工业机器人",
+        "国企改革"
+      ],
+      "is_delisting": false,
+      "hybk": "专用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002265",
+      "name": "建设工业",
+      "board_count": 2,
+      "seal_time": "09:37:39",
+      "seal_amount": 30690732,
+      "theme": "机器人",
+      "reason": "机器人+物理AI+兵装重组",
+      "tags": [
+        "机器人",
+        "物理AI",
+        "兵装重组"
+      ],
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603583",
+      "name": "捷昌驱动",
+      "board_count": 2,
+      "seal_time": "09:52:53",
+      "seal_amount": 91570704,
+      "theme": "机器人",
+      "reason": "人形机器人+机器人执行器",
+      "tags": [
+        "人形机器人",
+        "机器人执行器"
+      ],
+      "is_delisting": false,
+      "hybk": "自动化设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002268",
+      "name": "电科网安",
+      "board_count": 2,
+      "seal_time": "13:00:12",
+      "seal_amount": 26133611,
+      "theme": "计算机设备",
+      "reason": "量子数据专线+卫星互联网安全+密码安全",
+      "tags": [
+        "量子数据专线",
+        "卫星互联网安全",
+        "密码安全"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002076",
+      "name": "星光股份",
+      "board_count": 2,
+      "seal_time": "13:00:27",
+      "seal_amount": 23896782,
+      "theme": "光伏",
+      "reason": "信息安全+半导体LED封装+光伏组件",
+      "tags": [
+        "信息安全",
+        "半导体LED封装",
+        "光伏组件"
+      ],
+      "is_delisting": false,
+      "hybk": "照明设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688489",
+      "name": "三未信安",
+      "board_count": 2,
+      "seal_time": "13:01:10",
+      "seal_amount": 22249684,
+      "theme": "机器人",
+      "reason": "抗量子密码+网络安全+人形机器人",
+      "tags": [
+        "抗量子密码",
+        "网络安全",
+        "人形机器人"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688030",
+      "name": "山石网科",
+      "board_count": 2,
+      "seal_time": "14:11:38",
+      "seal_amount": 14922518,
+      "theme": "AI应用",
+      "reason": "网络安全+量子密码+ASIC芯片+海外业务放量",
+      "tags": [
+        "网络安全",
+        "量子密码",
+        "ASIC芯片",
+        "海外业务放量"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600198",
+      "name": "大唐电信",
+      "board_count": 2,
+      "seal_time": "14:19:40",
+      "seal_amount": 74605440,
+      "theme": "卫星导航",
+      "reason": "抗量子芯片+安全芯片+卫星通信",
+      "tags": [
+        "抗量子芯片",
+        "安全芯片",
+        "卫星通信"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002388",
+      "name": "新亚制程",
+      "board_count": 2,
+      "seal_time": "14:34:51",
+      "seal_amount": 28260491,
+      "theme": "电力",
+      "reason": "电子特气+启元气体收购+AI服务器电源+电解液",
+      "tags": [
+        "电子特气",
+        "启元气体收购",
+        "AI服务器电源",
+        "电解液"
+      ],
+      "is_delisting": false,
+      "hybk": "其他电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002226",
+      "name": "江南化工",
+      "board_count": 1,
+      "seal_time": "09:25:00",
+      "seal_amount": 893209865,
+      "theme": "电子化学品",
+      "reason": "中国特种化工集团+实控人变更+民爆",
+      "tags": [
+        "中国特种化工集团",
+        "实控人变更",
+        "民爆"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002246",
+      "name": "北化股份",
+      "board_count": 1,
+      "seal_time": "09:25:00",
+      "seal_amount": 588136598,
+      "theme": "商业航天",
+      "reason": "中国特种化工集团+硝化棉+商业航天",
+      "tags": [
+        "中国特种化工集团",
+        "硝化棉",
+        "商业航天"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600378",
+      "name": "昊华科技",
+      "board_count": 1,
+      "seal_time": "09:25:01",
+      "seal_amount": 465917631,
+      "theme": "电子化学品",
+      "reason": "六氟化钨涨价+电子特气+AI液冷",
+      "tags": [
+        "六氟化钨涨价",
+        "电子特气",
+        "AI液冷"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002096",
+      "name": "易普力",
+      "board_count": 1,
+      "seal_time": "09:30:00",
+      "seal_amount": 39937677,
+      "theme": "电子化学品",
+      "reason": "中国特化集团概念+民爆一体化",
+      "tags": [
+        "中国特化集团概念",
+        "民爆一体化"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600500",
+      "name": "中化国际",
+      "board_count": 1,
+      "seal_time": "09:30:09",
+      "seal_amount": 107210520,
+      "theme": "电子化学品",
+      "reason": "PPE树脂+化工新材料+拟收购南通星辰",
+      "tags": [
+        "PPE树脂",
+        "化工新材料",
+        "拟收购南通星辰"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "605289",
+      "name": "罗曼股份",
+      "board_count": 1,
+      "seal_time": "09:30:29",
+      "seal_amount": 116390264,
+      "theme": "算力",
+      "reason": "AI算力+算力设备+三季报增长",
+      "tags": [
+        "AI算力",
+        "算力设备",
+        "三季报增长"
+      ],
+      "is_delisting": false,
+      "hybk": "专业工程",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600579",
+      "name": "中化装备",
+      "board_count": 1,
+      "seal_time": "09:30:37",
+      "seal_amount": 12118190,
+      "theme": "专用设备",
+      "reason": "并购重组+熔盐储能",
+      "tags": [
+        "并购重组",
+        "熔盐储能"
+      ],
+      "is_delisting": false,
+      "hybk": "专用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "301212",
+      "name": "联盛化学",
+      "board_count": 1,
+      "seal_time": "09:31:00",
+      "seal_amount": 21225200,
+      "theme": "电子化学品",
+      "reason": "电子化学品+湿电子化学品+半导体清洗",
+      "tags": [
+        "电子化学品",
+        "湿电子化学品",
+        "半导体清洗"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600470",
+      "name": "六国化工",
+      "board_count": 1,
+      "seal_time": "09:31:35",
+      "seal_amount": 23274367,
+      "theme": "电子化学品",
+      "reason": "精制磷酸+磷复肥+化工",
+      "tags": [
+        "精制磷酸",
+        "磷复肥",
+        "化工"
+      ],
+      "is_delisting": false,
+      "hybk": "农化制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002232",
+      "name": "启明信息",
+      "board_count": 1,
+      "seal_time": "09:32:06",
+      "seal_amount": 34462683,
+      "theme": "算力",
+      "reason": "数据中心+车路云+具身智能+网络安全",
+      "tags": [
+        "数据中心",
+        "车路云",
+        "具身智能",
+        "网络安全"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603169",
+      "name": "兰石重装",
+      "board_count": 1,
+      "seal_time": "09:34:10",
+      "seal_amount": 54378894,
+      "theme": "专用设备",
+      "reason": "核氢储+乙烯塔交付+甘肃国资",
+      "tags": [
+        "核氢储",
+        "乙烯塔交付",
+        "甘肃国资"
+      ],
+      "is_delisting": false,
+      "hybk": "专用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001223",
+      "name": "欧克科技",
+      "board_count": 1,
+      "seal_time": "09:34:21",
+      "seal_amount": 30381533,
+      "theme": "专用设备",
+      "reason": "PCB设备+PI膜+生活用纸装备",
+      "tags": [
+        "PCB设备",
+        "PI膜",
+        "生活用纸装备"
+      ],
+      "is_delisting": false,
+      "hybk": "自动化设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "300641",
+      "name": "正丹股份",
+      "board_count": 1,
+      "seal_time": "09:37:18",
+      "seal_amount": 97835436,
+      "theme": "电子化学品",
+      "reason": "TMA+化工+境外销售",
+      "tags": [
+        "TMA",
+        "化工",
+        "境外销售"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002131",
+      "name": "利欧股份",
+      "board_count": 1,
+      "seal_time": "09:37:33",
+      "seal_amount": 320161600,
+      "theme": "机器人",
+      "reason": "AI营销+液冷泵",
+      "tags": [
+        "AI营销",
+        "液冷泵"
+      ],
+      "is_delisting": false,
+      "hybk": "通用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002383",
+      "name": "合众思壮",
+      "board_count": 1,
+      "seal_time": "09:37:33",
+      "seal_amount": 28815935,
+      "theme": "商业航天",
+      "reason": "商业航天+北斗导航+农机自动驾驶",
+      "tags": [
+        "商业航天",
+        "北斗导航",
+        "农机自动驾驶"
+      ],
+      "is_delisting": false,
+      "hybk": "军工电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603977",
+      "name": "国泰集团",
+      "board_count": 1,
+      "seal_time": "09:40:35",
+      "seal_amount": 11742024,
+      "theme": "电子化学品",
+      "reason": "民爆+钽铌+江西国资",
+      "tags": [
+        "民爆",
+        "钽铌",
+        "江西国资"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002058",
+      "name": "紫竹高科",
+      "board_count": 1,
+      "seal_time": "09:40:39",
+      "seal_amount": 84416432,
+      "theme": "新能源电池",
+      "reason": "固态电池+铝塑膜+汽车检具",
+      "tags": [
+        "固态电池",
+        "铝塑膜",
+        "汽车检具"
+      ],
+      "is_delisting": false,
+      "hybk": "电池",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603738",
+      "name": "泰晶科技",
+      "board_count": 1,
+      "seal_time": "09:43:30",
+      "seal_amount": 73353828,
+      "theme": "通信设备",
+      "reason": "光模块晶振+BAW振荡器+定增扩产",
+      "tags": [
+        "光模块晶振",
+        "BAW振荡器",
+        "定增扩产"
+      ],
+      "is_delisting": false,
+      "hybk": "元件",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600212",
+      "name": "绿能慧充",
+      "board_count": 1,
+      "seal_time": "09:44:21",
+      "seal_amount": 36640100,
+      "theme": "新能源电池",
+      "reason": "充电桩+储能+重载无人机",
+      "tags": [
+        "充电桩",
+        "储能",
+        "重载无人机"
+      ],
+      "is_delisting": false,
+      "hybk": "其他电源",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000668",
+      "name": "荣丰控股",
+      "board_count": 1,
+      "seal_time": "09:44:33",
+      "seal_amount": 56641024,
+      "theme": "地产产业链",
+      "reason": "跨境物流+物业管理+控制权变更",
+      "tags": [
+        "跨境物流",
+        "物业管理",
+        "控制权变更"
+      ],
+      "is_delisting": false,
+      "hybk": "房地产开",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001322",
+      "name": "箭牌家居",
+      "board_count": 1,
+      "seal_time": "09:46:36",
+      "seal_amount": 17826200,
+      "theme": "大消费",
+      "reason": "智能卫浴+智能马桶+鸿蒙智选",
+      "tags": [
+        "智能卫浴",
+        "智能马桶",
+        "鸿蒙智选"
+      ],
+      "is_delisting": false,
+      "hybk": "家居用品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000564",
+      "name": "供销大集",
+      "board_count": 1,
+      "seal_time": "09:47:30",
+      "seal_amount": 58090274,
+      "theme": "大消费",
+      "reason": "供销社+城乡流通",
+      "tags": [
+        "供销社",
+        "城乡流通"
+      ],
+      "is_delisting": false,
+      "hybk": "一般零售",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002152",
+      "name": "广电运通",
+      "board_count": 1,
+      "seal_time": "09:48:27",
+      "seal_amount": 26535068,
+      "theme": "算力",
+      "reason": "算力租赁+昇腾+机器人",
+      "tags": [
+        "算力租赁",
+        "昇腾",
+        "机器人"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002783",
+      "name": "凯龙股份",
+      "board_count": 1,
+      "seal_time": "09:52:21",
+      "seal_amount": 46535853,
+      "theme": "电子化学品",
+      "reason": "民爆+矿山总承包+湖北国资",
+      "tags": [
+        "民爆",
+        "矿山总承包",
+        "湖北国资"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603227",
+      "name": "雪峰科技",
+      "board_count": 1,
+      "seal_time": "09:54:17",
+      "seal_amount": 40700892,
+      "theme": "电子化学品",
+      "reason": "民爆概念+硝酸铵+新疆国资",
+      "tags": [
+        "民爆概念",
+        "硝酸铵",
+        "新疆国资"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003042",
+      "name": "中农联合",
+      "board_count": 1,
+      "seal_time": "09:55:39",
+      "seal_amount": 14293149,
+      "theme": "大农业",
+      "reason": "农药原药+草甘膦+供销社",
+      "tags": [
+        "农药原药",
+        "草甘膦",
+        "供销社"
+      ],
+      "is_delisting": false,
+      "hybk": "农化制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600328",
+      "name": "中盐化工",
+      "board_count": 1,
+      "seal_time": "09:55:49",
+      "seal_amount": 16480800,
+      "theme": "电子化学品",
+      "reason": "天然碱项目+纯碱+化学原料",
+      "tags": [
+        "天然碱项目",
+        "纯碱",
+        "化学原料"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "301518",
+      "name": "长华化学",
+      "board_count": 1,
+      "seal_time": "09:56:27",
+      "seal_amount": 50599956,
+      "theme": "电子化学品",
+      "reason": "二氧化碳聚醚+聚醚",
+      "tags": [
+        "二氧化碳聚醚",
+        "聚醚"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "601678",
+      "name": "滨化股份",
+      "board_count": 1,
+      "seal_time": "09:59:06",
+      "seal_amount": 67188995,
+      "theme": "电子化学品",
+      "reason": "环氧丙烷+电子级氢氟酸+氟化工",
+      "tags": [
+        "环氧丙烷",
+        "电子级氢氟酸",
+        "氟化工"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002069",
+      "name": "獐子岛",
+      "board_count": 1,
+      "seal_time": "10:01:51",
+      "seal_amount": 33096681,
+      "theme": "大农业",
+      "reason": "水产养殖+海洋牧场+国企改革",
+      "tags": [
+        "水产养殖",
+        "海洋牧场",
+        "国企改革"
+      ],
+      "is_delisting": false,
+      "hybk": "渔业",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000691",
+      "name": "亚太实业",
+      "board_count": 1,
+      "seal_time": "10:04:39",
+      "seal_amount": 26479900,
+      "theme": "电子化学品",
+      "reason": "农药中间体+化工+司法拍卖",
+      "tags": [
+        "农药中间体",
+        "化工",
+        "司法拍卖"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002909",
+      "name": "集泰股份",
+      "board_count": 1,
+      "seal_time": "10:05:30",
+      "seal_amount": 80369544,
+      "theme": "电子化学品",
+      "reason": "液冷硅油+PCB三防漆+有机硅+政府补助",
+      "tags": [
+        "液冷硅油",
+        "PCB三防漆",
+        "有机硅",
+        "政府补助"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "605198",
+      "name": "安德利",
+      "board_count": 1,
+      "seal_time": "10:08:53",
+      "seal_amount": 73529961,
+      "theme": "PCB",
+      "reason": "覆铜板+浓缩果汁",
+      "tags": [
+        "覆铜板",
+        "浓缩果汁"
+      ],
+      "is_delisting": false,
+      "hybk": "农产品加",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001308",
+      "name": "康冠科技",
+      "board_count": 1,
+      "seal_time": "10:16:30",
+      "seal_amount": 4261866,
+      "theme": "AI终端",
+      "reason": "AI眼镜+端侧AI+智能显示",
+      "tags": [
+        "AI眼镜",
+        "端侧AI",
+        "智能显示"
+      ],
+      "is_delisting": false,
+      "hybk": "光学光电",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003017",
+      "name": "大洋生物",
+      "board_count": 1,
+      "seal_time": "10:17:39",
+      "seal_amount": 13075984,
+      "theme": "电子化学品",
+      "reason": "化工+碳酸钾+食品添加剂",
+      "tags": [
+        "化工",
+        "碳酸钾",
+        "食品添加剂"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002549",
+      "name": "凯美特气",
+      "board_count": 1,
+      "seal_time": "10:18:33",
+      "seal_amount": 97898484,
+      "theme": "电子化学品",
+      "reason": "氟化工+光刻气+电子特气",
+      "tags": [
+        "氟化工",
+        "光刻气",
+        "电子特气"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688146",
+      "name": "中船特气",
+      "board_count": 1,
+      "seal_time": "10:19:15",
+      "seal_amount": 106882240,
+      "theme": "半导体",
+      "reason": "六氟化钨+存储芯片+半导体材料",
+      "tags": [
+        "六氟化钨",
+        "存储芯片",
+        "半导体材料"
+      ],
+      "is_delisting": false,
+      "hybk": "半导体",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002407",
+      "name": "多氟多",
+      "board_count": 1,
+      "seal_time": "10:24:48",
+      "seal_amount": 224108662,
+      "theme": "电子化学品",
+      "reason": "氟化工+六氟磷酸锂+半导体级氢氟酸",
+      "tags": [
+        "氟化工",
+        "六氟磷酸锂",
+        "半导体级氢氟酸"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002915",
+      "name": "中欣氟材",
+      "board_count": 1,
+      "seal_time": "10:26:30",
+      "seal_amount": 23155869,
+      "theme": "电子化学品",
+      "reason": "氟化工+中国特化集团+新能源材料",
+      "tags": [
+        "氟化工",
+        "中国特化集团",
+        "新能源材料"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002809",
+      "name": "红墙股份",
+      "board_count": 1,
+      "seal_time": "10:29:18",
+      "seal_amount": 14752889,
+      "theme": "电子化学品",
+      "reason": "环氧丙烷+精细化工+产能爬坡",
+      "tags": [
+        "环氧丙烷",
+        "精细化工",
+        "产能爬坡"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003002",
+      "name": "壶化股份",
+      "board_count": 1,
+      "seal_time": "10:37:48",
+      "seal_amount": 27231913,
+      "theme": "机器人",
+      "reason": "民爆+机器人+军工",
+      "tags": [
+        "民爆",
+        "机器人",
+        "军工"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001255",
+      "name": "博菲电气",
+      "board_count": 1,
+      "seal_time": "10:40:06",
+      "seal_amount": 30290082,
+      "theme": "新能源",
+      "reason": "拟回购+绝缘材料+风电",
+      "tags": [
+        "拟回购",
+        "绝缘材料",
+        "风电"
+      ],
+      "is_delisting": false,
+      "hybk": "塑料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603823",
+      "name": "百合花",
+      "board_count": 1,
+      "seal_time": "10:42:36",
+      "seal_amount": 23782478,
+      "theme": "电子化学品",
+      "reason": "光刻胶+有机颜料+化工",
+      "tags": [
+        "光刻胶",
+        "有机颜料",
+        "化工"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001358",
+      "name": "兴欣新材",
+      "board_count": 1,
+      "seal_time": "11:10:24",
+      "seal_amount": 109433691,
+      "theme": "电子化学品",
+      "reason": "光刻胶+电子化学品项目",
+      "tags": [
+        "光刻胶",
+        "电子化学品项目"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "301311",
+      "name": "昆船智能",
+      "board_count": 1,
+      "seal_time": "11:12:33",
+      "seal_amount": 56001810,
+      "theme": "机器人",
+      "reason": "智能物流+机器人+烟草装备+中船系",
+      "tags": [
+        "智能物流",
+        "机器人",
+        "烟草装备",
+        "中船系"
+      ],
+      "is_delisting": false,
+      "hybk": "通用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002316",
+      "name": "亚联发展",
+      "board_count": 1,
+      "seal_time": "11:15:15",
+      "seal_amount": 6961312,
+      "theme": "医药",
+      "reason": "智能电网+华为概念+合成生物+生物纤维素",
+      "tags": [
+        "智能电网",
+        "华为概念",
+        "合成生物",
+        "生物纤维素"
+      ],
+      "is_delisting": false,
+      "hybk": "综合Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "301208",
+      "name": "中亦科技",
+      "board_count": 1,
+      "seal_time": "11:18:27",
+      "seal_amount": 4623197,
+      "theme": "算力",
+      "reason": "华为昇腾+信创+智能运维",
+      "tags": [
+        "华为昇腾",
+        "信创",
+        "智能运维"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "board_count": 1,
+      "seal_time": "11:23:27",
+      "seal_amount": 104702159,
+      "theme": "AI应用",
+      "reason": "定增过会+银行核心系统+量子科技+AI应用",
+      "tags": [
+        "定增过会",
+        "银行核心系统",
+        "量子科技",
+        "AI应用"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000788",
+      "name": "北大医药",
+      "board_count": 1,
+      "seal_time": "13:00:03",
+      "seal_amount": 8222379,
+      "theme": "医药",
+      "reason": "医药工业+原料制剂一体化+实控人变更",
+      "tags": [
+        "医药工业",
+        "原料制剂一体化",
+        "实控人变更"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制药",
+      "theme_source": "sector"
+    },
+    {
+      "code": "300520",
+      "name": "科大国创",
+      "board_count": 1,
+      "seal_time": "13:01:24",
+      "seal_amount": 148383512,
+      "theme": "AI应用",
+      "reason": "量子科技+AI应用+软件开发",
+      "tags": [
+        "量子科技",
+        "AI应用",
+        "软件开发"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603029",
+      "name": "天鹅股份",
+      "board_count": 1,
+      "seal_time": "13:07:21",
+      "seal_amount": 9162648,
+      "theme": "专用设备",
+      "reason": "采棉机+粮食烘干塔+供销社",
+      "tags": [
+        "采棉机",
+        "粮食烘干塔",
+        "供销社"
+      ],
+      "is_delisting": false,
+      "hybk": "专用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000545",
+      "name": "金浦钛业",
+      "board_count": 1,
+      "seal_time": "13:10:27",
+      "seal_amount": 9038800,
+      "theme": "电子化学品",
+      "reason": "钛白粉+徐州钛白复产+环保整改",
+      "tags": [
+        "钛白粉",
+        "徐州钛白复产",
+        "环保整改"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002093",
+      "name": "国脉科技",
+      "board_count": 1,
+      "seal_time": "13:16:57",
+      "seal_amount": 57138378,
+      "theme": "教育",
+      "reason": "机器人数据采集+AI养老+通信技术服务",
+      "tags": [
+        "机器人数据采集",
+        "AI养老",
+        "通信技术服务"
+      ],
+      "is_delisting": false,
+      "hybk": "教育",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002054",
+      "name": "德美化工",
+      "board_count": 1,
+      "seal_time": "13:24:57",
+      "seal_amount": 21199996,
+      "theme": "电子化学品",
+      "reason": "纺织化学品+本源量子投资+回购完成",
+      "tags": [
+        "纺织化学品",
+        "本源量子投资",
+        "回购完成"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600810",
+      "name": "神马股份",
+      "board_count": 1,
+      "seal_time": "13:30:03",
+      "seal_amount": 7288299,
+      "theme": "电子化学品",
+      "reason": "化工+尼龙66+国企改革",
+      "tags": [
+        "化工",
+        "尼龙66",
+        "国企改革"
+      ],
+      "is_delisting": false,
+      "hybk": "化学纤维",
+      "theme_source": "sector"
+    },
+    {
+      "code": "301153",
+      "name": "中科江南",
+      "board_count": 1,
+      "seal_time": "13:59:18",
+      "seal_amount": 30592584,
+      "theme": "国企改革",
+      "reason": "AI财政+数字人民币+国企改革",
+      "tags": [
+        "AI财政",
+        "数字人民币",
+        "国企改革"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "board_count": 1,
+      "seal_time": "14:00:00",
+      "seal_amount": 99428541,
+      "theme": "通信设备",
+      "reason": "网络安全+抗量子密码+数字人民币+AI智能支付",
+      "tags": [
+        "网络安全",
+        "抗量子密码",
+        "数字人民币",
+        "AI智能支付"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688651",
+      "name": "盛邦安全",
+      "board_count": 1,
+      "seal_time": "14:06:50",
+      "seal_amount": 56217003,
+      "theme": "AI应用",
+      "reason": "AI安全网关+网络安全+卫星互联网安全",
+      "tags": [
+        "AI安全网关",
+        "网络安全",
+        "卫星互联网安全"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "board_count": 1,
+      "seal_time": "14:12:51",
+      "seal_amount": 61169767,
+      "theme": "通信设备",
+      "reason": "量子密码迁移+eSIM+中国移动验证+数字身份安全",
+      "tags": [
+        "量子密码迁移",
+        "eSIM",
+        "中国移动验证",
+        "数字身份安全"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688027",
+      "name": "国盾量子",
+      "board_count": 1,
+      "seal_time": "14:17:52",
+      "seal_amount": 143109180,
+      "theme": "通信设备",
+      "reason": "量子通信+量子计算+国家标准试点",
+      "tags": [
+        "量子通信",
+        "量子计算",
+        "国家标准试点"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688171",
+      "name": "纬德信息",
+      "board_count": 1,
+      "seal_time": "14:39:56",
+      "seal_amount": 19486956,
+      "theme": "AI应用",
+      "reason": "抗量子密码+重大资产重组+电力信息安全",
+      "tags": [
+        "抗量子密码",
+        "重大资产重组",
+        "电力信息安全"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002274",
+      "name": "华昌化工",
+      "board_count": 1,
+      "seal_time": "14:56:51",
+      "seal_amount": 7558699,
+      "theme": "电子化学品",
+      "reason": "煤化工+化肥+控制权变更",
+      "tags": [
+        "煤化工",
+        "化肥",
+        "控制权变更"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
+      "theme_source": "sector"
+    }
+  ]
+}
