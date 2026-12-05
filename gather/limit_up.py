@@ -510,12 +510,22 @@ def normalize_themes(themes):
         text = str(key).strip()
         if text:
             reasons[text] = str(value).strip()
+    priority = {}
+    for key, value in (themes.get("priority") or {}).items():
+        text = str(key).strip()
+        if not text:
+            continue
+        try:
+            priority[text] = int(value)
+        except (TypeError, ValueError):
+            continue
     return {
         "canonical": canonical,
         "event": event,
         "ignore": ignore,
         "reasons": reasons,
         "sentiment": sentiment,
+        "priority": priority,
     }
 
 
@@ -532,6 +542,15 @@ class ThemeResolver(object):
                     self.sentiment_index.setdefault(text, target)
         self.event = [str(w).strip() for w in (themes.get("event") or [])]
         self.event_set = set(self.event)
+        self.priority = {}
+        for key, value in (themes.get("priority") or {}).items():
+            target = str(key).strip()
+            if not target:
+                continue
+            try:
+                self.priority[target] = int(value)
+            except (TypeError, ValueError):
+                continue
         self.alias_index = {}
         for name, aliases in (themes.get("canonical") or {}).items():
             target = str(name).strip()
@@ -555,19 +574,35 @@ class ThemeResolver(object):
     def resolve_sentiment_word(self, word):
         return self.sentiment_index.get(str(word or "").strip())
 
-    def classify(self, tags, hybk, reason):
-        alias_ambiguous = False
-        for tag in tags or []:
+    def _explicit_priority(self, name):
+        return int(self.priority.get(str(name or "").strip(), 0))
+
+    def _collect_candidates(self, tags, hybk):
+        candidates = []
+        ambiguous = False
+        for index, tag in enumerate(tags or []):
             owners = self.resolve_alias(tag)
             if not owners:
                 continue
-            if len(owners) == 1:
-                return owners[0], "sector"
-            alias_ambiguous = True
-            arbitrated = self._arbitrate(owners, hybk)
-            if arbitrated:
-                return arbitrated, "sector"
-            return owners[0], "sector"
+            if len(owners) > 1:
+                ambiguous = True
+                arbitrated = self._arbitrate(owners, hybk)
+                candidates.append((arbitrated or owners[0], index))
+                continue
+            candidates.append((owners[0], index))
+        return candidates, ambiguous
+
+    def _pick_by_priority(self, candidates):
+        explicit = [c for c in candidates if self._explicit_priority(c[0]) > 0]
+        if not explicit:
+            return candidates[0][0]
+        ranked = [(self._explicit_priority(name), -index, name) for name, index in explicit]
+        return max(ranked)[2]
+
+    def classify(self, tags, hybk, reason):
+        candidates, alias_ambiguous = self._collect_candidates(tags, hybk)
+        if candidates:
+            return self._pick_by_priority(candidates), "sector"
         for tag in tags or []:
             hit = self.resolve_sentiment_word(tag)
             if hit:

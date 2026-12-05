@@ -53,6 +53,11 @@
       "reason": "有色金属板块当日涨停"
     },
     {
+      "name": "量子科技",
+      "type": "sector",
+      "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
+    },
+    {
       "name": "物流",
       "type": "sector",
       "reason": "物流板块当日涨停"
@@ -641,7 +646,7 @@
       "board_count": 2,
       "seal_time": "09:30:58",
       "seal_amount": 24182624,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "AI安全+抗量子密码+双课题入选",
       "tags": [
         "AI安全",

@@ -13,9 +13,9 @@
       "reason": "电子化学品国产替代加速，化工品价格企稳回升"
     },
     {
-      "name": "AI应用",
+      "name": "量子科技",
       "type": "sector",
-      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+      "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
     },
     {
       "name": "机器人",
@@ -28,11 +28,6 @@
       "reason": "生猪养殖景气回升，农业现代化政策支持"
     },
     {
-      "name": "通信设备",
-      "type": "sector",
-      "reason": "通信设备板块当日涨停"
-    },
-    {
       "name": "元器件",
       "type": "sector",
       "reason": "元器件板块当日涨停"
@@ -43,19 +38,9 @@
       "reason": "国企改革板块当日涨停"
     },
     {
-      "name": "计算机设备",
-      "type": "sector",
-      "reason": "计算机设备板块当日涨停"
-    },
-    {
       "name": "光伏",
       "type": "sector",
       "reason": "光伏板块当日涨停"
-    },
-    {
-      "name": "卫星导航",
-      "type": "sector",
-      "reason": "卫星导航板块当日涨停"
     },
     {
       "name": "电力",
@@ -76,6 +61,11 @@
       "name": "新能源电池",
       "type": "sector",
       "reason": "固态电池产业化提速，储能装机与锂电材料需求共振"
+    },
+    {
+      "name": "通信设备",
+      "type": "sector",
+      "reason": "通信设备板块当日涨停"
     },
     {
       "name": "地产产业链",
@@ -116,6 +106,11 @@
       "name": "教育",
       "type": "sector",
       "reason": "职教与学历教育政策边际改善，教育板块关注度回升"
+    },
+    {
+      "name": "AI应用",
+      "type": "sector",
+      "reason": "AI智能体落地加速，应用端商业化进程超预期"
     }
   ],
   "stocks": [
@@ -194,7 +189,7 @@
       "board_count": 3,
       "seal_time": "09:30:50",
       "seal_amount": 72322509,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "抗量子密码+AI安全+网络安全",
       "tags": [
         "抗量子密码",
@@ -296,7 +291,7 @@
       "board_count": 3,
       "seal_time": "13:00:21",
       "seal_amount": 30413450,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "数据安全+商用密码+抗量子密码",
       "tags": [
         "数据安全",
@@ -313,7 +308,7 @@
       "board_count": 3,
       "seal_time": "14:03:00",
       "seal_amount": 45718654,
-      "theme": "通信设备",
+      "theme": "量子科技",
       "reason": "量子加密技术+数字安全+eSIM+数字人民币",
       "tags": [
         "量子加密技术",
@@ -450,7 +445,7 @@
       "board_count": 2,
       "seal_time": "13:00:12",
       "seal_amount": 26133611,
-      "theme": "计算机设备",
+      "theme": "量子科技",
       "reason": "量子数据专线+卫星互联网安全+密码安全",
       "tags": [
         "量子数据专线",
@@ -484,7 +479,7 @@
       "board_count": 2,
       "seal_time": "13:01:10",
       "seal_amount": 22249684,
-      "theme": "机器人",
+      "theme": "量子科技",
       "reason": "抗量子密码+网络安全+人形机器人",
       "tags": [
         "抗量子密码",
@@ -501,7 +496,7 @@
       "board_count": 2,
       "seal_time": "14:11:38",
       "seal_amount": 14922518,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "网络安全+量子密码+ASIC芯片+海外业务放量",
       "tags": [
         "网络安全",
@@ -519,7 +514,7 @@
       "board_count": 2,
       "seal_time": "14:19:40",
       "seal_amount": 74605440,
-      "theme": "卫星导航",
+      "theme": "量子科技",
       "reason": "抗量子芯片+安全芯片+卫星通信",
       "tags": [
         "抗量子芯片",
@@ -1350,7 +1345,7 @@
       "board_count": 1,
       "seal_time": "11:23:27",
       "seal_amount": 104702159,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "定增过会+银行核心系统+量子科技+AI应用",
       "tags": [
         "定增过会",
@@ -1385,7 +1380,7 @@
       "board_count": 1,
       "seal_time": "13:01:24",
       "seal_amount": 148383512,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "量子科技+AI应用+软件开发",
       "tags": [
         "量子科技",
@@ -1504,7 +1499,7 @@
       "board_count": 1,
       "seal_time": "14:00:00",
       "seal_amount": 99428541,
-      "theme": "通信设备",
+      "theme": "量子科技",
       "reason": "网络安全+抗量子密码+数字人民币+AI智能支付",
       "tags": [
         "网络安全",
@@ -1539,7 +1534,7 @@
       "board_count": 1,
       "seal_time": "14:12:51",
       "seal_amount": 61169767,
-      "theme": "通信设备",
+      "theme": "量子科技",
       "reason": "量子密码迁移+eSIM+中国移动验证+数字身份安全",
       "tags": [
         "量子密码迁移",
@@ -1557,7 +1552,7 @@
       "board_count": 1,
       "seal_time": "14:17:52",
       "seal_amount": 143109180,
-      "theme": "通信设备",
+      "theme": "量子科技",
       "reason": "量子通信+量子计算+国家标准试点",
       "tags": [
         "量子通信",
@@ -1574,7 +1569,7 @@
       "board_count": 1,
       "seal_time": "14:39:56",
       "seal_amount": 19486956,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "抗量子密码+重大资产重组+电力信息安全",
       "tags": [
         "抗量子密码",

@@ -48,3 +48,4 @@ gather/logs/
 gather/data/logs/*.csv
 gather/data/limit_up/excel/
 gather/data/**/*.xlsx
+gather/data/_backup/

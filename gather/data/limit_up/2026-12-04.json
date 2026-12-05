@@ -3,9 +3,9 @@
   "trade_date": "2026-12-04",
   "themes": [
     {
-      "name": "AI应用",
+      "name": "量子科技",
       "type": "sector",
-      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+      "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
     },
     {
       "name": "新能源",
@@ -21,16 +21,6 @@
       "name": "机器人",
       "type": "sector",
       "reason": "特斯拉Optimus量产预期升温，人形机器人核心零部件订单落地"
-    },
-    {
-      "name": "计算机设备",
-      "type": "sector",
-      "reason": "计算机设备板块当日涨停"
-    },
-    {
-      "name": "卫星导航",
-      "type": "sector",
-      "reason": "卫星导航板块当日涨停"
     },
     {
       "name": "元器件",
@@ -53,24 +43,9 @@
       "reason": "专用设备板块当日涨停"
     },
     {
-      "name": "地产产业链",
-      "type": "sector",
-      "reason": "地产政策持续放松，家居与建材需求边际改善"
-    },
-    {
       "name": "通信设备",
       "type": "sector",
       "reason": "通信设备板块当日涨停"
-    },
-    {
-      "name": "券商",
-      "type": "sector",
-      "reason": "市场成交活跃与政策催化，券商及金控板块估值修复"
-    },
-    {
-      "name": "国企改革",
-      "type": "sector",
-      "reason": "国企改革板块当日涨停"
     },
     {
       "name": "半导体",
@@ -127,7 +102,7 @@
       "board_count": 4,
       "seal_time": "09:25:01",
       "seal_amount": 409020697,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "抗量子密码+AI安全+商用密码",
       "tags": [
         "抗量子密码",
@@ -195,7 +170,7 @@
       "board_count": 3,
       "seal_time": "09:25:00",
       "seal_amount": 251135860,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "量子科技+定增过会+银行核心系统+AI应用",
       "tags": [
         "量子科技",
@@ -213,7 +188,7 @@
       "board_count": 3,
       "seal_time": "09:25:00",
       "seal_amount": 251973593,
-      "theme": "计算机设备",
+      "theme": "量子科技",
       "reason": "后量子密码+量子数据专线+央企背景",
       "tags": [
         "后量子密码",
@@ -230,7 +205,7 @@
       "board_count": 3,
       "seal_time": "09:25:01",
       "seal_amount": 58125366,
-      "theme": "卫星导航",
+      "theme": "量子科技",
       "reason": "抗量子芯片+安全芯片+卫星通信",
       "tags": [
         "抗量子芯片",
@@ -247,7 +222,7 @@
       "board_count": 3,
       "seal_time": "09:38:55",
       "seal_amount": 23123320,
-      "theme": "机器人",
+      "theme": "量子科技",
       "reason": "抗量子密码+网络安全+人形机器人",
       "tags": [
         "抗量子密码",
@@ -399,7 +374,7 @@
       "board_count": 1,
       "seal_time": "09:25:00",
       "seal_amount": 28357178,
-      "theme": "地产产业链",
+      "theme": "量子科技",
       "reason": "量子科技+智慧水务",
       "tags": [
         "量子科技",
@@ -432,7 +407,7 @@
       "board_count": 1,
       "seal_time": "09:30:06",
       "seal_amount": 4135547,
-      "theme": "券商",
+      "theme": "量子科技",
       "reason": "量子科技+金融控股+浙江国资",
       "tags": [
         "量子科技",
@@ -449,7 +424,7 @@
       "board_count": 1,
       "seal_time": "09:31:48",
       "seal_amount": 133497999,
-      "theme": "国企改革",
+      "theme": "量子科技",
       "reason": "量子科技+洗衣机新品+国企改革",
       "tags": [
         "量子科技",
@@ -466,7 +441,7 @@
       "board_count": 1,
       "seal_time": "09:32:02",
       "seal_amount": 12850449,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "量子安全+AI金融+金融科技",
       "tags": [
         "量子安全",
@@ -518,7 +493,7 @@
       "board_count": 1,
       "seal_time": "09:39:56",
       "seal_amount": 19418819,
-      "theme": "算力",
+      "theme": "量子科技",
       "reason": "量子科技+国防视频指挥+华为昇腾",
       "tags": [
         "量子科技",
@@ -553,7 +528,7 @@
       "board_count": 1,
       "seal_time": "09:44:52",
       "seal_amount": 19795732,
-      "theme": "半导体",
+      "theme": "量子科技",
       "reason": "量子科技+特种集成电路",
       "tags": [
         "量子科技",

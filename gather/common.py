@@ -602,11 +602,12 @@ def load_themes(outdir=DATA_DIR):
     payload = read_json(meta_path("themes.json", outdir=outdir))
     if not isinstance(payload, dict):
         return {"canonical": {}, "event": [], "ignore": [], "reasons": {},
-                "sentiment": {}}
+                "sentiment": {}, "priority": {}}
     return {
         "canonical": payload.get("canonical") if isinstance(payload.get("canonical"), dict) else {},
         "event": payload.get("event") if isinstance(payload.get("event"), list) else [],
         "ignore": payload.get("ignore") if isinstance(payload.get("ignore"), list) else [],
         "reasons": payload.get("reasons") if isinstance(payload.get("reasons"), dict) else {},
         "sentiment": payload.get("sentiment") if isinstance(payload.get("sentiment"), dict) else {},
+        "priority": payload.get("priority") if isinstance(payload.get("priority"), dict) else {},
     }

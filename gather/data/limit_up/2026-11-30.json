@@ -118,6 +118,11 @@
       "reason": "军工板块当日涨停"
     },
     {
+      "name": "量子科技",
+      "type": "sector",
+      "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
+    },
+    {
       "name": "农药",
       "type": "sector",
       "reason": "农药板块当日涨停"
@@ -2721,7 +2726,7 @@
       "board_count": 1,
       "seal_time": "09:32:33",
       "seal_amount": 79263749,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "AI安全+抗量子密码+华为",
       "tags": [
         "AI安全",
@@ -2789,7 +2794,7 @@
       "board_count": 1,
       "seal_time": "09:47:49",
       "seal_amount": 12392352,
-      "theme": "机器人",
+      "theme": "量子科技",
       "reason": "人形机器人+抗量子密码+商用密码",
       "tags": [
         "人形机器人",
@@ -3076,7 +3081,7 @@
       "board_count": 1,
       "seal_time": "10:49:51",
       "seal_amount": 21783424,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "数据安全+商用密码+抗量子",
       "tags": [
         "数据安全",
