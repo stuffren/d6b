@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05T16:03:16",
+  "updated_at": "2026-12-06T03:46:30",
   "latest_date": "2026-12-04",
-  "latest_kind": "dragon_tiger",
+  "latest_kind": "limit_up",
   "kinds": {
     "limit_up": {
-      "updated_at": "2026-12-05T16:02:58",
+      "updated_at": "2026-12-06T03:46:30",
       "latest_date": "2026-12-04",
       "days": 30,
       "in_state": 20

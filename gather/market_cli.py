@@ -124,6 +124,12 @@ def build_parser():
                       help="离线重算：用本地 xlsx + 当前 themes.json 重建 JSON，不访问网络")
     p_zt.add_argument("--dry-run", dest="dry_run", action="store_true",
                       default=False, help="配合 --rebuild-local，仅预演不写盘")
+    p_zt.add_argument("--backfill-cap", dest="backfill_cap", action="store_true",
+                      default=False,
+                      help="回填流通市值：同花顺涨停池按代码补 float_market_cap，只补空值")
+    p_zt.add_argument("--backfill-dry-run", dest="backfill_dry_run",
+                      action="store_true", default=False,
+                      help="配合 --backfill-cap，仅预演不写盘")
 
     p_lhb = sub.add_parser("lhb", help="采集龙虎榜（19 列）")
     _add_common(p_lhb)
@@ -198,6 +204,61 @@ def _one_line(stats):
         stats.get("board_filtered"), stats.get("st_filtered"),
         stats.get("final_count"),
     ))
+
+
+def _run_backfill_cap(args, dates, logger):
+    dry_run = getattr(args, "backfill_dry_run", False)
+    logger.info(
+        "流通市值回填启动: %s 个日期 | 数据源 同花顺涨停池 | %s",
+        len(dates), "预演模式(不写盘)" if dry_run else "写盘模式",
+    )
+    ok = missing = failed = 0
+    stocks_total = filled_total = skipped_total = dropped_total = 0
+    missing_all = []
+    rows = []
+    for date_str in dates:
+        try:
+            result = limit_up.backfill_float_market_cap(
+                date_str, outdir=args.outdir, dry_run=dry_run,
+            )
+        except FileNotFoundError as exc:
+            logger.warning("%s 跳过: %s", date_str, exc)
+            missing += 1
+            continue
+        except Exception as exc:
+            logger.exception("%s 回填异常: %s", date_str, exc)
+            failed += 1
+            continue
+        ok += 1
+        stocks_total += result["stocks"]
+        filled_total += result["filled"]
+        skipped_total += result["skipped"]
+        dropped_total += result["dropped"]
+        missing_all.extend(result["missing"])
+        rows.append(result)
+
+    logger.info("=" * 60)
+    for r in rows:
+        logger.info(
+            "%-11s 个股 %3d | 填充 %3d | 跳过 %3d | 置空 %2d | 未覆盖 %2d",
+            r["date"], r["stocks"], r["filled"], r["skipped"],
+            r["dropped"], len(r["missing"]),
+        )
+    logger.info("=" * 60)
+    if stocks_total:
+        logger.info(
+            "合计: 个股 %d 只 | 填充 %d (%.1f%%) | 已存在 %d | 兜底置空 %d | 未覆盖 %d",
+            stocks_total, filled_total, filled_total * 100.0 / stocks_total,
+            skipped_total, dropped_total, len(missing_all),
+        )
+    logger.info("结束: 成功 %s / 缺源 %s / 失败 %s（共 %s 个日期）%s",
+                ok, missing, failed, len(dates),
+                " [预演未写盘]" if dry_run else "")
+    if failed:
+        return 1
+    if ok or missing:
+        return 0
+    return 1
 
 
 def _run_rebuild_local(args, dates, logger):
@@ -294,6 +355,12 @@ def main(argv=None):
             logger.error("--rebuild-local 仅支持 limit-up")
             return 2
         return _run_rebuild_local(args, dates, logger)
+
+    if getattr(args, "backfill_cap", False):
+        if kind != common.KIND_LIMIT_UP:
+            logger.error("--backfill-cap 仅支持 limit-up")
+            return 2
+        return _run_backfill_cap(args, dates, logger)
 
     fallback_text = "on" if args.fallback == "on" else "off"
     logger.info(

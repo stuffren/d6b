@@ -9,6 +9,12 @@ export function fmtPct(v) {
   return v == null ? '—' : `${v.toFixed(1)}%`;
 }
 
+export function fmtSealRatio(sealAmount, floatMarketCap) {
+  if (!floatMarketCap || floatMarketCap <= 0) return '—';
+  if (sealAmount == null || sealAmount <= 0) return '—';
+  return `${((sealAmount / floatMarketCap) * 100).toFixed(2)}%`;
+}
+
 export function fmtNum(v) {
   return v == null ? '—' : String(v);
 }

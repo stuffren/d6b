@@ -198,6 +198,8 @@ def _fetch_zt_pool_ths_paged(date_str):
                     "fbt": _ths_time(item.get("first_limit_up_time")),
                     "hybk": "",
                     "reason": item.get("reason_type"),
+                    "order_amount": item.get("order_amount"),
+                    "currency_value": item.get("currency_value"),
                 }
                 new_in_round += 1
             pages_last = page
@@ -420,10 +422,11 @@ def normalize_zt(raw):
             "时间": fmt_time(item.get("fbt")),
             "主线板块": str(item.get("hybk") or "").strip(),
             "涨停原因": str(item.get("reason") or "").strip(),
-            "_seal_amount": item.get("fund"),
+            "_seal_amount": item.get("fund") or item.get("order_amount"),
+            "_float_market_cap": item.get("ltsz") or item.get("currency_value"),
         })
     return pd.DataFrame(
-        rows, columns=list(ZT_COLUMNS) + ["_seal_amount"]
+        rows, columns=list(ZT_COLUMNS) + ["_seal_amount", "_float_market_cap"]
     ), stats
 
 
@@ -450,7 +453,7 @@ def sort_pool(df):
         ["_m", "_t"], ascending=[False, True], kind="mergesort"
     )
     ordered = ordered.drop(columns=["_m", "_t"]).reset_index(drop=True)
-    return ordered[list(ZT_COLUMNS) + ["_seal_amount"]]
+    return ordered[list(ZT_COLUMNS) + ["_seal_amount", "_float_market_cap"]]
 
 
 def _clean_reason_text(text):
@@ -703,6 +706,16 @@ def _seal_amount(value):
     return amount if amount > 0 else 0
 
 
+def _float_market_cap(value):
+    try:
+        cap = float(str(value).strip().replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+    if cap != cap or cap <= 0:
+        return None
+    return cap
+
+
 def _theme_reason(name, themes, theme_reasons):
     reason = str(theme_reasons.get(name) or "").strip()
     if reason:
@@ -762,6 +775,8 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
     stats = {
         "stocks": 0,
         "missing_seal": 0,
+        "missing_cap": 0,
+        "cap_dropped": 0,
         "reason_unknown": 0,
         "theme_other": 0,
         "theme_sentiment": 0,
@@ -800,9 +815,17 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
                         stats["hybk_unmapped"].append(hybk_raw)
 
             amount = _seal_amount(row.get("_seal_amount"))
-            if amount <= 0:
+            seal_fallback = amount <= 0
+            if seal_fallback:
                 stats["missing_seal"] += 1
                 amount = 1
+
+            cap = _float_market_cap(row.get("_float_market_cap"))
+            if cap is None:
+                stats["missing_cap"] += 1
+            elif seal_fallback:
+                cap = None
+                stats["cap_dropped"] += 1
 
             reason = strip_ignore(row.get("涨停原因"), themes.get("ignore"))
             if reason != _clean_reason_text(row.get("涨停原因")):
@@ -822,6 +845,7 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
                 "board_count": _board_count(row.get("板数")),
                 "seal_time": str(row.get("时间") or "").strip(),
                 "seal_amount": amount,
+                "float_market_cap": cap,
                 "theme": theme,
                 "reason": reason,
                 "tags": tags,
@@ -862,6 +886,17 @@ def build_json_payload(df, target, themes, theme_reasons, seal_source="fund"):
             "封板资金字段 %s 缺失或非正，已按 1 兜底 %s 条（占比 %.1f%%）",
             seal_source, stats["missing_seal"],
             stats["missing_seal"] * 100.0 / max(1, stats["stocks"]),
+        )
+    if stats["missing_cap"]:
+        logger.warning(
+            "流通市值字段缺失 %s 条（占比 %.1f%%），对应封流比留空",
+            stats["missing_cap"],
+            stats["missing_cap"] * 100.0 / max(1, stats["stocks"]),
+        )
+    if stats["cap_dropped"]:
+        logger.warning(
+            "封板资金兜底为 1 的 %s 条记录，流通市值已同步置空以避免算出假封流比",
+            stats["cap_dropped"],
         )
     if stats["reason_unknown"]:
         logger.warning("涨停原因为空，已填 %s 的条数: %s",
@@ -1098,11 +1133,101 @@ def rebuild_from_json(target, outdir=DATA_DIR):
             "时间": s.get("seal_time") or "",
             "主线板块": s.get("hybk") or "",
             "涨停原因": s.get("reason") or "",
+            "_float_market_cap": s.get("float_market_cap"),
         })
     if not rows:
         raise ValueError("JSON 无个股记录，无法重算")
     df = pd.DataFrame(rows, dtype=str).fillna("")
     return df, json_path
+
+
+_STOCK_ORDER = (
+    "code", "name", "board_count", "seal_time", "seal_amount",
+    "float_market_cap", "theme", "reason", "tags", "is_delisting",
+    "hybk", "theme_source",
+)
+
+
+def _order_stock(stock):
+    ordered = {}
+    for key in _STOCK_ORDER:
+        if key in stock:
+            ordered[key] = stock[key]
+    for key, value in stock.items():
+        if key not in ordered:
+            ordered[key] = value
+    return ordered
+
+
+def backfill_float_market_cap(target, outdir=DATA_DIR, dry_run=False):
+    logger = setup_logger(LOGGER_NAME)
+    date_str = parse_date(target)
+    json_path = os.path.join(outdir, KIND_LIMIT_UP, "{}.json".format(date_str))
+    if not os.path.exists(json_path):
+        raise FileNotFoundError("本地 JSON 不存在: {}".format(json_path))
+    with open(json_path, encoding="utf-8") as handle:
+        doc = json.load(handle)
+    stocks = doc.get("stocks") or []
+    if not stocks:
+        raise ValueError("{} 无个股记录，无法回填流通市值".format(date_str))
+
+    rows, err = fetch_zt_pool_ths(date_str)
+    if err:
+        raise SourceUnavailableError("同花顺涨停池不可用: {}".format(err))
+
+    cap_map = {}
+    for item in rows:
+        code = norm_code(item.get("c"))
+        cap = _float_market_cap(item.get("currency_value"))
+        if code and cap is not None:
+            cap_map[code] = cap
+
+    filled = skipped = dropped = 0
+    missing = []
+    for stock in stocks:
+        code = norm_code(stock.get("code"))
+        if stock.get("float_market_cap") is not None:
+            skipped += 1
+            continue
+        if stock.get("seal_amount") == 1:
+            stock["float_market_cap"] = None
+            dropped += 1
+            continue
+        cap = cap_map.get(code)
+        if cap is None:
+            missing.append(code)
+            stock["float_market_cap"] = None
+            continue
+        stock["float_market_cap"] = cap
+        filled += 1
+
+    doc["stocks"] = [_order_stock(s) for s in stocks]
+
+    ratio = filled * 100.0 / len(stocks)
+    if missing:
+        logger.warning(
+            "%s 同花顺未覆盖 %s / %s 只（占比 %.1f%%），对应封流比留空: %s",
+            date_str, len(missing), len(stocks),
+            len(missing) * 100.0 / len(stocks), "、".join(missing[:20]),
+        )
+
+    if not dry_run:
+        save_json(doc, KIND_LIMIT_UP, date_str, outdir=outdir)
+
+    logger.info(
+        "流通市值回填 %s: 填充 %s / %s（%.1f%%）| 已存在跳过 %s | 兜底置空 %s | 未覆盖 %s%s",
+        date_str, filled, len(stocks), ratio, skipped, dropped, len(missing),
+        " [预演未写盘]" if dry_run else "",
+    )
+    return {
+        "date": date_str,
+        "stocks": len(stocks),
+        "filled": filled,
+        "skipped": skipped,
+        "dropped": dropped,
+        "missing": missing,
+        "json": json_path,
+    }
 
 
 def rebuild_local(target, outdir=DATA_DIR, dry_run=False):
@@ -1132,6 +1257,7 @@ def rebuild_local(target, outdir=DATA_DIR, dry_run=False):
     payload, stats = build_json_payload(df, date_str, themes, theme_reasons)
 
     restored = 0
+    cap_restored = 0
     for stock in payload["stocks"]:
         old = prev_map.get(stock["code"])
         if not old:
@@ -1140,6 +1266,10 @@ def rebuild_local(target, outdir=DATA_DIR, dry_run=False):
         if isinstance(amt, (int, float)) and amt > 0:
             stock["seal_amount"] = amt
             restored += 1
+        cap = old.get("float_market_cap")
+        if isinstance(cap, (int, float)) and cap > 0:
+            stock["float_market_cap"] = cap
+            cap_restored += 1
 
     prev_other = sum(1 for s in (previous or {}).get("stocks") or []
                      if s.get("theme") == THEME_OTHER)
@@ -1150,6 +1280,7 @@ def rebuild_local(target, outdir=DATA_DIR, dry_run=False):
         "other_before": prev_other,
         "other_after": new_other,
         "seal_restored": restored,
+        "cap_restored": cap_restored,
         "excel": excel_path if source == "xlsx" else "",
         "json": json_path,
         "source": source,
@@ -1160,15 +1291,15 @@ def rebuild_local(target, outdir=DATA_DIR, dry_run=False):
 
     if dry_run:
         logger.info(
-            "重算预演 %s(%s): 兜底 %s -> %s | 封单保留 %s | 未写盘",
-            date_str, source, prev_other, new_other, restored,
+            "重算预演 %s(%s): 兜底 %s -> %s | 封单保留 %s | 市值保留 %s | 未写盘",
+            date_str, source, prev_other, new_other, restored, cap_restored,
         )
         return result, payload
 
     save_json(payload, KIND_LIMIT_UP, date_str, outdir=outdir)
     logger.info(
-        "重算完成 %s(%s): 兜底 %s -> %s | 封单保留 %s | 题材 %s / 个股 %s",
-        date_str, source, prev_other, new_other, restored,
+        "重算完成 %s(%s): 兜底 %s -> %s | 封单保留 %s | 市值保留 %s | 题材 %s / 个股 %s",
+        date_str, source, prev_other, new_other, restored, cap_restored,
         stats["themes"], stats["stocks"],
     )
     return result, payload

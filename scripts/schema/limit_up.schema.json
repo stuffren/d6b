@@ -87,6 +87,11 @@
             "type": "integer",
             "exclusiveMinimum": 0
           },
+          "float_market_cap": {
+            "description": "当日流通市值，数值单位为元。封流比 = seal_amount / float_market_cap * 100，由前端现算。封板资金缺失兜底为 1 时本字段必须为 null，避免算出假封流比",
+            "type": ["number", "null"],
+            "exclusiveMinimum": 0
+          },
           "theme": {
             "description": "所属题材，必须已由 themes.json 归一，且出现在本文件 themes[].name 中",
             "type": "string",

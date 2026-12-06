@@ -28,14 +28,14 @@
       "reason": "消费刺激政策落地，可选消费需求边际修复"
     },
     {
-      "name": "军工",
-      "type": "sector",
-      "reason": "军工板块当日涨停"
-    },
-    {
       "name": "医药",
       "type": "sector",
       "reason": "创新药出海与基药目录调整，CRO订单回暖"
+    },
+    {
+      "name": "军工",
+      "type": "sector",
+      "reason": "军工板块当日涨停"
     },
     {
       "name": "半导体",
@@ -130,6 +130,7 @@
       "board_count": 12,
       "seal_time": "09:33:42",
       "seal_amount": 64709343,
+      "float_market_cap": 7541232957.9,
       "theme": "生肖炒作",
       "reason": "海洋养殖+大健康+“羊”字辈",
       "tags": [
@@ -147,6 +148,7 @@
       "board_count": 7,
       "seal_time": "10:28:56",
       "seal_amount": 54597157,
+      "float_market_cap": 5785537443.84,
       "theme": "大农业",
       "reason": "海参+水产养殖+预制菜",
       "tags": [
@@ -164,6 +166,7 @@
       "board_count": 7,
       "seal_time": "14:56:40",
       "seal_amount": 3783022,
+      "float_market_cap": 5178683910.0,
       "theme": "电子化学品",
       "reason": "光刻胶配套+电子化学品+半导体附属装备",
       "tags": [
@@ -181,6 +184,7 @@
       "board_count": 6,
       "seal_time": "09:55:15",
       "seal_amount": 54166061,
+      "float_market_cap": 3779599202.4,
       "theme": "算力",
       "reason": "先进光源+边缘AI算力+智慧建筑",
       "tags": [
@@ -198,6 +202,7 @@
       "board_count": 5,
       "seal_time": "09:31:14",
       "seal_amount": 68985063,
+      "float_market_cap": 5364569034.0,
       "theme": "汽车",
       "reason": "工业机器人+柔性自动化装备",
       "tags": [
@@ -214,6 +219,7 @@
       "board_count": 4,
       "seal_time": "09:25:01",
       "seal_amount": 8594304,
+      "float_market_cap": 6755372315.62,
       "theme": "大消费",
       "reason": "百货零售+首发经济+杭州国资",
       "tags": [
@@ -226,29 +232,12 @@
       "theme_source": "sector"
     },
     {
-      "code": "002651",
-      "name": "利君股份",
-      "board_count": 3,
-      "seal_time": "09:25:00",
-      "seal_amount": 115845633,
-      "theme": "军工",
-      "reason": "航空航天零部件+军工+机器人概念+粉磨装备",
-      "tags": [
-        "航空航天零部件",
-        "军工",
-        "机器人概念",
-        "粉磨装备"
-      ],
-      "is_delisting": false,
-      "hybk": "航空装备",
-      "theme_source": "sector"
-    },
-    {
       "code": "002872",
       "name": "天圣制药",
       "board_count": 3,
       "seal_time": "09:25:00",
       "seal_amount": 180906419,
+      "float_market_cap": 1678510626.54,
       "theme": "医药",
       "reason": "摘帽+医药制造+流感+中成药",
       "tags": [
@@ -262,11 +251,31 @@
       "theme_source": "sector"
     },
     {
+      "code": "002651",
+      "name": "利君股份",
+      "board_count": 3,
+      "seal_time": "09:25:00",
+      "seal_amount": 115845633,
+      "float_market_cap": 4913879040.29,
+      "theme": "军工",
+      "reason": "航空航天零部件+军工+机器人概念+粉磨装备",
+      "tags": [
+        "航空航天零部件",
+        "军工",
+        "机器人概念",
+        "粉磨装备"
+      ],
+      "is_delisting": false,
+      "hybk": "航空装备",
+      "theme_source": "sector"
+    },
+    {
       "code": "002199",
       "name": "东晶电子",
       "board_count": 3,
       "seal_time": "09:38:21",
       "seal_amount": 31999190,
+      "float_market_cap": 2606884629.97,
       "theme": "半导体",
       "reason": "石英晶体元器件+碳酸锂",
       "tags": [
@@ -283,6 +292,7 @@
       "board_count": 3,
       "seal_time": "09:58:42",
       "seal_amount": 131651373,
+      "float_market_cap": 9844225711.720001,
       "theme": "电子化学品",
       "reason": "甲醇+风电项目+河北国资",
       "tags": [
@@ -300,6 +310,7 @@
       "board_count": 3,
       "seal_time": "10:19:52",
       "seal_amount": 34563380,
+      "float_market_cap": 9203288835.52,
       "theme": "半导体",
       "reason": "光模块+竹浆纸+福建国资",
       "tags": [
@@ -317,6 +328,7 @@
       "board_count": 3,
       "seal_time": "11:18:51",
       "seal_amount": 121543307,
+      "float_market_cap": 10093075062.12,
       "theme": "生肖炒作",
       "reason": "机器人轴承+湖北国资+“羊”字辈",
       "tags": [
@@ -334,6 +346,7 @@
       "board_count": 3,
       "seal_time": "11:23:18",
       "seal_amount": 182806183,
+      "float_market_cap": 9703887443.250002,
       "theme": "机器人",
       "reason": "冰雪工程+数据中心液冷+船舶制冷+股权受让",
       "tags": [
@@ -352,6 +365,7 @@
       "board_count": 2,
       "seal_time": "09:25:00",
       "seal_amount": 103996665,
+      "float_market_cap": 3764700084.6,
       "theme": "算力",
       "reason": "算力租赁+数据中心",
       "tags": [
@@ -368,6 +382,7 @@
       "board_count": 2,
       "seal_time": "09:25:00",
       "seal_amount": 211442946,
+      "float_market_cap": 8935422099.96,
       "theme": "算力",
       "reason": "太空算力+商业航天+特种防伪环保纸",
       "tags": [
@@ -385,6 +400,7 @@
       "board_count": 2,
       "seal_time": "09:25:01",
       "seal_amount": 32508571,
+      "float_market_cap": 3497837842.8,
       "theme": "大消费",
       "reason": "百货零售+罗森便利+剥离亏损主体",
       "tags": [
@@ -402,6 +418,7 @@
       "board_count": 2,
       "seal_time": "09:30:09",
       "seal_amount": 456813729,
+      "float_market_cap": 1375215417.99,
       "theme": "汽车",
       "reason": "汽车内饰+按摩机器人+超声诊断+碳纤维",
       "tags": [
@@ -420,6 +437,7 @@
       "board_count": 2,
       "seal_time": "09:30:16",
       "seal_amount": 5707870,
+      "float_market_cap": 3931211314.8,
       "theme": "AI应用",
       "reason": "AIGC+IP运营+数字文化体验+青岛国资",
       "tags": [
@@ -438,6 +456,7 @@
       "board_count": 2,
       "seal_time": "10:11:27",
       "seal_amount": 116265604,
+      "float_market_cap": 11859126475.14,
       "theme": "半导体",
       "reason": "AI服务器+PCB+海外算力客户+珠海二厂产能爬坡",
       "tags": [
@@ -456,6 +475,7 @@
       "board_count": 2,
       "seal_time": "10:56:08",
       "seal_amount": 38379607,
+      "float_market_cap": 4094277516.1600003,
       "theme": "商业航天",
       "reason": "商业航天+人形机器人+胎圈钢丝",
       "tags": [
@@ -473,6 +493,7 @@
       "board_count": 2,
       "seal_time": "11:15:21",
       "seal_amount": 26839058,
+      "float_market_cap": 3520364474.88,
       "theme": "电子化学品",
       "reason": "电子皮肤+太空光伏+光伏胶膜",
       "tags": [
@@ -490,6 +511,7 @@
       "board_count": 2,
       "seal_time": "13:00:25",
       "seal_amount": 43570674,
+      "float_market_cap": 6826118113.62,
       "theme": "机器人",
       "reason": "人形机器人+精密减速器+曲轴",
       "tags": [
@@ -507,6 +529,7 @@
       "board_count": 2,
       "seal_time": "13:42:01",
       "seal_amount": 10310030,
+      "float_market_cap": 4535479300.65,
       "theme": "大农业",
       "reason": "尿素+甲醇+煤化工",
       "tags": [
@@ -519,19 +542,20 @@
       "theme_source": "sector"
     },
     {
-      "code": "002713",
-      "name": "东易日盛",
+      "code": "600185",
+      "name": "珠免集团",
       "board_count": 1,
       "seal_time": "09:25:00",
-      "seal_amount": 16337552,
-      "theme": "算力",
-      "reason": "算力运营+AI家装",
+      "seal_amount": 178214625,
+      "float_market_cap": 8878377294.45,
+      "theme": "大消费",
+      "reason": "免税资产整合+免税零售",
       "tags": [
-        "算力运营",
-        "AI家装"
+        "免税资产整合",
+        "免税零售"
       ],
       "is_delisting": false,
-      "hybk": "装修装饰",
+      "hybk": "旅游零售",
       "theme_source": "sector"
     },
     {
@@ -540,6 +564,7 @@
       "board_count": 1,
       "seal_time": "09:25:00",
       "seal_amount": 81933600,
+      "float_market_cap": 3485849808.0,
       "theme": "通信设备",
       "reason": "卫星互联网+6G试点+高速铜缆",
       "tags": [
@@ -552,19 +577,20 @@
       "theme_source": "sector"
     },
     {
-      "code": "600185",
-      "name": "珠免集团",
+      "code": "002713",
+      "name": "东易日盛",
       "board_count": 1,
       "seal_time": "09:25:00",
-      "seal_amount": 178214625,
-      "theme": "大消费",
-      "reason": "免税资产整合+免税零售",
+      "seal_amount": 16337552,
+      "float_market_cap": 3983282048.3999996,
+      "theme": "算力",
+      "reason": "算力运营+AI家装",
       "tags": [
-        "免税资产整合",
-        "免税零售"
+        "算力运营",
+        "AI家装"
       ],
       "is_delisting": false,
-      "hybk": "旅游零售",
+      "hybk": "装修装饰",
       "theme_source": "sector"
     },
     {
@@ -573,6 +599,7 @@
       "board_count": 1,
       "seal_time": "09:25:01",
       "seal_amount": 184257672,
+      "float_market_cap": 6267512687.06,
       "theme": "周期资源",
       "reason": "未知",
       "tags": [
@@ -588,6 +615,7 @@
       "board_count": 1,
       "seal_time": "09:25:02",
       "seal_amount": 44697016,
+      "float_market_cap": 3529680139.44,
       "theme": "光伏",
       "reason": "半导体装备+玻璃基封装+光伏设备",
       "tags": [
@@ -605,6 +633,7 @@
       "board_count": 1,
       "seal_time": "09:31:02",
       "seal_amount": 72867661,
+      "float_market_cap": 4738203571.2,
       "theme": "PCB",
       "reason": "PCB+高多层HDI+AI算力",
       "tags": [
@@ -622,6 +651,7 @@
       "board_count": 1,
       "seal_time": "09:31:12",
       "seal_amount": 6610318,
+      "float_market_cap": 4127064949.92,
       "theme": "大消费",
       "reason": "免税店+上海国资",
       "tags": [
@@ -638,6 +668,7 @@
       "board_count": 1,
       "seal_time": "09:33:48",
       "seal_amount": 77077615,
+      "float_market_cap": 3164483233.8,
       "theme": "大农业",
       "reason": "远洋捕捞+三季报增长",
       "tags": [
@@ -654,6 +685,7 @@
       "board_count": 1,
       "seal_time": "09:36:33",
       "seal_amount": 36397751,
+      "float_market_cap": 5127360000.0,
       "theme": "大农业",
       "reason": "尿素+甲醇+煤化工",
       "tags": [
@@ -671,6 +703,7 @@
       "board_count": 1,
       "seal_time": "09:41:27",
       "seal_amount": 280313914,
+      "float_market_cap": 22078133792.600002,
       "theme": "算力",
       "reason": "华为昇腾+算力+词元工厂+AI应用",
       "tags": [
@@ -689,6 +722,7 @@
       "board_count": 1,
       "seal_time": "09:43:18",
       "seal_amount": 64676976,
+      "float_market_cap": 5193750240.0,
       "theme": "电子化学品",
       "reason": "染料中间体+农药医药中间体",
       "tags": [
@@ -705,6 +739,7 @@
       "board_count": 1,
       "seal_time": "09:46:54",
       "seal_amount": 91582869,
+      "float_market_cap": 5083261150.5,
       "theme": "电力",
       "reason": "电力+水电+清洁能源+福建国资",
       "tags": [
@@ -723,6 +758,7 @@
       "board_count": 1,
       "seal_time": "09:47:42",
       "seal_amount": 103490640,
+      "float_market_cap": 11618171505.36,
       "theme": "地产产业链",
       "reason": "洁净室+半导体厂房配套+建筑装饰",
       "tags": [
@@ -740,6 +776,7 @@
       "board_count": 1,
       "seal_time": "09:48:25",
       "seal_amount": 23845322,
+      "float_market_cap": 3178105800.0,
       "theme": "机器人",
       "reason": "半导体封装装备+合肥国资+机器人",
       "tags": [
@@ -757,6 +794,7 @@
       "board_count": 1,
       "seal_time": "09:48:54",
       "seal_amount": 70858694,
+      "float_market_cap": 10096974766.55,
       "theme": "半导体",
       "reason": "光模块检测+先进封装+三季报增长",
       "tags": [
@@ -774,6 +812,7 @@
       "board_count": 1,
       "seal_time": "09:51:03",
       "seal_amount": 35576894,
+      "float_market_cap": 7422657481.2699995,
       "theme": "半导体",
       "reason": "集成电路测试+存储芯片+镇江国资",
       "tags": [
@@ -791,6 +830,7 @@
       "board_count": 1,
       "seal_time": "09:51:39",
       "seal_amount": 18497819,
+      "float_market_cap": 3400915853.4100003,
       "theme": "通信设备",
       "reason": "算力销售+通信网络维护+业绩扭亏",
       "tags": [
@@ -808,6 +848,7 @@
       "board_count": 1,
       "seal_time": "09:54:57",
       "seal_amount": 8994375,
+      "float_market_cap": 2325691903.24,
       "theme": "电子化学品",
       "reason": "转债异常波动+口腔护理+海外订单+二氧化硅抛光液",
       "tags": [
@@ -826,6 +867,7 @@
       "board_count": 1,
       "seal_time": "09:58:30",
       "seal_amount": 44672292,
+      "float_market_cap": 5750054917.25,
       "theme": "大农业",
       "reason": "复合肥+磷化工",
       "tags": [
@@ -842,6 +884,7 @@
       "board_count": 1,
       "seal_time": "09:59:44",
       "seal_amount": 80271319,
+      "float_market_cap": 24414311857.43,
       "theme": "专用设备",
       "reason": "股份转让+海外建材+碳酸锂",
       "tags": [
@@ -859,6 +902,7 @@
       "board_count": 1,
       "seal_time": "10:01:08",
       "seal_amount": 89318402,
+      "float_market_cap": 6039180081.38,
       "theme": "大农业",
       "reason": "粮油龙头+湖南国资",
       "tags": [
@@ -875,6 +919,7 @@
       "board_count": 1,
       "seal_time": "10:03:39",
       "seal_amount": 91114956,
+      "float_market_cap": 5057332356.06,
       "theme": "通信设备",
       "reason": "eSIM+数字人民币+AI政务",
       "tags": [
@@ -892,6 +937,7 @@
       "board_count": 1,
       "seal_time": "10:07:48",
       "seal_amount": 39011264,
+      "float_market_cap": 4792822102.719999,
       "theme": "PCB",
       "reason": "覆铜板+PCB+三季报增长",
       "tags": [
@@ -909,6 +955,7 @@
       "board_count": 1,
       "seal_time": "10:12:52",
       "seal_amount": 79781688,
+      "float_market_cap": 6071676170.4,
       "theme": "PCB",
       "reason": "AI算力电源PCB+高端PCB扩产+HDI板",
       "tags": [
@@ -926,6 +973,7 @@
       "board_count": 1,
       "seal_time": "10:13:51",
       "seal_amount": 14278500,
+      "float_market_cap": 11002657271.76,
       "theme": "商业航天",
       "reason": "商业航天+硝化棉+三季报增长",
       "tags": [
@@ -943,6 +991,7 @@
       "board_count": 1,
       "seal_time": "10:17:21",
       "seal_amount": 41458608,
+      "float_market_cap": 15098833683.0,
       "theme": "电子化学品",
       "reason": "民爆",
       "tags": [
@@ -958,6 +1007,7 @@
       "board_count": 1,
       "seal_time": "10:18:30",
       "seal_amount": 24271131,
+      "float_market_cap": 15907852325.74,
       "theme": "黄金",
       "reason": "白银采选+贵金属+拟购方鑫矿业+三季报高增",
       "tags": [
@@ -976,6 +1026,7 @@
       "board_count": 1,
       "seal_time": "10:27:27",
       "seal_amount": 9789552,
+      "float_market_cap": 1601296203.4399998,
       "theme": "文化传媒",
       "reason": "微短剧+华为云+AI设计+“羊”字辈",
       "tags": [
@@ -994,6 +1045,7 @@
       "board_count": 1,
       "seal_time": "10:32:06",
       "seal_amount": 143270291,
+      "float_market_cap": 8330798865.66,
       "theme": "商业航天",
       "reason": "冰雪产业+氦气压缩机+数据中心制冷+商业航天",
       "tags": [
@@ -1012,6 +1064,7 @@
       "board_count": 1,
       "seal_time": "10:44:44",
       "seal_amount": 37925904,
+      "float_market_cap": 15039447804.24,
       "theme": "低空经济",
       "reason": "工程设计+低空经济+上海微电子相关+上海国资",
       "tags": [
@@ -1030,6 +1083,7 @@
       "board_count": 1,
       "seal_time": "10:47:27",
       "seal_amount": 79301971,
+      "float_market_cap": 2868232591.88,
       "theme": "电子化学品",
       "reason": "光引发剂+精细化工",
       "tags": [
@@ -1046,6 +1100,7 @@
       "board_count": 1,
       "seal_time": "10:49:31",
       "seal_amount": 24709590,
+      "float_market_cap": 6831395750.88,
       "theme": "地产产业链",
       "reason": "芯瞳半导体+纸包装+光伏概念",
       "tags": [
@@ -1063,6 +1118,7 @@
       "board_count": 1,
       "seal_time": "11:16:12",
       "seal_amount": 10148265,
+      "float_market_cap": 3184937490.0,
       "theme": "机器人",
       "reason": "机器人+小型发电机+户用储能",
       "tags": [
@@ -1080,6 +1136,7 @@
       "board_count": 1,
       "seal_time": "13:03:21",
       "seal_amount": 1077120,
+      "float_market_cap": 2587896696.0,
       "theme": "汽车",
       "reason": "汽车制动+股票期权授予",
       "tags": [
@@ -1096,6 +1153,7 @@
       "board_count": 1,
       "seal_time": "13:06:25",
       "seal_amount": 4145967,
+      "float_market_cap": 2085514531.29,
       "theme": "国企改革",
       "reason": "低空安全+海外安保+金融安全+国企改革",
       "tags": [
@@ -1114,6 +1172,7 @@
       "board_count": 1,
       "seal_time": "13:13:54",
       "seal_amount": 38632697,
+      "float_market_cap": 3543603772.3,
       "theme": "商业航天",
       "reason": "服务器电源+商业航天+锯切龙头",
       "tags": [
@@ -1131,6 +1190,7 @@
       "board_count": 1,
       "seal_time": "13:14:06",
       "seal_amount": 12249150,
+      "float_market_cap": 8618316073.92,
       "theme": "半导体",
       "reason": "AI芯片+算力中心+商业航天",
       "tags": [
@@ -1148,6 +1208,7 @@
       "board_count": 1,
       "seal_time": "13:15:45",
       "seal_amount": 60503805,
+      "float_market_cap": 4690541334.599999,
       "theme": "新能源",
       "reason": "算力基础设施+智能输配电+并购重组",
       "tags": [
@@ -1165,6 +1226,7 @@
       "board_count": 1,
       "seal_time": "13:15:54",
       "seal_amount": 17484010,
+      "float_market_cap": 6133911810.46,
       "theme": "周期资源",
       "reason": "组织变革+央企改革+碳汇+造纸",
       "tags": [
@@ -1183,6 +1245,7 @@
       "board_count": 1,
       "seal_time": "13:18:18",
       "seal_amount": 11039632,
+      "float_market_cap": 24022370881.760002,
       "theme": "算力",
       "reason": "华为昇腾+算力+机器人",
       "tags": [
@@ -1200,6 +1263,7 @@
       "board_count": 1,
       "seal_time": "13:18:57",
       "seal_amount": 19142136,
+      "float_market_cap": 10439285143.56,
       "theme": "通信设备",
       "reason": "数据中心交换机+数通高增",
       "tags": [
@@ -1216,6 +1280,7 @@
       "board_count": 1,
       "seal_time": "14:30:33",
       "seal_amount": 5585160,
+      "float_market_cap": 5796429722.88,
       "theme": "机器人",
       "reason": "尿素+化工装备+机器人+山西国资",
       "tags": [

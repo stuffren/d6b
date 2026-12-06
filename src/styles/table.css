@@ -187,12 +187,14 @@
 .pool-table .cell-code { width: 58px; }
 .pool-table .cell-name { width: 64px; }
 .pool-table .cell-amount { width: 58px; }
+.pool-table .cell-ratio { width: 62px; }
 .pool-table .cell-time { width: 87px; }
 .pool-table .cell-theme { width: 95px; }
 .pool-table .cell-reason { width: 342px; white-space: normal; word-break: break-all; }
 
 .pool-table td.cell-code code,
-.pool-table td.cell-amount { font-family: var(--font-mono); }
+.pool-table td.cell-amount,
+.pool-table td.cell-ratio { font-family: var(--font-mono); }
 
 .pool-table .is-delisting { opacity: 0.55; }
 
