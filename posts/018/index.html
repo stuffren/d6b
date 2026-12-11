@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>买入价格区间计算公式_第六板</title>
+  <meta name="description" content="×0.88 是&quot;跌到这里我敢买&quot;，×0.98 是&quot;再高我就不追&quot;。">
+  <meta property="og:title" content="买入价格区间计算公式_第六板">
+  <meta property="og:description" content="×0.88 是&quot;跌到这里我敢买&quot;，×0.98 是&quot;再高我就不追&quot;。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://id6b.top/posts/018/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://id6b.top/posts/018/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-hzIg2FBE.css">
+</head>
+<body>
+  <div id="app"><div class="page-root">
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/">d6b</a>
+    <button class="nav-toggle" type="button" aria-label="菜单" aria-expanded="false">☰</button>
+    <nav class="site-nav"><a href="/zhangtingban/" class="nav-link">涨停板</a><a href="/lianbantiandi/" class="nav-link">连板天梯</a><a href="/maintheme/" class="nav-link">主线题材</a><a href="/dragonhu/" class="nav-link">龙虎榜</a><a href="/days/" class="nav-link">归档</a><a href="/categories/notes/" class="nav-link">复盘笔记</a><a href="/categories/methods/" class="nav-link is-active">投资方法</a><a href="/about/" class="nav-link">关于</a></nav>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/categories/methods/">投资方法</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">买入价格区间计算公式</span></nav>
+  <article class="post-detail">
+    <header class="post-header">
+      <h1 class="post-title">买入价格区间计算公式</h1>
+      <div class="post-meta">
+        <time>2026年11月2日</time>
+        <span class="post-tags"><span class="tag">买入价格</span><span class="tag">计算公式</span><span class="tag">执行规则</span></span>
+      </div>
+    </header>
+    <div class="post-body"><h2>公式</h2>
+<p><strong>买入区间 = [当日最高价 × 0.88, 当日最高价 × 0.98]</strong></p>
+<ul>
+<li>下限 = 最高价 × 0.88（偏离高点12%，强势股日内回落极限）</li>
+<li>上限 = 最高价 × 0.98（偏离高点2%，不追高）</li>
+</ul>
+<h2>验证</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>最高价</th>
+<th>买入区间</th>
+<th>实际最低价</th>
+<th>最低价是否在区间内</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11/24</td>
+<td>8.79</td>
+<td>7.74 ~ 8.61</td>
+<td>7.75</td>
+<td>✅ 在区间下沿</td>
+</tr>
+<tr>
+<td>11/26</td>
+<td>8.87</td>
+<td>7.81 ~ 8.69</td>
+<td>7.90</td>
+<td>✅ 在区间下半段</td>
+</tr>
+</tbody></table>
+<p>两天实际最低价均落在区间内。买入价取区间内任意值，次日收益如下：</p>
+<table>
+<thead>
+<tr>
+<th>买入价（区间内）</th>
+<th>次日收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7.75（11/24最低）</td>
+<td>11/25涨停+10.1%</td>
+</tr>
+<tr>
+<td>8.61（区间上限）</td>
+<td>11/25 -0.8%（区间上限买入本就该少赚）</td>
+</tr>
+<tr>
+<td>7.90（11/26最低）</td>
+<td>11/27 +9.9%</td>
+</tr>
+</tbody></table>
+<p><strong>执行规则：盘中任意时点，只要当前价 ≤ 当日最高价×0.98 且 ≥ 当日最高价×0.88，就分批买入；低于下限不追，高于上限不追。</strong></p>
+<h2>系数解释</h2>
+<p><strong>为什么 × 0.88（下限）？</strong></p>
+<p>强势股在启动后，日内从最高点的回落幅度通常遵循一个分布：大部分回踩在 3%-6% 之间结束，极端情绪洗盘可能到 8%-10%，超过 12% 的日内回落意味着多头防守已经失守、当天大概率转弱。所以 12% 是&quot;正常强势股日内回落&quot;与&quot;趋势可能走坏&quot;之间的分界线。</p>
+<ul>
+<li>回落 &lt; 8%：属于正常震荡，还没到理想低吸位，可能还要再探</li>
+<li>回落 8%-12%：进入高概率支撑区，是分批买入的核心地带</li>
+<li>回落 &gt; 12%：说明当天抛压超出强势股正常范围，可能是假突破或主力出货，不接</li>
+</ul>
+<p>下限设在 ×0.88 的含义是：<strong>给足 12% 的回落空间让你买到，但不低于这个位置——因为跌破 12% 回落的票，你已经不能再用&quot;强势股回踩&quot;的逻辑来解释它了。</strong></p>
+<p><strong>为什么 × 0.98（上限）？</strong></p>
+<p>上限的逻辑更简单：你永远不会买在比当天最高点只低 2% 以上的地方。因为：</p>
+<ul>
+<li>股价已经接近当天最高点（偏离 &lt; 2%），说明你在追当天最强位置，这不是&quot;回踩买入&quot;，是&quot;追高&quot;</li>
+<li>追高的止损空间极小（一个分时回落就破位），风险收益比不划算</li>
+<li>上限 ×0.98 的含义是：<strong>你最多接受比最高点低 2% 的位置买入，再高就不做了——宁可错过，不追。</strong></li>
+</ul>
+<h2>一句话总结</h2>
+<p>×0.88 是&quot;跌到这里我敢买&quot;，×0.98 是&quot;再高我就不追&quot;。两个系数共同定义了一个&quot;敢买且不追&quot;的窗口，窗口之外一律空仓等待。</p>
+</div>
+    <footer class="post-footer">
+      <a class="back-link" href="/categories/methods/">← 返回投资方法</a>
+    </footer>
+  </article>
+</div>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+</section>
+<footer class="site-footer"><p>© 2026 Vanilla JS Development - All rights reserved</p></footer></div></div>
+  <script type="module" crossorigin src="/assets/index-B4t26sYT.js"></script>
+</body>
+</html>
