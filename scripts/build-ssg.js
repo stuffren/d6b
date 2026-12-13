@@ -14,6 +14,7 @@ import { createEnvManager } from '../core/multiple_env/multi_env.js';
 import { ENV_SCHEMA } from './env-schema.js';
 import { deployPresets } from './deploy-presets.js';
 import { ADSENSE } from '../src/config/adsense.js';
+import { ANALYTICS } from '../src/config/analytics.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -188,6 +189,11 @@ function adsenseHead() {
   return `${meta}\n  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE.client)}"></script>`;
 }
 
+function analyticsHead() {
+  if (!ANALYTICS.gtmId) return '';
+  return `\n  <script async src="https://www.googletagmanager.com/gtm.js?id=${escapeHtml(ANALYTICS.gtmId)}"></script>\n  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>`;
+}
+
 function writeAdsTxt() {
   if (!ADSENSE.client) return;
   const file = join(ROOT, DIST_DIR, 'ads.txt');
@@ -209,7 +215,7 @@ function headHTML(pageData) {
   <meta property="og:type" content="${escapeHtml(type)}">
   <meta property="og:url" content="${escapeHtml(url)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="${escapeHtml(url)}">${adsenseHead()}`;
+  <link rel="canonical" href="${escapeHtml(url)}">${adsenseHead()}${analyticsHead()}`;
 }
 
 function wrapperHTML({ head, body, assets }) {
