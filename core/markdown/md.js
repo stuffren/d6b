@@ -13,6 +13,7 @@
  */
 
 import { marked } from 'marked';
+import { env } from '../../src/env.js';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import python from 'highlight.js/lib/languages/python';
@@ -33,6 +34,17 @@ hljs.registerLanguage('yaml', yaml);
 hljs.registerLanguage('markdown', markdown);
 
 // 配置 marked 使用 highlight.js
+const SITE_HOST = env.siteBaseUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+
+function isExternal(href) {
+  if (!/^https?:/i.test(href)) return false;
+  try {
+    return new URL(href).hostname.toLowerCase() !== SITE_HOST;
+  } catch {
+    return false;
+  }
+}
+
 marked.use({
   renderer: {
     code(codeText, lang) {
@@ -42,6 +54,12 @@ marked.use({
         ? hljs.highlight(safeText, { language: lang }).value
         : hljs.highlightAuto(safeText).value;
       return `<pre><code class="hljs language-${lang || 'plaintext'}">${highlighted}</code></pre>`;
+    },
+    link(href, title, text) {
+      const head = isExternal(href)
+        ? `<a href="${href}" rel="nofollow" target="_blank"`
+        : `<a href="${href}"`;
+      return `${head}${title ? ` title="${title}"` : ''}>${text}</a>`;
     }
   }
 });
