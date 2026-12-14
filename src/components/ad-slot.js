@@ -10,7 +10,7 @@ export function adSlotHTML({ slot = ADSENSE.slot, label = '广告', className = 
   }
   return `<section class="ad-slot${className ? ` ${className}` : ''}" aria-label="${esc(label)}">
   <span class="ad-slot-label">${esc(label)}</span>
-  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="${esc(ADSENSE.client)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="${esc(ADSENSE.client)}" data-ad-slot="${esc(slot)}" data-ad-format="horizontal" data-full-width-responsive="true"></ins></div>
 </section>`;
 }
 
