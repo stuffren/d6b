@@ -15,6 +15,7 @@ import { ENV_SCHEMA } from './env-schema.js';
 import { deployPresets } from './deploy-presets.js';
 import { ADSENSE } from '../src/config/adsense.js';
 import { ANALYTICS } from '../src/config/analytics.js';
+import { ABOUT_PAGES, aboutRoutePath } from '../src/lib/about-pages.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -80,7 +81,8 @@ const basePathWithSlash = basePath === '/' ? '/' : `${basePath.replace(/\/$/, ''
 
 const PAGE_DIRS_TO_CLEAN = [
   'zhangtingban', 'lianbantiandi', 'maintheme', 'dragonhu',
-  'days', 'categories', 'posts', 'about'
+  'days', 'categories', 'posts',
+  ...ABOUT_PAGES.map((p) => p.id)
 ];
 
 globalThis.__BASE_PATH__ = basePath;
@@ -375,7 +377,7 @@ async function main() {
     if (routePath === '/days/y/:year/') return years.map((y) => ({ year: y }));
     if (routePath === '/categories/:category/') return contentCategories.map((id) => ({ category: id }));
     if (routePath === '/posts/:id/') return posts.filter((p) => !p.hidden).map((p) => ({ id: p.id }));
-    if (routePath === '/about/') return [{ id: 'about' }];
+    if (ABOUT_PAGES.some((p) => aboutRoutePath(p.id) === routePath)) return [{ id: routePath.replace(/^\/|\/$/g, '') }];
     return [{}];
   }
 

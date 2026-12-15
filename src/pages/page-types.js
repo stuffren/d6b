@@ -1,4 +1,5 @@
 import { cnMonth } from '../lib/date.js';
+import { ABOUT_PAGES, aboutRoutePath } from '../lib/about-pages.js';
 
 export const PAGE_TYPES = {
   LIST: 'list',
@@ -21,7 +22,9 @@ export const PAGE_REGISTRY = {
   '/days/y/:year/': { type: PAGE_TYPES.LIST, priority: '0.4', ogType: 'website' },
   '/categories/:category/': { type: PAGE_TYPES.LIST, priority: '0.6', ogType: 'website' },
   '/posts/:id/': { type: PAGE_TYPES.DETAIL, priority: '0.7', ogType: 'article' },
-  '/about/': { type: PAGE_TYPES.STATIC, priority: '0.3', ogType: 'website' }
+  ...Object.fromEntries(
+    ABOUT_PAGES.map((p) => [aboutRoutePath(p.id), { type: PAGE_TYPES.STATIC, priority: '0.3', ogType: 'website' }])
+  )
 };
 
 export function aliasTarget(routePath) {

@@ -7,6 +7,7 @@ import { cnDate } from '../lib/date.js';
 import { esc } from '../lib/format.js';
 import { renderMarkdown } from '../../core/markdown/md.js';
 import { breadcrumbHTML } from '../../core/breadcrumb/breadcrumb.js';
+import { ABOUT_ROOT_ID, aboutPageById, pageHref } from '../lib/about-pages.js';
 
 function bodyFromMarkdown(text) {
   const fmMatch = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -17,7 +18,7 @@ function bodyFromMarkdown(text) {
 }
 
 function postDir(post) {
-  return post.category === 'about' ? 'about/' : `posts/${post.id}/`;
+  return post.category === 'about' ? `${post.id}/` : `posts/${post.id}/`;
 }
 
 async function renderedBodyHTML(post) {
@@ -43,9 +44,17 @@ async function browserBodyHTML(post) {
 
 function breadcrumbHTMLFor(post) {
   if (post.category === 'about') {
+    const rootLabel = aboutPageById(ABOUT_ROOT_ID)?.label || post.categoryLabel;
+    if (post.id === ABOUT_ROOT_ID) {
+      return breadcrumbHTML([
+        { label: '首页', href: env.basePath },
+        { label: rootLabel }
+      ]);
+    }
     return breadcrumbHTML([
       { label: '首页', href: env.basePath },
-      { label: 'about' }
+      { label: rootLabel, href: pageHref(env.basePath, ABOUT_ROOT_ID) },
+      { label: post.title }
     ]);
   }
   return breadcrumbHTML([
@@ -123,9 +132,10 @@ export default {
 
   header(data) {
     if (data.notFound) return '';
-    const currentPath = data.post.category === 'about'
-      ? `${env.basePath}about/`
-      : `${env.basePath}categories/${data.post.category}/`;
+    const post = data.post;
+    const currentPath = post.category === 'about'
+      ? pageHref(env.basePath, post.id)
+      : `${env.basePath}categories/${post.category}/`;
     return headerHTML({ categories: siteConfig.categories, currentPath });
   },
 

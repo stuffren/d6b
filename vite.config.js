@@ -79,6 +79,35 @@ function serveDistData() {
   };
 }
 
+function serveDistRootFiles() {
+  const FILES = {
+    'sitemap.xml': 'application/xml; charset=utf-8',
+    'robots.txt': 'text/plain; charset=utf-8'
+  };
+  return {
+    name: 'serve-dist-root-files',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = req.url?.split('?')[0] ?? '';
+        const rel = basePath !== '/' && pathname.startsWith(basePath)
+          ? pathname.slice(basePath.length)
+          : pathname;
+        const name = rel.replace(/^\/+/, '');
+        const type = FILES[name];
+        if (!type) return next();
+
+        readFile(resolve(PROJECT_ROOT, 'dist', name))
+          .then((buf) => {
+            res.setHeader('Content-Type', type);
+            res.setHeader('Cache-Control', 'no-cache');
+            res.end(buf);
+          })
+          .catch(() => next());
+      });
+    }
+  };
+}
+
 const DIST_DIR_ROOT = resolve(PROJECT_ROOT, 'dist');
 
 const STATIC_EXTENSIONS = [
@@ -193,7 +222,7 @@ export default defineConfig({
   define: env.getDefine(),
   publicDir: false,
   build: { outDir: 'dist', assetsDir: 'assets', emptyOutDir: false },
-  plugins: [serveDistData(), cleanAssetsDir(), spaFallback()],
+  plugins: [serveDistData(), serveDistRootFiles(), cleanAssetsDir(), spaFallback()],
   server: {
     fs: {
       allow: [PROJECT_ROOT, resolve(PROJECT_ROOT, 'dist')]

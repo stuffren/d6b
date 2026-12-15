@@ -9,6 +9,7 @@ import days from './pages/days.js';
 import category from './pages/category.js';
 import post from './pages/post.js';
 import { assembleElement } from './pages/page-assemble.js';
+import { ABOUT_PAGES, aboutRoutePath } from './lib/about-pages.js';
 
 export function createRoutes({ seo, router }) {
   function toHandler(page, { canonical } = {}) {
@@ -117,12 +118,12 @@ export function createRoutes({ seo, router }) {
       handler: toHandler(post),
       enabled: () => true
     },
-    {
-      path: '/about/',
+    ...ABOUT_PAGES.map((page) => ({
+      path: aboutRoutePath(page.id),
       module: post,
-      handler: (params, query) => toHandler(post)({ ...params, id: 'about' }, query),
+      handler: (params, query) => toHandler(post)({ ...params, id: page.id }, query),
       enabled: () => true
-    }
+    }))
   ];
 }
 

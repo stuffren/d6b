@@ -59,6 +59,23 @@
   font-size: var(--text-sm);
 }
 
+.site-footer-copy,
+.site-footer-links {
+  margin: 0;
+}
+
+.site-footer-links {
+  margin-top: var(--space-2);
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.site-footer-sep {
+  margin: 0 var(--space-2);
+}
+
 .ad-slot {
   width: 100%;
   max-width: var(--d6b-container-max);
