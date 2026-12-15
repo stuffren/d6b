@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-15T01:14:36",
-  "latest_date": "2026-12-14",
+  "updated_at": "2026-12-15T23:03:11",
+  "latest_date": "2026-12-15",
   "latest_kind": "dragon_tiger",
   "kinds": {
     "limit_up": {
-      "updated_at": "2026-12-15T01:14:22",
-      "latest_date": "2026-12-14",
-      "days": 36,
-      "in_state": 26
+      "updated_at": "2026-12-15T23:02:52",
+      "latest_date": "2026-12-15",
+      "days": 37,
+      "in_state": 27
     },
     "dragon_tiger": {
-      "updated_at": "2026-12-15T01:14:36",
-      "latest_date": "2026-12-14",
-      "days": 36,
-      "in_state": 22
+      "updated_at": "2026-12-15T23:03:11",
+      "latest_date": "2026-12-15",
+      "days": 37,
+      "in_state": 23
     }
   }
 }
