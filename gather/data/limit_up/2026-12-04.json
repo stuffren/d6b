@@ -170,6 +170,24 @@
       "theme_source": "sector"
     },
     {
+      "code": "002268",
+      "name": "电科网安",
+      "board_count": 3,
+      "seal_time": "09:25:00",
+      "seal_amount": 251973593,
+      "float_market_cap": 14290798398.28,
+      "theme": "量子科技",
+      "reason": "后量子密码+量子数据专线+央企背景",
+      "tags": [
+        "后量子密码",
+        "量子数据专线",
+        "央企背景"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
       "code": "000555",
       "name": "神州信息",
       "board_count": 3,
@@ -189,24 +207,6 @@
       "theme_source": "sector"
     },
     {
-      "code": "002268",
-      "name": "电科网安",
-      "board_count": 3,
-      "seal_time": "09:25:00",
-      "seal_amount": 251973593,
-      "float_market_cap": 14290798398.28,
-      "theme": "量子科技",
-      "reason": "后量子密码+量子数据专线+央企背景",
-      "tags": [
-        "后量子密码",
-        "量子数据专线",
-        "央企背景"
-      ],
-      "is_delisting": false,
-      "hybk": "计算机设",
-      "theme_source": "sector"
-    },
-    {
       "code": "600198",
       "name": "大唐电信",
       "board_count": 3,
@@ -221,7 +221,7 @@
         "卫星通信"
       ],
       "is_delisting": false,
-      "hybk": "通信设备",
+      "hybk": "半导体",
       "theme_source": "sector"
     },
     {
@@ -471,7 +471,7 @@
         "金融科技"
       ],
       "is_delisting": false,
-      "hybk": "IT服务Ⅱ",
+      "hybk": "软件开发",
       "theme_source": "sector"
     },
     {

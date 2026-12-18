@@ -48,6 +48,11 @@
       "reason": "专用设备板块当日涨停"
     },
     {
+      "name": "文化传媒",
+      "type": "sector",
+      "reason": "AI短剧与微短剧密集落地，影视院线内容供给回暖"
+    },
+    {
       "name": "地产产业链",
       "type": "sector",
       "reason": "地产政策持续放松，家居与建材需求边际改善"
@@ -103,19 +108,9 @@
       "reason": "军工板块当日涨停"
     },
     {
-      "name": "文化传媒",
-      "type": "sector",
-      "reason": "AI短剧与微短剧密集落地，影视院线内容供给回暖"
-    },
-    {
       "name": "低空经济",
       "type": "sector",
       "reason": "eVTOL适航取证推进，低空基础设施与运营场景落地"
-    },
-    {
-      "name": "电子化学品",
-      "type": "sector",
-      "reason": "电子化学品国产替代加速，化工品价格企稳回升"
     },
     {
       "name": "纺织服装",
@@ -133,14 +128,14 @@
       "reason": "AI手机与AI眼镜新品密集发布，端侧AI加速渗透"
     },
     {
+      "name": "电子化学品",
+      "type": "sector",
+      "reason": "电子化学品国产替代加速，化工品价格企稳回升"
+    },
+    {
       "name": "生肖炒作",
       "type": "sentiment",
       "reason": "岁末生肖与谐音标的资金抱团，短线情绪驱动"
-    },
-    {
-      "name": "其他概念",
-      "type": "other",
-      "reason": "题材分散，无明确主线"
     }
   ],
   "stocks": [
@@ -478,16 +473,15 @@
       "seal_time": "09:33:42",
       "seal_amount": 62833946,
       "float_market_cap": 11612603765.98,
-      "theme": "其他概念",
-      "reason": "中高档黄酒+兰亭+酿酒",
+      "theme": "大消费",
+      "reason": "中高档黄酒+酿酒",
       "tags": [
         "中高档黄酒",
-        "兰亭",
         "酿酒"
       ],
       "is_delisting": false,
       "hybk": "非白酒",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "603273",
@@ -515,14 +509,14 @@
       "seal_time": "09:42:36",
       "seal_amount": 371830381,
       "float_market_cap": 27166257866.559998,
-      "theme": "机器人",
+      "theme": "文化传媒",
       "reason": "液冷泵+AI营销",
       "tags": [
         "液冷泵",
         "AI营销"
       ],
       "is_delisting": false,
-      "hybk": "通用设备",
+      "hybk": "广告营销",
       "theme_source": "sector"
     },
     {
@@ -1159,7 +1153,7 @@
       "seal_time": "10:31:15",
       "seal_amount": 100689502,
       "float_market_cap": 17551809369.93,
-      "theme": "电子化学品",
+      "theme": "地产产业链",
       "reason": "锆铪分离+电子级氧氯化铪+核级海绵锆",
       "tags": [
         "锆铪分离",
@@ -1167,7 +1161,7 @@
         "核级海绵锆"
       ],
       "is_delisting": false,
-      "hybk": "化学原料",
+      "hybk": "非金属材",
       "theme_source": "sector"
     },
     {
@@ -1655,7 +1649,7 @@
         "氢能"
       ],
       "is_delisting": false,
-      "hybk": "房地产开",
+      "hybk": "电力",
       "theme_source": "sector"
     },
     {
@@ -1726,7 +1720,7 @@
         "商贸流通"
       ],
       "is_delisting": false,
-      "hybk": "房地产开",
+      "hybk": "一般零售",
       "theme_source": "sector"
     },
     {
@@ -1798,7 +1792,7 @@
         "室内设计"
       ],
       "is_delisting": false,
-      "hybk": "装修装饰",
+      "hybk": "工程咨询",
       "theme_source": "sector"
     },
     {
@@ -1816,7 +1810,7 @@
         "商业航天"
       ],
       "is_delisting": false,
-      "hybk": "电机Ⅱ",
+      "hybk": "通用设备",
       "theme_source": "sector"
     },
     {

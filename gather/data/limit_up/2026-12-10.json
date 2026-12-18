@@ -81,11 +81,6 @@
       "name": "光伏",
       "type": "sector",
       "reason": "光伏板块当日涨停"
-    },
-    {
-      "name": "其他概念",
-      "type": "other",
-      "reason": "题材分散，无明确主线"
     }
   ],
   "stocks": [
@@ -152,16 +147,15 @@
       "seal_time": "14:47:41",
       "seal_amount": 49355850,
       "float_market_cap": 14048277883.7,
-      "theme": "其他概念",
-      "reason": "中高端黄酒+兰亭+酿酒",
+      "theme": "大消费",
+      "reason": "中高端黄酒+酿酒",
       "tags": [
         "中高端黄酒",
-        "兰亭",
         "酿酒"
       ],
       "is_delisting": false,
       "hybk": "非白酒",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "002786",
@@ -453,7 +447,7 @@
         "室内设计"
       ],
       "is_delisting": false,
-      "hybk": "装修装饰",
+      "hybk": "工程咨询",
       "theme_source": "sector"
     },
     {
@@ -860,7 +854,7 @@
       "name": "西域旅游",
       "board_count": 1,
       "seal_time": "10:18:12",
-      "seal_amount": 6179082,
+      "seal_amount": 3443987,
       "float_market_cap": 3802150000.0,
       "theme": "大消费",
       "reason": "旅游及酒店+国有股份划转+新疆文旅",
@@ -1095,7 +1089,7 @@
       "seal_time": "13:10:21",
       "seal_amount": 45630219,
       "float_market_cap": 4597308802.93,
-      "theme": "其他概念",
+      "theme": "医药",
       "reason": "医疗美容+时尚女装+婴童",
       "tags": [
         "医疗美容",
@@ -1104,7 +1098,7 @@
       ],
       "is_delisting": false,
       "hybk": "医疗美容",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "600185",

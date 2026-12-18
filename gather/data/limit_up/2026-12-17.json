@@ -96,11 +96,6 @@
       "name": "生肖炒作",
       "type": "sentiment",
       "reason": "岁末生肖与谐音标的资金抱团，短线情绪驱动"
-    },
-    {
-      "name": "其他概念",
-      "type": "other",
-      "reason": "题材分散，无明确主线"
     }
   ],
   "stocks": [
@@ -221,7 +216,7 @@
       "seal_time": "09:25:00",
       "seal_amount": 225987540,
       "float_market_cap": 33727406529.66,
-      "theme": "其他概念",
+      "theme": "汽车",
       "reason": "JEPA+智能驾驶+政府补助+摩托车",
       "tags": [
         "JEPA",
@@ -231,7 +226,7 @@
       ],
       "is_delisting": false,
       "hybk": "乘用车",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "300608",

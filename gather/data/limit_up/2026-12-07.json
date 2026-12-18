@@ -91,11 +91,6 @@
       "name": "商业航天",
       "type": "sector",
       "reason": "商业航天板块当日涨停"
-    },
-    {
-      "name": "其他概念",
-      "type": "other",
-      "reason": "题材分散，无明确主线"
     }
   ],
   "stocks": [
@@ -687,16 +682,15 @@
       "seal_time": "09:55:00",
       "seal_amount": 145646886,
       "float_market_cap": 10557784266.18,
-      "theme": "其他概念",
-      "reason": "中高档黄酒+兰亭+酿酒",
+      "theme": "大消费",
+      "reason": "中高档黄酒+酿酒",
       "tags": [
         "中高档黄酒",
-        "兰亭",
         "酿酒"
       ],
       "is_delisting": false,
       "hybk": "非白酒",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "603112",
@@ -813,7 +807,7 @@
       "seal_time": "10:33:21",
       "seal_amount": 53016424,
       "float_market_cap": 6630488746.92,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "自有品牌+三季报增长+H股备案",
       "tags": [
         "自有品牌",
@@ -822,7 +816,7 @@
       ],
       "is_delisting": false,
       "hybk": "互联网电",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "601778",
@@ -885,7 +879,7 @@
       "seal_time": "10:58:33",
       "seal_amount": 29088364,
       "float_market_cap": 14362057174.52,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "威士忌+预调鸡尾酒+香精香料+终止定增",
       "tags": [
         "威士忌",
@@ -895,7 +889,7 @@
       ],
       "is_delisting": false,
       "hybk": "非白酒",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "600983",
@@ -1013,7 +1007,7 @@
       "seal_time": "14:20:15",
       "seal_amount": 14283933,
       "float_market_cap": 7875726448.320001,
-      "theme": "其他概念",
+      "theme": "大消费",
       "reason": "高端黄酒+全国化+年轻化",
       "tags": [
         "高端黄酒",
@@ -1022,7 +1016,7 @@
       ],
       "is_delisting": false,
       "hybk": "非白酒",
-      "theme_source": "other"
+      "theme_source": "sector"
     }
   ]
 }

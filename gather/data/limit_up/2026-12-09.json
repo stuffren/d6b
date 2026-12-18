@@ -68,6 +68,11 @@
       "reason": "算力板块当日涨停"
     },
     {
+      "name": "电力",
+      "type": "sector",
+      "reason": "迎峰度夏用电负荷创新高，电网投资加速"
+    },
+    {
       "name": "海峡两岸",
       "type": "sector",
       "reason": "两岸融合政策预期升温，福建区域标的资金关注"
@@ -91,11 +96,6 @@
       "name": "生肖炒作",
       "type": "sentiment",
       "reason": "岁末生肖与谐音标的资金抱团，短线情绪驱动"
-    },
-    {
-      "name": "其他概念",
-      "type": "other",
-      "reason": "题材分散，无明确主线"
     }
   ],
   "stocks": [
@@ -259,7 +259,7 @@
         "特种通信"
       ],
       "is_delisting": false,
-      "hybk": "通信设备",
+      "hybk": "半导体",
       "theme_source": "sector"
     },
     {
@@ -324,16 +324,15 @@
       "seal_time": "14:55:28",
       "seal_amount": 14684554,
       "float_market_cap": 12772905215.76,
-      "theme": "其他概念",
-      "reason": "中高档黄酒+兰亭+酿酒",
+      "theme": "大消费",
+      "reason": "中高档黄酒+酿酒",
       "tags": [
         "中高档黄酒",
-        "兰亭",
         "酿酒"
       ],
       "is_delisting": false,
       "hybk": "非白酒",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "002786",
@@ -425,7 +424,7 @@
         "机器人概念"
       ],
       "is_delisting": false,
-      "hybk": "房地产开",
+      "hybk": "电力",
       "theme_source": "sector"
     },
     {
@@ -552,7 +551,7 @@
         "网络安全"
       ],
       "is_delisting": false,
-      "hybk": "软件开发",
+      "hybk": "专业服务",
       "theme_source": "sector"
     },
     {
@@ -598,7 +597,7 @@
       "seal_time": "09:42:00",
       "seal_amount": 1027200,
       "float_market_cap": 4494565122.0,
-      "theme": "其他概念",
+      "theme": "电力",
       "reason": "特高压检测+新能源检测+直流技改",
       "tags": [
         "特高压检测",
@@ -607,7 +606,7 @@
       ],
       "is_delisting": false,
       "hybk": "专业服务",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "603203",
@@ -678,7 +677,7 @@
         "可转债受理"
       ],
       "is_delisting": false,
-      "hybk": "家电零部",
+      "hybk": "通用设备",
       "theme_source": "sector"
     },
     {
@@ -897,7 +896,7 @@
         "医药商业"
       ],
       "is_delisting": false,
-      "hybk": "医疗服务",
+      "hybk": "医药商业",
       "theme_source": "sector"
     },
     {

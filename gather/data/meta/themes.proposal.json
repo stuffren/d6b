@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-05",
-  "total_tags": 4,
-  "proposed": 0,
+  "generated_at": "2026-12-18",
+  "total_tags": 32,
+  "proposed": 1,
   "min_count": 3,
   "instructions": [
     "对每项的 accept 填 true 或 false；其余项保持 null 表示暂不处理",
@@ -13,5 +13,150 @@
     "reason 可留空，填写后会写入 reasons 段作为该题材的驱动逻辑",
     "改完后执行 python theme_review.py apply"
   ],
-  "items": []
+  "items": [
+    {
+      "tag": "乘用车",
+      "count": 6,
+      "samples": [
+        "长城汽车",
+        "海马汽车",
+        "赛力斯",
+        "千里科技"
+      ],
+      "action": "append",
+      "target": "汽车",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "汽车整车",
+      "count": 3,
+      "samples": [
+        "海马汽车",
+        "千里科技"
+      ],
+      "action": "append",
+      "target": "汽车",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "智能驾驶",
+      "count": 2,
+      "samples": [
+        "千里科技"
+      ],
+      "action": "append",
+      "target": "汽车",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "氢能汽车",
+      "count": 2,
+      "samples": [
+        "海马汽车"
+      ],
+      "action": "append",
+      "target": "汽车",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "新能源车",
+      "count": 1,
+      "samples": [
+        "长城汽车"
+      ],
+      "action": "append",
+      "target": "汽车",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "非白酒",
+      "count": 6,
+      "samples": [
+        "百润股份",
+        "古越龙山"
+      ],
+      "action": "append",
+      "target": "大消费",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "互联网电",
+      "count": 3,
+      "samples": [
+        "若羽臣"
+      ],
+      "action": "append",
+      "target": "大消费",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "高端黄酒",
+      "count": 1,
+      "samples": [
+        "古越龙山"
+      ],
+      "action": "append",
+      "target": "大消费",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "医疗美容",
+      "count": 1,
+      "samples": [
+        "朗姿股份"
+      ],
+      "action": "append",
+      "target": "医药",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "专业服务",
+      "count": 9,
+      "samples": [
+        "电科院"
+      ],
+      "action": "ignore",
+      "target": "ignore",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "多元金融",
+      "count": 4,
+      "samples": [],
+      "action": "append",
+      "target": "金融科技",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "能源金属",
+      "count": 1,
+      "samples": [],
+      "action": "append",
+      "target": "有色金属",
+      "accept": true,
+      "reason": ""
+    },
+    {
+      "tag": "特高压检测",
+      "count": 1,
+      "samples": [
+        "电科院"
+      ],
+      "action": "append",
+      "target": "电力",
+      "accept": true,
+      "reason": ""
+    }
+  ]
 }

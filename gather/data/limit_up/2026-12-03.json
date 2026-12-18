@@ -58,6 +58,11 @@
       "reason": "专用设备板块当日涨停"
     },
     {
+      "name": "文化传媒",
+      "type": "sector",
+      "reason": "AI短剧与微短剧密集落地，影视院线内容供给回暖"
+    },
+    {
       "name": "新能源电池",
       "type": "sector",
       "reason": "固态电池产业化提速，储能装机与锂电材料需求共振"
@@ -86,6 +91,11 @@
       "name": "AI终端",
       "type": "sector",
       "reason": "AI手机与AI眼镜新品密集发布，端侧AI加速渗透"
+    },
+    {
+      "name": "环保",
+      "type": "sector",
+      "reason": "环保政策加码与项目落地，固废与水务治理需求提升"
     },
     {
       "name": "半导体",
@@ -438,7 +448,7 @@
         "兵装重组"
       ],
       "is_delisting": false,
-      "hybk": "汽车零部",
+      "hybk": "地面兵装",
       "theme_source": "sector"
     },
     {
@@ -546,7 +556,7 @@
         "卫星通信"
       ],
       "is_delisting": false,
-      "hybk": "通信设备",
+      "hybk": "半导体",
       "theme_source": "sector"
     },
     {
@@ -672,7 +682,7 @@
         "三季报增长"
       ],
       "is_delisting": false,
-      "hybk": "专业工程",
+      "hybk": "装修装饰",
       "theme_source": "sector"
     },
     {
@@ -802,23 +812,6 @@
       "theme_source": "sector"
     },
     {
-      "code": "002131",
-      "name": "利欧股份",
-      "board_count": 1,
-      "seal_time": "09:37:33",
-      "seal_amount": 320161600,
-      "float_market_cap": 25761106597.600002,
-      "theme": "机器人",
-      "reason": "AI营销+液冷泵",
-      "tags": [
-        "AI营销",
-        "液冷泵"
-      ],
-      "is_delisting": false,
-      "hybk": "通用设备",
-      "theme_source": "sector"
-    },
-    {
       "code": "002383",
       "name": "合众思壮",
       "board_count": 1,
@@ -834,6 +827,23 @@
       ],
       "is_delisting": false,
       "hybk": "军工电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002131",
+      "name": "利欧股份",
+      "board_count": 1,
+      "seal_time": "09:37:33",
+      "seal_amount": 320161600,
+      "float_market_cap": 25761106597.600002,
+      "theme": "文化传媒",
+      "reason": "AI营销+液冷泵",
+      "tags": [
+        "AI营销",
+        "液冷泵"
+      ],
+      "is_delisting": false,
+      "hybk": "广告营销",
       "theme_source": "sector"
     },
     {
@@ -1155,7 +1165,7 @@
         "浓缩果汁"
       ],
       "is_delisting": false,
-      "hybk": "农产品加",
+      "hybk": "饮料乳品",
       "theme_source": "sector"
     },
     {
@@ -1201,7 +1211,7 @@
       "seal_time": "10:18:33",
       "seal_amount": 97898484,
       "float_market_cap": 8723730027.6,
-      "theme": "电子化学品",
+      "theme": "环保",
       "reason": "氟化工+光刻气+电子特气",
       "tags": [
         "氟化工",
@@ -1209,7 +1219,7 @@
         "电子特气"
       ],
       "is_delisting": false,
-      "hybk": "化学制品",
+      "hybk": "环境治理",
       "theme_source": "sector"
     },
     {
@@ -1227,7 +1237,7 @@
         "半导体材料"
       ],
       "is_delisting": false,
-      "hybk": "半导体",
+      "hybk": "电子化学",
       "theme_source": "sector"
     },
     {
@@ -1333,6 +1343,23 @@
         "光刻胶",
         "有机颜料",
         "化工"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001358",
+      "name": "兴欣新材",
+      "board_count": 1,
+      "seal_time": "11:10:24",
+      "seal_amount": 109433691,
+      "float_market_cap": 1685276742.48,
+      "theme": "电子化学品",
+      "reason": "光刻胶+电子化学品项目",
+      "tags": [
+        "光刻胶",
+        "电子化学品项目"
       ],
       "is_delisting": false,
       "hybk": "化学制品",
@@ -1465,6 +1492,24 @@
       ],
       "is_delisting": false,
       "hybk": "专用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000545",
+      "name": "金浦钛业",
+      "board_count": 1,
+      "seal_time": "13:10:27",
+      "seal_amount": 9038800,
+      "float_market_cap": 1970806192.0,
+      "theme": "电子化学品",
+      "reason": "钛白粉+徐州钛白复产+环保整改",
+      "tags": [
+        "钛白粉",
+        "徐州钛白复产",
+        "环保整改"
+      ],
+      "is_delisting": false,
+      "hybk": "化学原料",
       "theme_source": "sector"
     },
     {

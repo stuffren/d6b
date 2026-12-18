@@ -23,14 +23,14 @@
       "reason": "新能源板块当日涨停"
     },
     {
-      "name": "医药",
-      "type": "sector",
-      "reason": "创新药出海与基药目录调整，CRO订单回暖"
-    },
-    {
       "name": "周期资源",
       "type": "sector",
       "reason": "供需格局改善与价格上行，资源品估值修复驱动"
+    },
+    {
+      "name": "医药",
+      "type": "sector",
+      "reason": "创新药出海与基药目录调整，CRO订单回暖"
     },
     {
       "name": "电力",
@@ -63,6 +63,11 @@
       "reason": "PCB板块当日涨停"
     },
     {
+      "name": "汽车",
+      "type": "sector",
+      "reason": "整车智能化带动零部件订单，出口与新车周期共振"
+    },
+    {
       "name": "大农业",
       "type": "sector",
       "reason": "生猪养殖景气回升，农业现代化政策支持"
@@ -76,11 +81,6 @@
       "name": "消费电子",
       "type": "sector",
       "reason": "消费电子板块当日涨停"
-    },
-    {
-      "name": "汽车",
-      "type": "sector",
-      "reason": "整车智能化带动零部件订单，出口与新车周期共振"
     },
     {
       "name": "纺织服装",
@@ -101,11 +101,6 @@
       "name": "生肖炒作",
       "type": "sentiment",
       "reason": "岁末生肖与谐音标的资金抱团，短线情绪驱动"
-    },
-    {
-      "name": "其他概念",
-      "type": "other",
-      "reason": "题材分散，无明确主线"
     }
   ],
   "stocks": [
@@ -252,7 +247,7 @@
         "机器人概念"
       ],
       "is_delisting": false,
-      "hybk": "房地产开",
+      "hybk": "电力",
       "theme_source": "sector"
     },
     {
@@ -274,24 +269,6 @@
       "theme_source": "sector"
     },
     {
-      "code": "002432",
-      "name": "九安医疗",
-      "board_count": 2,
-      "seal_time": "09:25:00",
-      "seal_amount": 401371361,
-      "float_market_cap": 28175436008.219997,
-      "theme": "医药",
-      "reason": "DeepSeek拟IPO+大模型投资+AI医疗",
-      "tags": [
-        "DeepSeek拟IPO",
-        "大模型投资",
-        "AI医疗"
-      ],
-      "is_delisting": false,
-      "hybk": "医疗器械",
-      "theme_source": "sector"
-    },
-    {
       "code": "600126",
       "name": "杭钢股份",
       "board_count": 2,
@@ -307,6 +284,24 @@
       ],
       "is_delisting": false,
       "hybk": "普钢",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002432",
+      "name": "九安医疗",
+      "board_count": 2,
+      "seal_time": "09:25:00",
+      "seal_amount": 401371361,
+      "float_market_cap": 28175436008.219997,
+      "theme": "医药",
+      "reason": "DeepSeek拟IPO+大模型投资+AI医疗",
+      "tags": [
+        "DeepSeek拟IPO",
+        "大模型投资",
+        "AI医疗"
+      ],
+      "is_delisting": false,
+      "hybk": "医疗器械",
       "theme_source": "sector"
     },
     {
@@ -606,7 +601,7 @@
       "seal_time": "09:36:39",
       "seal_amount": 180948211,
       "float_market_cap": 79405117088.22,
-      "theme": "其他概念",
+      "theme": "汽车",
       "reason": "海外补贴+新能源车",
       "tags": [
         "海外补贴",
@@ -614,7 +609,7 @@
       ],
       "is_delisting": false,
       "hybk": "乘用车",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "001201",
@@ -712,7 +707,7 @@
       "seal_time": "09:51:39",
       "seal_amount": 13071460,
       "float_market_cap": 5090984507.7,
-      "theme": "其他概念",
+      "theme": "汽车",
       "reason": "汽车整车+氢能汽车+海南自贸港",
       "tags": [
         "汽车整车",
@@ -721,7 +716,7 @@
       ],
       "is_delisting": false,
       "hybk": "乘用车",
-      "theme_source": "other"
+      "theme_source": "sector"
     },
     {
       "code": "603595",
