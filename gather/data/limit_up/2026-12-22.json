@@ -3,11 +3,6 @@
   "trade_date": "2026-12-22",
   "themes": [
     {
-      "name": "大农业",
-      "type": "sector",
-      "reason": "生猪养殖景气回升，农业现代化政策支持"
-    },
-    {
       "name": "机器人",
       "type": "sector",
       "reason": "特斯拉Optimus量产预期升温，人形机器人核心零部件订单落地"
@@ -89,22 +84,6 @@
     }
   ],
   "stocks": [
-    {
-      "code": "603360",
-      "name": "百傲化学",
-      "board_count": 5,
-      "seal_time": "",
-      "seal_amount": 1,
-      "float_market_cap": null,
-      "theme": "大农业",
-      "reason": "未知",
-      "tags": [
-        "未知"
-      ],
-      "is_delisting": false,
-      "hybk": "农化制品",
-      "theme_source": "sector"
-    },
     {
       "code": "000573",
       "name": "粤宏远Ａ",
