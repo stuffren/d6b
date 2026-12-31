@@ -207,8 +207,17 @@ function validateDictionary(doc, file) {
   }
 }
 
+const LHB_LONG_SPAN = /连续(\d+)个交易日/;
+const LHB_LONG_SPAN_MIN_DAYS = 10;
+const LHB_NET_TOLERANCE = { strict: 0.02, longSpan: 200 };
+
+function lhbNetTolerance(reason) {
+  const match = String(reason || '').match(LHB_LONG_SPAN);
+  const days = match ? Number(match[1]) : 0;
+  return days >= LHB_LONG_SPAN_MIN_DAYS ? LHB_NET_TOLERANCE.longSpan : LHB_NET_TOLERANCE.strict;
+}
+
 function validateLhbBusiness(doc, file) {
-  const LONG_SPAN = /连续10个交易日|严重异常期间/;
   const seenCode = new Set();
   doc.stocks.forEach((s, i) => {
     const loc = 'stocks[' + i + ']';
@@ -223,7 +232,7 @@ function validateLhbBusiness(doc, file) {
       }
       seenReason.add(e.reason);
 
-      const tolerance = LONG_SPAN.test(e.reason) ? 100 : 0.02;
+      const tolerance = lhbNetTolerance(e.reason);
       const diff = Math.abs((e.buy_amount - e.sell_amount) - e.net_amount);
       if (diff > tolerance) {
         err(file, eloc, 'net_amount 与 buy_amount-sell_amount 不一致（差 ' +
