@@ -1,0 +1,1481 @@
+{
+  "schema_version": "1.0",
+  "trade_date": "2026-12-31",
+  "themes": [
+    {
+      "name": "AI应用",
+      "type": "sector",
+      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+    },
+    {
+      "name": "地产产业链",
+      "type": "sector",
+      "reason": "地产政策持续放松，家居与建材需求边际改善"
+    },
+    {
+      "name": "汽车",
+      "type": "sector",
+      "reason": "整车智能化带动零部件订单，出口与新车周期共振"
+    },
+    {
+      "name": "环保",
+      "type": "sector",
+      "reason": "环保政策加码与项目落地，固废与水务治理需求提升"
+    },
+    {
+      "name": "消费电子",
+      "type": "sector",
+      "reason": "消费电子板块当日涨停"
+    },
+    {
+      "name": "机器人",
+      "type": "sector",
+      "reason": "特斯拉Optimus量产预期升温，人形机器人核心零部件订单落地"
+    },
+    {
+      "name": "有色金属",
+      "type": "sector",
+      "reason": "有色金属板块当日涨停"
+    },
+    {
+      "name": "量子科技",
+      "type": "sector",
+      "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
+    },
+    {
+      "name": "电子化学品",
+      "type": "sector",
+      "reason": "电子化学品国产替代加速，化工品价格企稳回升"
+    },
+    {
+      "name": "国企改革",
+      "type": "sector",
+      "reason": "国企改革板块当日涨停"
+    },
+    {
+      "name": "黄金",
+      "type": "sector",
+      "reason": "金价高位运行，避险与配置需求提升"
+    },
+    {
+      "name": "新能源",
+      "type": "sector",
+      "reason": "新能源板块当日涨停"
+    },
+    {
+      "name": "大消费",
+      "type": "sector",
+      "reason": "消费刺激政策落地，可选消费需求边际修复"
+    },
+    {
+      "name": "算力",
+      "type": "sector",
+      "reason": "算力板块当日涨停"
+    },
+    {
+      "name": "军工",
+      "type": "sector",
+      "reason": "军工板块当日涨停"
+    },
+    {
+      "name": "计算机设备",
+      "type": "sector",
+      "reason": "计算机设备板块当日涨停"
+    },
+    {
+      "name": "交通运输",
+      "type": "sector",
+      "reason": "交通运输板块当日涨停"
+    },
+    {
+      "name": "大农业",
+      "type": "sector",
+      "reason": "生猪养殖景气回升，农业现代化政策支持"
+    },
+    {
+      "name": "通信设备",
+      "type": "sector",
+      "reason": "通信设备板块当日涨停"
+    },
+    {
+      "name": "纺织服装",
+      "type": "sector",
+      "reason": "消费旺季与出口订单回暖，纺织服装龙头景气修复"
+    },
+    {
+      "name": "专用设备",
+      "type": "sector",
+      "reason": "专用设备板块当日涨停"
+    }
+  ],
+  "stocks": [
+    {
+      "code": "002212",
+      "name": "天融信",
+      "board_count": 7,
+      "seal_time": "09:55:36",
+      "seal_amount": 204548834,
+      "float_market_cap": 13383760129.01,
+      "theme": "AI应用",
+      "reason": "抗量子密评+银企直联防护+AI安全",
+      "tags": [
+        "抗量子密评",
+        "银企直联防护",
+        "AI安全"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "board_count": 6,
+      "seal_time": "09:30:45",
+      "seal_amount": 25927898,
+      "float_market_cap": 4946617784.58,
+      "theme": "地产产业链",
+      "reason": "减速器+精密传动+收购金旺达+地天板",
+      "tags": [
+        "减速器",
+        "精密传动",
+        "收购金旺达",
+        "地天板"
+      ],
+      "is_delisting": false,
+      "hybk": "房地产开",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002912",
+      "name": "中新赛克",
+      "board_count": 3,
+      "seal_time": "09:25:00",
+      "seal_amount": 281534795,
+      "float_market_cap": 5074330310.08,
+      "theme": "AI应用",
+      "reason": "网络安全+AI安全+AI-WorkForce+深圳国资",
+      "tags": [
+        "网络安全",
+        "AI安全",
+        "AI-WorkForce",
+        "深圳国资"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "board_count": 3,
+      "seal_time": "09:32:18",
+      "seal_amount": 74129206,
+      "float_market_cap": 5516819053.96,
+      "theme": "AI应用",
+      "reason": "抗量子密码研发+暂未形成相关收入+商用密码",
+      "tags": [
+        "抗量子密码研发",
+        "暂未形成相关收入",
+        "商用密码"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003033",
+      "name": "征和工业",
+      "board_count": 3,
+      "seal_time": "13:24:18",
+      "seal_amount": 28262840,
+      "float_market_cap": 7562685609.200001,
+      "theme": "汽车",
+      "reason": "链式灵巧手+收购酷尔芯+液冷散热",
+      "tags": [
+        "链式灵巧手",
+        "收购酷尔芯",
+        "液冷散热"
+      ],
+      "is_delisting": false,
+      "hybk": "摩托车及",
+      "theme_source": "sector"
+    },
+    {
+      "code": "605255",
+      "name": "天普股份",
+      "board_count": 3,
+      "seal_time": "14:19:14",
+      "seal_amount": 1006653,
+      "float_market_cap": 4396483200.0,
+      "theme": "汽车",
+      "reason": "超跌修复+控股股东借款调整为无息+汽车胶管",
+      "tags": [
+        "超跌修复",
+        "控股股东借款调整为无息",
+        "汽车胶管"
+      ],
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
+    },
+    {
+      "code": "601068",
+      "name": "中铝国际",
+      "board_count": 2,
+      "seal_time": "09:25:02",
+      "seal_amount": 64304928,
+      "float_market_cap": 11057431681.44,
+      "theme": "地产产业链",
+      "reason": "央企稳市+股东增持计划+拟收购九冶股权",
+      "tags": [
+        "央企稳市",
+        "股东增持计划",
+        "拟收购九冶股权"
+      ],
+      "is_delisting": false,
+      "hybk": "专业工程",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000890",
+      "name": "法尔胜",
+      "board_count": 2,
+      "seal_time": "09:30:00",
+      "seal_amount": 57868396,
+      "float_market_cap": 1610845616.6399999,
+      "theme": "环保",
+      "reason": "捐赠到账+净资产为负+或被实施退市风险警示",
+      "tags": [
+        "捐赠到账",
+        "净资产为负",
+        "或被实施退市风险警示"
+      ],
+      "is_delisting": false,
+      "hybk": "环保设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "board_count": 2,
+      "seal_time": "09:30:03",
+      "seal_amount": 159328926,
+      "float_market_cap": 15222847819.849998,
+      "theme": "AI应用",
+      "reason": "智能体安全+开源软件安全+数字新基建",
+      "tags": [
+        "智能体安全",
+        "开源软件安全",
+        "数字新基建"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "board_count": 2,
+      "seal_time": "09:30:57",
+      "seal_amount": 121219027,
+      "float_market_cap": 4613760103.68,
+      "theme": "AI应用",
+      "reason": "金融支付安全+加密键盘+开源鸿蒙",
+      "tags": [
+        "金融支付安全",
+        "加密键盘",
+        "开源鸿蒙"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603052",
+      "name": "可川科技",
+      "board_count": 2,
+      "seal_time": "09:37:19",
+      "seal_amount": 72449171,
+      "float_market_cap": 5911248491.72,
+      "theme": "消费电子",
+      "reason": "光模块现货涨价+硅光芯片+送样验证",
+      "tags": [
+        "光模块现货涨价",
+        "硅光芯片",
+        "送样验证"
+      ],
+      "is_delisting": false,
+      "hybk": "消费电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002048",
+      "name": "宁波华翔",
+      "board_count": 2,
+      "seal_time": "10:00:18",
+      "seal_amount": 81985104,
+      "float_market_cap": 16188774018.119999,
+      "theme": "机器人",
+      "reason": "人形机器人+智元机器人+PEEK材料",
+      "tags": [
+        "人形机器人",
+        "智元机器人",
+        "PEEK材料"
+      ],
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688561",
+      "name": "奇安信-U",
+      "board_count": 2,
+      "seal_time": "10:42:53",
+      "seal_amount": 108361897,
+      "float_market_cap": 32372891801.250004,
+      "theme": "AI应用",
+      "reason": "AI攻击风险雷达+AI安全+网络安全",
+      "tags": [
+        "AI攻击风险雷达",
+        "AI安全",
+        "网络安全"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001257",
+      "name": "盛龙股份",
+      "board_count": 2,
+      "seal_time": "10:50:48",
+      "seal_amount": 43443574,
+      "float_market_cap": 3133405877.64,
+      "theme": "有色金属",
+      "reason": "钼精矿+小庙岭选厂扩产+伴生铜回收",
+      "tags": [
+        "钼精矿",
+        "小庙岭选厂扩产",
+        "伴生铜回收"
+      ],
+      "is_delisting": false,
+      "hybk": "小金属",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603458",
+      "name": "勘设股份",
+      "board_count": 2,
+      "seal_time": "11:24:19",
+      "seal_amount": 13312714,
+      "float_market_cap": 2369403738.36,
+      "theme": "地产产业链",
+      "reason": "无人驾驶+北斗技术+工程咨询",
+      "tags": [
+        "无人驾驶",
+        "北斗技术",
+        "工程咨询"
+      ],
+      "is_delisting": false,
+      "hybk": "工程咨询",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603496",
+      "name": "恒为科技",
+      "board_count": 2,
+      "seal_time": "13:01:13",
+      "seal_amount": 36799199,
+      "float_market_cap": 7521715118.07,
+      "theme": "AI应用",
+      "reason": "网络安全+AI应用",
+      "tags": [
+        "网络安全",
+        "AI应用"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688651",
+      "name": "盛邦安全",
+      "board_count": 2,
+      "seal_time": "13:09:43",
+      "seal_amount": 16048032,
+      "float_market_cap": 2025537637.08,
+      "theme": "量子科技",
+      "reason": "网络安全+卫星互联网安全+抗量子密码",
+      "tags": [
+        "网络安全",
+        "卫星互联网安全",
+        "抗量子密码"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "605398",
+      "name": "新炬网络",
+      "board_count": 2,
+      "seal_time": "13:18:37",
+      "seal_amount": 3528965,
+      "float_market_cap": 3740849553.2099996,
+      "theme": "AI应用",
+      "reason": "AI运维+行业标准参编+短剧营销",
+      "tags": [
+        "AI运维",
+        "行业标准参编",
+        "短剧营销"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "605566",
+      "name": "福莱蒽特",
+      "board_count": 2,
+      "seal_time": "14:15:47",
+      "seal_amount": 8599096,
+      "float_market_cap": 3749520800.0,
+      "theme": "电子化学品",
+      "reason": "柔性触觉传感器+机器人灵巧手+分散染料",
+      "tags": [
+        "柔性触觉传感器",
+        "机器人灵巧手",
+        "分散染料"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600135",
+      "name": "乐凯胶片",
+      "board_count": 2,
+      "seal_time": "14:52:35",
+      "seal_amount": 9789536,
+      "float_market_cap": 4160869384.4799995,
+      "theme": "国企改革",
+      "reason": "影像材料+TAC膜+锂电隔膜+国企改革",
+      "tags": [
+        "影像材料",
+        "TAC膜",
+        "锂电隔膜",
+        "国企改革"
+      ],
+      "is_delisting": false,
+      "hybk": "塑料",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002987",
+      "name": "京北方",
+      "board_count": 1,
+      "seal_time": "09:25:00",
+      "seal_amount": 246334758,
+      "float_market_cap": 14184815408.67,
+      "theme": "AI应用",
+      "reason": "银企直联安全+银行系统改造+AI安全测试",
+      "tags": [
+        "银企直联安全",
+        "银行系统改造",
+        "AI安全测试"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "board_count": 1,
+      "seal_time": "09:25:00",
+      "seal_amount": 131469839,
+      "float_market_cap": 5109116141.1,
+      "theme": "AI应用",
+      "reason": "数据安全+数据库+定增募投",
+      "tags": [
+        "数据安全",
+        "数据库",
+        "定增募投"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688435",
+      "name": "英方软件",
+      "board_count": 1,
+      "seal_time": "09:30:02",
+      "seal_amount": 118288953,
+      "float_market_cap": 2555795640.0,
+      "theme": "AI应用",
+      "reason": "数据安全+防勒索+华为供应商",
+      "tags": [
+        "数据安全",
+        "防勒索",
+        "华为供应商"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600571",
+      "name": "信雅达",
+      "board_count": 1,
+      "seal_time": "09:30:25",
+      "seal_amount": 101643409,
+      "float_market_cap": 5854644281.37,
+      "theme": "AI应用",
+      "reason": "后量子密码机验证+智能体安全+金融AI",
+      "tags": [
+        "后量子密码机验证",
+        "智能体安全",
+        "金融AI"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688132",
+      "name": "邦彦技术",
+      "board_count": 1,
+      "seal_time": "09:31:35",
+      "seal_amount": 19118579,
+      "float_market_cap": 1972838643.8400002,
+      "theme": "AI应用",
+      "reason": "数据安全+AI安全计算+云电脑",
+      "tags": [
+        "数据安全",
+        "AI安全计算",
+        "云电脑"
+      ],
+      "is_delisting": false,
+      "hybk": "军工电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000948",
+      "name": "南天信息",
+      "board_count": 1,
+      "seal_time": "09:34:21",
+      "seal_amount": 74784643,
+      "float_market_cap": 6548444631.629999,
+      "theme": "AI应用",
+      "reason": "金融AI风控+智能体安全+智能办公",
+      "tags": [
+        "金融AI风控",
+        "智能体安全",
+        "智能办公"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000017",
+      "name": "深中华A",
+      "board_count": 1,
+      "seal_time": "09:35:45",
+      "seal_amount": 34530174,
+      "float_market_cap": 2367213876.87,
+      "theme": "黄金",
+      "reason": "深圳本地股+黄金珠宝+珠宝加工",
+      "tags": [
+        "深圳本地股",
+        "黄金珠宝",
+        "珠宝加工"
+      ],
+      "is_delisting": false,
+      "hybk": "饰品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001208",
+      "name": "华菱线缆",
+      "board_count": 1,
+      "seal_time": "09:37:12",
+      "seal_amount": 76144838,
+      "float_market_cap": 3751495142.89,
+      "theme": "新能源",
+      "reason": "项目中标+可转债收购获批+特种线缆",
+      "tags": [
+        "项目中标",
+        "可转债收购获批",
+        "特种线缆"
+      ],
+      "is_delisting": false,
+      "hybk": "电网设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002343",
+      "name": "慈文传媒",
+      "board_count": 1,
+      "seal_time": "09:38:12",
+      "seal_amount": 50920791,
+      "float_market_cap": 2567347150.12,
+      "theme": "AI应用",
+      "reason": "AI影视+央视片单+委托理财",
+      "tags": [
+        "AI影视",
+        "央视片单",
+        "委托理财"
+      ],
+      "is_delisting": false,
+      "hybk": "影视院线",
+      "theme_source": "sector"
+    },
+    {
+      "code": "605133",
+      "name": "嵘泰股份",
+      "board_count": 1,
+      "seal_time": "09:39:05",
+      "seal_amount": 60777801,
+      "float_market_cap": 7072017475.92,
+      "theme": "机器人",
+      "reason": "前期回调+机器人结构件+行星滚柱丝杠",
+      "tags": [
+        "前期回调",
+        "机器人结构件",
+        "行星滚柱丝杠"
+      ],
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688031",
+      "name": "星环科技-U",
+      "board_count": 1,
+      "seal_time": "09:40:07",
+      "seal_amount": 70725401,
+      "float_market_cap": 8082188315.5199995,
+      "theme": "AI应用",
+      "reason": "支付安全+GPU认知数据库+信创数据库",
+      "tags": [
+        "支付安全",
+        "GPU认知数据库",
+        "信创数据库"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000938",
+      "name": "紫光股份",
+      "board_count": 1,
+      "seal_time": "09:42:06",
+      "seal_amount": 514444194,
+      "float_market_cap": 79796027604.59999,
+      "theme": "AI应用",
+      "reason": "智算中心+Wi-Fi 7",
+      "tags": [
+        "智算中心",
+        "Wi-Fi 7"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "301231",
+      "name": "荣信文化",
+      "board_count": 1,
+      "seal_time": "09:42:57",
+      "seal_amount": 11001950,
+      "float_market_cap": 2047990300.0,
+      "theme": "AI应用",
+      "reason": "AI漫剧+余禾文化+AI动画",
+      "tags": [
+        "AI漫剧",
+        "余禾文化",
+        "AI动画"
+      ],
+      "is_delisting": false,
+      "hybk": "出版",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000547",
+      "name": "航天发展",
+      "board_count": 1,
+      "seal_time": "09:43:24",
+      "seal_amount": 62485722,
+      "float_market_cap": 16940030520.92,
+      "theme": "AI应用",
+      "reason": "数据安全+容灾备份+通信与指控",
+      "tags": [
+        "数据安全",
+        "容灾备份",
+        "通信与指控"
+      ],
+      "is_delisting": false,
+      "hybk": "军工电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603063",
+      "name": "禾望电气",
+      "board_count": 1,
+      "seal_time": "09:45:05",
+      "seal_amount": 70642153,
+      "float_market_cap": 8281376425.26,
+      "theme": "新能源",
+      "reason": "中压UPS+数据中心电源+海外测试",
+      "tags": [
+        "中压UPS",
+        "数据中心电源",
+        "海外测试"
+      ],
+      "is_delisting": false,
+      "hybk": "风电设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600857",
+      "name": "宁波中百",
+      "board_count": 1,
+      "seal_time": "09:45:25",
+      "seal_amount": 25563240,
+      "float_market_cap": 2745675808.56,
+      "theme": "大消费",
+      "reason": "债权转让+非经常性收益+百货零售",
+      "tags": [
+        "债权转让",
+        "非经常性收益",
+        "百货零售"
+      ],
+      "is_delisting": false,
+      "hybk": "一般零售",
+      "theme_source": "sector"
+    },
+    {
+      "code": "003040",
+      "name": "楚天龙",
+      "board_count": 1,
+      "seal_time": "09:48:36",
+      "seal_amount": 118142984,
+      "float_market_cap": 6724835797.76,
+      "theme": "AI应用",
+      "reason": "数据安全+数字人民币+量子加密",
+      "tags": [
+        "数据安全",
+        "数字人民币",
+        "量子加密"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "board_count": 1,
+      "seal_time": "09:53:03",
+      "seal_amount": 165369475,
+      "float_market_cap": 25609362684.500004,
+      "theme": "算力",
+      "reason": "华为昇腾+算力合作+新能源电力",
+      "tags": [
+        "华为昇腾",
+        "算力合作",
+        "新能源电力"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688262",
+      "name": "国芯科技",
+      "board_count": 1,
+      "seal_time": "09:53:55",
+      "seal_amount": 135327436,
+      "float_market_cap": 12727676704.44,
+      "theme": "量子科技",
+      "reason": "抗量子密码+金融POS芯片+RAID卡",
+      "tags": [
+        "抗量子密码",
+        "金融POS芯片",
+        "RAID卡"
+      ],
+      "is_delisting": false,
+      "hybk": "半导体",
+      "theme_source": "sector"
+    },
+    {
+      "code": "601360",
+      "name": "三六零",
+      "board_count": 1,
+      "seal_time": "09:55:08",
+      "seal_amount": 423529728,
+      "float_market_cap": 77275118984.15999,
+      "theme": "AI应用",
+      "reason": "金蝶战略合作+金融安全+AI安全",
+      "tags": [
+        "金蝶战略合作",
+        "金融安全",
+        "AI安全"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603626",
+      "name": "科森科技",
+      "board_count": 1,
+      "seal_time": "09:57:22",
+      "seal_amount": 76910469,
+      "float_market_cap": 18249993004.1,
+      "theme": "机器人",
+      "reason": "机器人结构件+承接订单+小批量试产",
+      "tags": [
+        "机器人结构件",
+        "承接订单",
+        "小批量试产"
+      ],
+      "is_delisting": false,
+      "hybk": "消费电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001311",
+      "name": "多利科技",
+      "board_count": 1,
+      "seal_time": "10:01:45",
+      "seal_amount": 33756424,
+      "float_market_cap": 3177298406.83,
+      "theme": "汽车",
+      "reason": "谐波减速器+一体化压铸+汽车零部件",
+      "tags": [
+        "谐波减速器",
+        "一体化压铸",
+        "汽车零部件"
+      ],
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002338",
+      "name": "奥普光电",
+      "board_count": 1,
+      "seal_time": "10:08:00",
+      "seal_amount": 127250244,
+      "float_market_cap": 11724000000.0,
+      "theme": "军工",
+      "reason": "高端装备智能制造+光栅传感器+长春光机所",
+      "tags": [
+        "高端装备智能制造",
+        "光栅传感器",
+        "长春光机所"
+      ],
+      "is_delisting": false,
+      "hybk": "军工电子",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603373",
+      "name": "安邦护卫",
+      "board_count": 1,
+      "seal_time": "10:08:37",
+      "seal_amount": 10590966,
+      "float_market_cap": 5649677441.55,
+      "theme": "国企改革",
+      "reason": "金融安全服务+低空安全+国企改革",
+      "tags": [
+        "金融安全服务",
+        "低空安全",
+        "国企改革"
+      ],
+      "is_delisting": false,
+      "hybk": "专业服务",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600588",
+      "name": "用友网络",
+      "board_count": 1,
+      "seal_time": "10:17:28",
+      "seal_amount": 84415266,
+      "float_market_cap": 36766892120.84,
+      "theme": "AI应用",
+      "reason": "财务系统安全+ERP+企业AI",
+      "tags": [
+        "财务系统安全",
+        "ERP",
+        "企业AI"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603912",
+      "name": "佳力图",
+      "board_count": 1,
+      "seal_time": "10:19:45",
+      "seal_amount": 46186280,
+      "float_market_cap": 3362422998.0,
+      "theme": "算力",
+      "reason": "数据中心+精密空调",
+      "tags": [
+        "数据中心",
+        "精密空调"
+      ],
+      "is_delisting": false,
+      "hybk": "通用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002380",
+      "name": "科远智慧",
+      "board_count": 1,
+      "seal_time": "10:35:30",
+      "seal_amount": 6556596,
+      "float_market_cap": 4025794956.8999996,
+      "theme": "AI应用",
+      "reason": "燃机TCS+自主可控PLC+工业AI",
+      "tags": [
+        "燃机TCS",
+        "自主可控PLC",
+        "工业AI"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002292",
+      "name": "奥飞娱乐",
+      "board_count": 1,
+      "seal_time": "10:37:03",
+      "seal_amount": 79596594,
+      "float_market_cap": 9069341815.710001,
+      "theme": "大消费",
+      "reason": "喜羊羊大电影+羊年IP+潮玩",
+      "tags": [
+        "喜羊羊大电影",
+        "羊年IP",
+        "潮玩"
+      ],
+      "is_delisting": false,
+      "hybk": "文娱用品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "300302",
+      "name": "同有科技",
+      "board_count": 1,
+      "seal_time": "10:42:36",
+      "seal_amount": 62124006,
+      "float_market_cap": 8925494062.619999,
+      "theme": "计算机设备",
+      "reason": "AI存储+企业级SSD+定增注册获批",
+      "tags": [
+        "AI存储",
+        "企业级SSD",
+        "定增注册获批"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002178",
+      "name": "延华智能",
+      "board_count": 1,
+      "seal_time": "10:46:21",
+      "seal_amount": 28278911,
+      "float_market_cap": 3039518083.91,
+      "theme": "AI应用",
+      "reason": "智慧医疗+合同能源托管+智慧城市",
+      "tags": [
+        "智慧医疗",
+        "合同能源托管",
+        "智慧城市"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603803",
+      "name": "瑞斯康达",
+      "board_count": 1,
+      "seal_time": "10:50:29",
+      "seal_amount": 40353323,
+      "float_market_cap": 3624256741.2099996,
+      "theme": "AI应用",
+      "reason": "数据安全+光网络+算力网络",
+      "tags": [
+        "数据安全",
+        "光网络",
+        "算力网络"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603979",
+      "name": "金诚信",
+      "board_count": 1,
+      "seal_time": "10:51:17",
+      "seal_amount": 59584404,
+      "float_market_cap": 33355120268.05,
+      "theme": "有色金属",
+      "reason": "铜矿资源+矿山服务+铜价上涨",
+      "tags": [
+        "铜矿资源",
+        "矿山服务",
+        "铜价上涨"
+      ],
+      "is_delisting": false,
+      "hybk": "工业金属",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "board_count": 1,
+      "seal_time": "10:53:32",
+      "seal_amount": 65897971,
+      "float_market_cap": 6518033859.1,
+      "theme": "量子科技",
+      "reason": "抗量子密码+AI安全+网络安全",
+      "tags": [
+        "抗量子密码",
+        "AI安全",
+        "网络安全"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002827",
+      "name": "高争民爆",
+      "board_count": 1,
+      "seal_time": "10:58:18",
+      "seal_amount": 11533361,
+      "float_market_cap": 14078702613.75,
+      "theme": "电子化学品",
+      "reason": "资产重组+铜矿+民爆概念+西藏国资",
+      "tags": [
+        "资产重组",
+        "铜矿",
+        "民爆概念",
+        "西藏国资"
+      ],
+      "is_delisting": false,
+      "hybk": "化学制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002869",
+      "name": "金溢科技",
+      "board_count": 1,
+      "seal_time": "11:03:57",
+      "seal_amount": 32985588,
+      "float_market_cap": 2259582710.77,
+      "theme": "交通运输",
+      "reason": "车路协同+交通具身智能+智慧交通",
+      "tags": [
+        "车路协同",
+        "交通具身智能",
+        "智慧交通"
+      ],
+      "is_delisting": false,
+      "hybk": "计算机设",
+      "theme_source": "sector"
+    },
+    {
+      "code": "601168",
+      "name": "西部矿业",
+      "board_count": 1,
+      "seal_time": "11:10:30",
+      "seal_amount": 71917135,
+      "float_market_cap": 67152940000.0,
+      "theme": "有色金属",
+      "reason": "铜价上涨+茶亭采矿权+玉龙三期",
+      "tags": [
+        "铜价上涨",
+        "茶亭采矿权",
+        "玉龙三期"
+      ],
+      "is_delisting": false,
+      "hybk": "工业金属",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603993",
+      "name": "洛阳钼业",
+      "board_count": 1,
+      "seal_time": "11:27:35",
+      "seal_amount": 196738182,
+      "float_market_cap": 233626068314.88,
+      "theme": "有色金属",
+      "reason": "铜价上涨+铜钴矿扩产+回购进展",
+      "tags": [
+        "铜价上涨",
+        "铜钴矿扩产",
+        "回购进展"
+      ],
+      "is_delisting": false,
+      "hybk": "工业金属",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000408",
+      "name": "藏格矿业",
+      "board_count": 1,
+      "seal_time": "11:27:36",
+      "seal_amount": 39105120,
+      "float_market_cap": 110136657430.8,
+      "theme": "大农业",
+      "reason": "铜价上涨+巨龙铜业+盐湖提锂",
+      "tags": [
+        "铜价上涨",
+        "巨龙铜业",
+        "盐湖提锂"
+      ],
+      "is_delisting": false,
+      "hybk": "农化制品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688080",
+      "name": "映翰通",
+      "board_count": 1,
+      "seal_time": "13:00:01",
+      "seal_amount": 11543991,
+      "float_market_cap": 2501002325.7599998,
+      "theme": "通信设备",
+      "reason": "边缘AI+具身智能机器人+工业物联网",
+      "tags": [
+        "边缘AI",
+        "具身智能机器人",
+        "工业物联网"
+      ],
+      "is_delisting": false,
+      "hybk": "通信设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000737",
+      "name": "北方铜业",
+      "board_count": 1,
+      "seal_time": "13:02:18",
+      "seal_amount": 89162142,
+      "float_market_cap": 19140652979.25,
+      "theme": "有色金属",
+      "reason": "精炼铜关税+沪铜触及涨停+铜精矿采购",
+      "tags": [
+        "精炼铜关税",
+        "沪铜触及涨停",
+        "铜精矿采购"
+      ],
+      "is_delisting": false,
+      "hybk": "工业金属",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002253",
+      "name": "川大智胜",
+      "board_count": 1,
+      "seal_time": "13:03:09",
+      "seal_amount": 6235999,
+      "float_market_cap": 1559921129.44,
+      "theme": "AI应用",
+      "reason": "参股信息安全企业+航空空管+整改报告",
+      "tags": [
+        "参股信息安全企业",
+        "航空空管",
+        "整改报告"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002853",
+      "name": "皮阿诺",
+      "board_count": 1,
+      "seal_time": "13:05:18",
+      "seal_amount": 10067680,
+      "float_market_cap": 2599837242.7999997,
+      "theme": "纺织服装",
+      "reason": "定增过会+定制家居+控股权巩固",
+      "tags": [
+        "定增过会",
+        "定制家居",
+        "控股权巩固"
+      ],
+      "is_delisting": false,
+      "hybk": "家居用品",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603859",
+      "name": "能科科技",
+      "board_count": 1,
+      "seal_time": "13:10:36",
+      "seal_amount": 3864627,
+      "float_market_cap": 8361320443.17,
+      "theme": "机器人",
+      "reason": "具身智能+AI收入增长",
+      "tags": [
+        "具身智能",
+        "AI收入增长"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "002164",
+      "name": "宁波东力",
+      "board_count": 1,
+      "seal_time": "13:23:00",
+      "seal_amount": 176326167,
+      "float_market_cap": 13711973586.939999,
+      "theme": "机器人",
+      "reason": "精密减速器+尼得科合作+机器人",
+      "tags": [
+        "精密减速器",
+        "尼得科合作",
+        "机器人"
+      ],
+      "is_delisting": false,
+      "hybk": "通用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688229",
+      "name": "博睿数据",
+      "board_count": 1,
+      "seal_time": "13:24:35",
+      "seal_amount": 16704425,
+      "float_market_cap": 3546672000.0,
+      "theme": "AI应用",
+      "reason": "大模型可观测+昇腾生态",
+      "tags": [
+        "大模型可观测",
+        "昇腾生态"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "301557",
+      "name": "常友科技",
+      "board_count": 1,
+      "seal_time": "13:29:15",
+      "seal_amount": 75772212,
+      "float_market_cap": 1607411243.51,
+      "theme": "新能源",
+      "reason": "无人机壳体+复合材料+风电",
+      "tags": [
+        "无人机壳体",
+        "复合材料",
+        "风电"
+      ],
+      "is_delisting": false,
+      "hybk": "风电设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688030",
+      "name": "山石网科",
+      "board_count": 1,
+      "seal_time": "13:54:45",
+      "seal_amount": 37069853,
+      "float_market_cap": 5107953195.28,
+      "theme": "AI应用",
+      "reason": "网络安全+ASIC安全产品+海外业务放量",
+      "tags": [
+        "网络安全",
+        "ASIC安全产品",
+        "海外业务放量"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "688158",
+      "name": "优刻得-W",
+      "board_count": 1,
+      "seal_time": "13:55:42",
+      "seal_amount": 57441469,
+      "float_market_cap": 12169299037.72,
+      "theme": "AI应用",
+      "reason": "海光天曦上线+AI智算+国产算力",
+      "tags": [
+        "海光天曦上线",
+        "AI智算",
+        "国产算力"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "000700",
+      "name": "模塑科技",
+      "board_count": 1,
+      "seal_time": "13:56:27",
+      "seal_amount": 108725980,
+      "float_market_cap": 18681613166.15,
+      "theme": "机器人",
+      "reason": "人形机器人+机器人外覆盖件+汽车外饰件",
+      "tags": [
+        "人形机器人",
+        "机器人外覆盖件",
+        "汽车外饰件"
+      ],
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
+    },
+    {
+      "code": "300768",
+      "name": "迪普科技",
+      "board_count": 1,
+      "seal_time": "13:58:15",
+      "seal_amount": 16613166,
+      "float_market_cap": 10571362564.42,
+      "theme": "AI应用",
+      "reason": "网络安全+AI安全+算力交换机",
+      "tags": [
+        "网络安全",
+        "AI安全",
+        "算力交换机"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603039",
+      "name": "泛微网络",
+      "board_count": 1,
+      "seal_time": "13:58:51",
+      "seal_amount": 82468023,
+      "float_market_cap": 11065780081.619999,
+      "theme": "AI应用",
+      "reason": "AI应用+协同办公+财税数字化+Agentic架构",
+      "tags": [
+        "AI应用",
+        "协同办公",
+        "财税数字化",
+        "Agentic架构"
+      ],
+      "is_delisting": false,
+      "hybk": "软件开发",
+      "theme_source": "sector"
+    },
+    {
+      "code": "001326",
+      "name": "联域股份",
+      "board_count": 1,
+      "seal_time": "14:02:09",
+      "seal_amount": 36554637,
+      "float_market_cap": 1939858822.93,
+      "theme": "新能源",
+      "reason": "机器人零部件+首次回购+薄膜铌酸锂",
+      "tags": [
+        "机器人零部件",
+        "首次回购",
+        "薄膜铌酸锂"
+      ],
+      "is_delisting": false,
+      "hybk": "照明设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "300017",
+      "name": "网宿科技",
+      "board_count": 1,
+      "seal_time": "14:07:27",
+      "seal_amount": 395983942,
+      "float_market_cap": 57821302586.87,
+      "theme": "AI应用",
+      "reason": "网络安全+边缘AI+MAGI-2开源",
+      "tags": [
+        "网络安全",
+        "边缘AI",
+        "MAGI-2开源"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603956",
+      "name": "威派格",
+      "board_count": 1,
+      "seal_time": "14:09:17",
+      "seal_amount": 21562524,
+      "float_market_cap": 4171714013.52,
+      "theme": "专用设备",
+      "reason": "拟收购臻璟新材+PCB钻针+智慧水务",
+      "tags": [
+        "拟收购臻璟新材",
+        "PCB钻针",
+        "智慧水务"
+      ],
+      "is_delisting": false,
+      "hybk": "专用设备",
+      "theme_source": "sector"
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "board_count": 1,
+      "seal_time": "14:13:27",
+      "seal_amount": 25614161,
+      "float_market_cap": 9776370832.88,
+      "theme": "汽车",
+      "reason": "机器人丝杠+冷精密成形+滚柱丝杠",
+      "tags": [
+        "机器人丝杠",
+        "冷精密成形",
+        "滚柱丝杠"
+      ],
+      "is_delisting": false,
+      "hybk": "汽车零部",
+      "theme_source": "sector"
+    },
+    {
+      "code": "600131",
+      "name": "国网信通",
+      "board_count": 1,
+      "seal_time": "14:17:47",
+      "seal_amount": 5705871,
+      "float_market_cap": 18201676367.780003,
+      "theme": "AI应用",
+      "reason": "算电协同+能源数字化+央企市值管理",
+      "tags": [
+        "算电协同",
+        "能源数字化",
+        "央企市值管理"
+      ],
+      "is_delisting": false,
+      "hybk": "IT服务Ⅱ",
+      "theme_source": "sector"
+    }
+  ]
+}
