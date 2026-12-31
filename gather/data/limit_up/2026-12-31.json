@@ -3,14 +3,19 @@
   "trade_date": "2026-12-31",
   "themes": [
     {
-      "name": "AI应用",
+      "name": "量子科技",
       "type": "sector",
-      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+      "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
     },
     {
       "name": "地产产业链",
       "type": "sector",
       "reason": "地产政策持续放松，家居与建材需求边际改善"
+    },
+    {
+      "name": "网络安全",
+      "type": "sector",
+      "reason": "数据安全法与AI安全监管催化，金融支付与关基安全需求提升"
     },
     {
       "name": "汽车",
@@ -38,9 +43,9 @@
       "reason": "有色金属板块当日涨停"
     },
     {
-      "name": "量子科技",
+      "name": "AI应用",
       "type": "sector",
-      "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
+      "reason": "AI智能体落地加速，应用端商业化进程超预期"
     },
     {
       "name": "电子化学品",
@@ -116,7 +121,7 @@
       "seal_time": "09:55:36",
       "seal_amount": 204548834,
       "float_market_cap": 13383760129.01,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "抗量子密评+银企直联防护+AI安全",
       "tags": [
         "抗量子密评",
@@ -153,7 +158,7 @@
       "seal_time": "09:25:00",
       "seal_amount": 281534795,
       "float_market_cap": 5074330310.08,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+AI安全+AI-WorkForce+深圳国资",
       "tags": [
         "网络安全",
@@ -172,7 +177,7 @@
       "seal_time": "09:32:18",
       "seal_amount": 74129206,
       "float_market_cap": 5516819053.96,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "抗量子密码研发+暂未形成相关收入+商用密码",
       "tags": [
         "抗量子密码研发",
@@ -262,7 +267,7 @@
       "seal_time": "09:30:03",
       "seal_amount": 159328926,
       "float_market_cap": 15222847819.849998,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "智能体安全+开源软件安全+数字新基建",
       "tags": [
         "智能体安全",
@@ -280,7 +285,7 @@
       "seal_time": "09:30:57",
       "seal_amount": 121219027,
       "float_market_cap": 4613760103.68,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "金融支付安全+加密键盘+开源鸿蒙",
       "tags": [
         "金融支付安全",
@@ -334,7 +339,7 @@
       "seal_time": "10:42:53",
       "seal_amount": 108361897,
       "float_market_cap": 32372891801.250004,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI攻击风险雷达+AI安全+网络安全",
       "tags": [
         "AI攻击风险雷达",
@@ -388,7 +393,7 @@
       "seal_time": "13:01:13",
       "seal_amount": 36799199,
       "float_market_cap": 7521715118.07,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+AI应用",
       "tags": [
         "网络安全",
@@ -478,7 +483,7 @@
       "seal_time": "09:25:00",
       "seal_amount": 246334758,
       "float_market_cap": 14184815408.67,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "银企直联安全+银行系统改造+AI安全测试",
       "tags": [
         "银企直联安全",
@@ -496,7 +501,7 @@
       "seal_time": "09:25:00",
       "seal_amount": 131469839,
       "float_market_cap": 5109116141.1,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "数据安全+数据库+定增募投",
       "tags": [
         "数据安全",
@@ -514,7 +519,7 @@
       "seal_time": "09:30:02",
       "seal_amount": 118288953,
       "float_market_cap": 2555795640.0,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "数据安全+防勒索+华为供应商",
       "tags": [
         "数据安全",
@@ -532,7 +537,7 @@
       "seal_time": "09:30:25",
       "seal_amount": 101643409,
       "float_market_cap": 5854644281.37,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "后量子密码机验证+智能体安全+金融AI",
       "tags": [
         "后量子密码机验证",
@@ -550,7 +555,7 @@
       "seal_time": "09:31:35",
       "seal_amount": 19118579,
       "float_market_cap": 1972838643.8400002,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "数据安全+AI安全计算+云电脑",
       "tags": [
         "数据安全",
@@ -568,7 +573,7 @@
       "seal_time": "09:34:21",
       "seal_amount": 74784643,
       "float_market_cap": 6548444631.629999,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "金融AI风控+智能体安全+智能办公",
       "tags": [
         "金融AI风控",
@@ -658,7 +663,7 @@
       "seal_time": "09:40:07",
       "seal_amount": 70725401,
       "float_market_cap": 8082188315.5199995,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "支付安全+GPU认知数据库+信创数据库",
       "tags": [
         "支付安全",
@@ -711,7 +716,7 @@
       "seal_time": "09:43:24",
       "seal_amount": 62485722,
       "float_market_cap": 16940030520.92,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "数据安全+容灾备份+通信与指控",
       "tags": [
         "数据安全",
@@ -765,7 +770,7 @@
       "seal_time": "09:48:36",
       "seal_amount": 118142984,
       "float_market_cap": 6724835797.76,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "数据安全+数字人民币+量子加密",
       "tags": [
         "数据安全",
@@ -819,7 +824,7 @@
       "seal_time": "09:55:08",
       "seal_amount": 423529728,
       "float_market_cap": 77275118984.15999,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "金蝶战略合作+金融安全+AI安全",
       "tags": [
         "金蝶战略合作",
@@ -909,7 +914,7 @@
       "seal_time": "10:17:28",
       "seal_amount": 84415266,
       "float_market_cap": 36766892120.84,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "财务系统安全+ERP+企业AI",
       "tags": [
         "财务系统安全",
@@ -1016,7 +1021,7 @@
       "seal_time": "10:50:29",
       "seal_amount": 40353323,
       "float_market_cap": 3624256741.2099996,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "数据安全+光网络+算力网络",
       "tags": [
         "数据安全",
@@ -1303,7 +1308,7 @@
       "seal_time": "13:54:45",
       "seal_amount": 37069853,
       "float_market_cap": 5107953195.28,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+ASIC安全产品+海外业务放量",
       "tags": [
         "网络安全",
@@ -1357,7 +1362,7 @@
       "seal_time": "13:58:15",
       "seal_amount": 16613166,
       "float_market_cap": 10571362564.42,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+AI安全+算力交换机",
       "tags": [
         "网络安全",
@@ -1412,7 +1417,7 @@
       "seal_time": "14:07:27",
       "seal_amount": 395983942,
       "float_market_cap": 57821302586.87,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+边缘AI+MAGI-2开源",
       "tags": [
         "网络安全",

@@ -13,9 +13,9 @@
       "reason": "量子计算与抗量子密码产业催化，量子通信与安全芯片需求提升"
     },
     {
-      "name": "AI应用",
+      "name": "网络安全",
       "type": "sector",
-      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+      "reason": "数据安全法与AI安全监管催化，金融支付与关基安全需求提升"
     },
     {
       "name": "大消费",
@@ -103,7 +103,7 @@
       "seal_time": "09:30:15",
       "seal_amount": 265188077,
       "float_market_cap": 9883212580.01,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI安全+网络安全+智算云",
       "tags": [
         "AI安全",
@@ -248,7 +248,7 @@
       "seal_time": "09:31:07",
       "seal_amount": 78273297,
       "float_market_cap": 4205263314.3,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "数据安全+定增募投+数据库",
       "tags": [
         "数据安全",
@@ -320,7 +320,7 @@
       "seal_time": "09:46:39",
       "seal_amount": 51149358,
       "float_market_cap": 3389892475.9199996,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "信息安全+智能政务一体机+华为合作+信创政务",
       "tags": [
         "信息安全",
@@ -339,7 +339,7 @@
       "seal_time": "09:51:27",
       "seal_amount": 61000774,
       "float_market_cap": 12684205817.94,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI安全+数据安全+前三季度扭亏",
       "tags": [
         "AI安全",

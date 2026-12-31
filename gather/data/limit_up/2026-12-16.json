@@ -3,9 +3,9 @@
   "trade_date": "2026-12-16",
   "themes": [
     {
-      "name": "算力",
+      "name": "网络安全",
       "type": "sector",
-      "reason": "算力板块当日涨停"
+      "reason": "数据安全法与AI安全监管催化，金融支付与关基安全需求提升"
     },
     {
       "name": "汽车",
@@ -16,6 +16,11 @@
       "name": "地产产业链",
       "type": "sector",
       "reason": "地产政策持续放松，家居与建材需求边际改善"
+    },
+    {
+      "name": "算力",
+      "type": "sector",
+      "reason": "算力板块当日涨停"
     },
     {
       "name": "AI终端",
@@ -53,11 +58,6 @@
       "reason": "固态电池产业化提速，储能装机与锂电材料需求共振"
     },
     {
-      "name": "AI应用",
-      "type": "sector",
-      "reason": "AI智能体落地加速，应用端商业化进程超预期"
-    },
-    {
       "name": "半导体",
       "type": "sector",
       "reason": "半导体板块当日涨停"
@@ -81,7 +81,7 @@
       "seal_time": "14:28:39",
       "seal_amount": 90258059,
       "float_market_cap": 9259977457.68,
-      "theme": "算力",
+      "theme": "网络安全",
       "reason": "网络安全+海缆业务+数据中心",
       "tags": [
         "网络安全",
@@ -387,7 +387,7 @@
       "seal_time": "09:42:54",
       "seal_amount": 108271980,
       "float_market_cap": 8132938805.509999,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI安全+超融合中标+华为昇腾",
       "tags": [
         "AI安全",

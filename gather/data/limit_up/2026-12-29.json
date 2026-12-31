@@ -23,19 +23,14 @@
       "reason": "消费旺季与出口订单回暖，纺织服装龙头景气修复"
     },
     {
-      "name": "AI应用",
+      "name": "网络安全",
       "type": "sector",
-      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+      "reason": "数据安全法与AI安全监管催化，金融支付与关基安全需求提升"
     },
     {
       "name": "汽车",
       "type": "sector",
       "reason": "整车智能化带动零部件订单，出口与新车周期共振"
-    },
-    {
-      "name": "通信设备",
-      "type": "sector",
-      "reason": "通信设备板块当日涨停"
     },
     {
       "name": "地产产业链",
@@ -48,6 +43,11 @@
       "reason": "国企改革板块当日涨停"
     },
     {
+      "name": "通信设备",
+      "type": "sector",
+      "reason": "通信设备板块当日涨停"
+    },
+    {
       "name": "算力",
       "type": "sector",
       "reason": "算力板块当日涨停"
@@ -58,6 +58,11 @@
       "reason": "环保政策加码与项目落地，固废与水务治理需求提升"
     },
     {
+      "name": "AI应用",
+      "type": "sector",
+      "reason": "AI智能体落地加速，应用端商业化进程超预期"
+    },
+    {
       "name": "大消费",
       "type": "sector",
       "reason": "消费刺激政策落地，可选消费需求边际修复"
@@ -66,11 +71,6 @@
       "name": "医药",
       "type": "sector",
       "reason": "创新药出海与基药目录调整，CRO订单回暖"
-    },
-    {
-      "name": "计算机设备",
-      "type": "sector",
-      "reason": "计算机设备板块当日涨停"
     },
     {
       "name": "军工",
@@ -192,7 +192,7 @@
       "seal_time": "09:32:51",
       "seal_amount": 250505002,
       "float_market_cap": 14104895154.24,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI安全+数据安全+中国移动协同",
       "tags": [
         "AI安全",
@@ -247,7 +247,7 @@
       "seal_time": "09:55:57",
       "seal_amount": 122298276,
       "float_market_cap": 15929387497.839998,
-      "theme": "通信设备",
+      "theme": "网络安全",
       "reason": "光纤光缆+网络安全+零碳工厂",
       "tags": [
         "光纤光缆",
@@ -355,7 +355,7 @@
       "seal_time": "09:25:00",
       "seal_amount": 198400637,
       "float_market_cap": 4193460310.6000004,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI安全+网络安全+深圳国资",
       "tags": [
         "AI安全",
@@ -464,7 +464,7 @@
       "seal_time": "09:31:12",
       "seal_amount": 46814607,
       "float_market_cap": 5144320130.400001,
-      "theme": "机器人",
+      "theme": "量子科技",
       "reason": "股份注销+数字安全+量子测算+具身智能测试",
       "tags": [
         "股份注销",
@@ -502,7 +502,7 @@
       "seal_time": "09:34:36",
       "seal_amount": 73771003,
       "float_market_cap": 3857112384.18,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+控制权变更+AI应用",
       "tags": [
         "网络安全",
@@ -575,7 +575,7 @@
       "seal_time": "09:41:03",
       "seal_amount": 48339668,
       "float_market_cap": 25666347514.5,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI安全+网络安全+AI攻击风险雷达",
       "tags": [
         "AI安全",
@@ -735,7 +735,7 @@
       "seal_time": "10:28:55",
       "seal_amount": 55904474,
       "float_market_cap": 6817254783.469999,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+AI应用",
       "tags": [
         "网络安全",
@@ -752,7 +752,7 @@
       "seal_time": "10:29:12",
       "seal_amount": 48530101,
       "float_market_cap": 5287284631.2,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+AI应用+算力租赁",
       "tags": [
         "网络安全",
@@ -787,7 +787,7 @@
       "seal_time": "10:38:03",
       "seal_amount": 6752725,
       "float_market_cap": 2778838248.45,
-      "theme": "计算机设备",
+      "theme": "网络安全",
       "reason": "网络安全+AI视频监控+金融安防",
       "tags": [
         "网络安全",
@@ -805,7 +805,7 @@
       "seal_time": "10:42:40",
       "seal_amount": 20453580,
       "float_market_cap": 2234881730.6400003,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "网络安全+信创+能碳管理",
       "tags": [
         "网络安全",
@@ -896,7 +896,7 @@
       "seal_time": "11:10:12",
       "seal_amount": 62375425,
       "float_market_cap": 14193096327.08,
-      "theme": "AI应用",
+      "theme": "量子科技",
       "reason": "网络安全+商用密码+数字财税",
       "tags": [
         "网络安全",
@@ -914,7 +914,7 @@
       "seal_time": "11:11:10",
       "seal_amount": 12466631,
       "float_market_cap": 2878836167.33,
-      "theme": "AI应用",
+      "theme": "网络安全",
       "reason": "AI安全+网络安全+数字风洞",
       "tags": [
         "AI安全",
@@ -932,7 +932,7 @@
       "seal_time": "11:12:00",
       "seal_amount": 167770674,
       "float_market_cap": 42964856642.16,
-      "theme": "算力",
+      "theme": "网络安全",
       "reason": "国产CPU+飞腾参股+信息安全+太空算力",
       "tags": [
         "国产CPU",

@@ -63,11 +63,6 @@
       "reason": "商业航天板块当日涨停"
     },
     {
-      "name": "通信设备",
-      "type": "sector",
-      "reason": "通信设备板块当日涨停"
-    },
-    {
       "name": "算力",
       "type": "sector",
       "reason": "算力板块当日涨停"
@@ -569,7 +564,7 @@
       "seal_time": "09:36:18",
       "seal_amount": 32537652,
       "float_market_cap": 6076108431.400001,
-      "theme": "通信设备",
+      "theme": "量子科技",
       "reason": "量子加密+数字人民币+eSIM",
       "tags": [
         "量子加密",
